@@ -2365,8 +2365,8 @@ function toggleMeeting(residentId, mIdx) {
     if (hasUnsavedMeetingChanges(residentId, mIdx)) {
       openUnsavedModal(
         function() {
-          // 保存して閉じる
-          saveResident(residentId);
+          // 保存して閉じる（同じ利用者の会議一覧に留まる）
+          saveResident(residentId, true);
         },
         function() {
           // 破棄して閉じる
@@ -2386,12 +2386,15 @@ function toggleMeeting(residentId, mIdx) {
     if (dirty.length > 0) {
       openUnsavedModal(
         function() {
-          // 保存してから新しい会議を開く
-          saveResident(residentId);
+          // 保存してから新しい会議を開く（同じ利用者の会議一覧に留まる）
+          var rr = residents.find(function(x) { return x.id === residentId; });
+          var targetM = rr ? rr.meetings[mIdx] : null;
+          saveResident(residentId, true);
+          var newIdx = rr && targetM ? rr.meetings.indexOf(targetM) : mIdx;
           openMeetings[residentId] = openMeetings[residentId] || new Set();
-          openMeetings[residentId].add(mIdx);
+          openMeetings[residentId].add(newIdx);
           render();
-          setTimeout(function() { takeMeetingSnapshot(residentId, mIdx); }, 50);
+          setTimeout(function() { takeMeetingSnapshot(residentId, newIdx); }, 50);
         },
         function() {
           // 破棄して新しい会議を開く
@@ -2442,7 +2445,7 @@ function onMeetingDateChange(residentId, mIdx, dateVal) {
   if (sgEndEl) sgEndEl.value = sgEnd;
 }
 
-function saveResident(id) {
+function saveResident(id, keepOpen) {
   const r = residents.find(r => r.id === id);
   const bedEl = document.getElementById(`bed-${id}`);
   if (bedEl && bedEl.value.trim()) r.bed = bedEl.value.trim();
@@ -2518,6 +2521,18 @@ function saveResident(id) {
   }
 
   save();
+
+  // 未保存警告から保存した場合：部屋別のまま同じ利用者の会議一覧に留まる
+  if (keepOpen) {
+    meetingSnapshot = {};
+    openMeetings[id] = new Set();
+    render();
+    if (currentTab === 'map') renderFloorMap();
+    setTimeout(function() { takeCardSnapshot(id); }, 50);
+    showToast('保存しました');
+    return;
+  }
+
   openCards.delete(id);
   meetingSnapshot = {};
   delete cardSnapshot[id];
