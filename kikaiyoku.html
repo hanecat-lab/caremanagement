@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>機械浴 曜日別 名前の表</title>
+<style>
+:root{--surface:#eef2f5;--paper:#fff;--ink:#17233a;--muted:#607083;--line:#9aaabb;--accent:#27689f;--accent-soft:#e7f0f7;--header:#dbe4ec;--danger:#a53f3f}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;color:var(--ink);background:var(--surface)}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.app-shell{min-height:100vh;background:var(--surface)}
+.toolbar{max-width:1220px;margin:0 auto;padding:16px 16px 12px}
+.toolbar-card{background:#fff;border:1px solid #cbd5de;border-radius:14px;padding:14px 16px;box-shadow:0 4px 18px rgba(23,35,58,.07)}
+.toolbar-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.toolbar-title{font-size:20px;font-weight:800;line-height:1.2}
+.toolbar-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.font-controls{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.font-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.font-controls label{font-size:14px;font-weight:700}
+.font-btn{min-width:64px;height:36px;border:1px solid #b8c7d4;background:#fff;border-radius:8px;font-size:14px;font-weight:700;line-height:1;display:grid;place-items:center;padding:0 10px}
+.font-value{min-width:58px;text-align:center;font-weight:800;font-size:15px}
+input[type=range]{width:150px;accent-color:var(--accent)}
+.action-btn{min-height:40px;border-radius:9px;padding:0 14px;border:1px solid #b8c7d4;background:#fff;font-weight:700;font-size:14px}
+.action-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.excel-btn{min-width:128px}
+.export-note{font-size:13px;color:var(--muted);font-weight:700}
+.action-btn.move-btn{margin-left:14px;min-width:88px;border:2px solid var(--accent);color:var(--accent);background:#fff}
+.action-btn.move-btn--active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 3px #cfe2f0}
+.move-banner{margin-top:10px;padding:11px 12px;border:2px solid #c9a400;background:#fff3b0;border-radius:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;font-weight:800;color:#4a3800}
+.move-banner-btn{min-height:34px;border:1px solid #8a6d00;background:#fff;border-radius:8px;padding:0 13px;font-weight:800;font-size:14px;color:#4a3800}
+.move-banner-btn.primary{background:#ffe45e}
+.move-banner-btn.cancel{background:transparent}
+.move-banner-error{color:#a53f3f}
+.move-bottom-btn{width:100%;border:0;border-top:1px dashed var(--line);background:#fffbe6;color:var(--accent);font-weight:800;font-size:.78em;padding:.45em}
+.move-bottom-btn:hover{background:var(--accent-soft)}
+.row.move-selected{background:#fff3b0;box-shadow:inset 0 0 0 3px #d9a400,inset 0 0 0 4px #fff3b0}
+.row.move-selected .cell input{background:#fff3b0}
+.row.move-pickable{cursor:pointer}
+.row.move-pickable:hover{background:#fffbe6}
+.row.move-guide{background:#fffbe6;box-shadow:inset 0 4px 0 #eab308}
+.action-btn.danger{color:var(--danger);border-color:#d5a9a9}
+.save-status{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:#2f9d63;box-shadow:0 0 0 4px #dff2e6}
+.dot.busy{background:#e3a62f;box-shadow:0 0 0 4px #fff2cf}
+.dot.error{background:#b64a4a;box-shadow:0 0 0 4px #f7dddd}
+.help-toggle{border:0;background:transparent;color:var(--accent);font-weight:700;padding:8px 0 0;font-size:14px}
+.help-box{margin-top:10px;padding:12px 14px;border-radius:8px;background:var(--accent-soft);color:#24394e;font-size:15px;line-height:1.8}
+.help-box strong{color:var(--accent)}
+.history-box{margin-top:10px;padding:12px 14px;border-radius:8px;background:#fff8e6;color:#24394e;font-size:14px;line-height:1.7;border:1px solid #ecd9a8}
+.history-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0;border-bottom:1px dashed #e3d3a3}
+.history-item:last-child{border-bottom:0}
+.history-meta{font-weight:700}
+.history-note{color:var(--muted);font-size:13px}
+.history-item button{min-height:34px;border-radius:8px;padding:0 10px;border:1px solid #b8c7d4;background:#fff;font-weight:700;font-size:13px}
+.history-item button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.history-item button.danger{color:var(--danger);border-color:#d5a9a9}
+.help-list{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.help-note{margin:10px 0 0}
+.stage{padding:2px 14px 28px;overflow-x:clip}
+.sheet{--fs:17px;--row-h:max(2.15em,calc(var(--name-fs,17px)*1.45));width:min(1180px,100%);margin:0 auto;aspect-ratio:297/210;background:var(--paper);color:var(--ink);position:relative;overflow:hidden;box-shadow:0 12px 38px rgba(18,35,56,.22);padding:2.4% 2.3% 2.1%;display:flex;flex-direction:column;font-size:var(--fs)}
+.sheet-head{display:flex;align-items:flex-end;justify-content:center;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:.55%;flex:0 0 auto}
+.sheet-title{font-size:2.15em;font-weight:900;letter-spacing:.35em;line-height:1;padding-left:.35em;margin:0}
+.sheet-body{flex:1;min-height:0;display:grid;grid-template-columns:2fr 1.08fr;gap:0;padding-top:1.3%;position:relative;align-items:start}
+.left-tables{display:grid;grid-template-columns:1fr 1fr;gap:2.2%;padding-right:2.2%;min-width:0;align-items:start}
+.right-table{padding-left:2.4%;margin-left:68px;min-width:0;display:block}
+.fold{position:absolute;top:0;bottom:0;left:calc(64.935% + 34px);border-left:2px dashed #71859a;z-index:2;pointer-events:none}
+.fold span{position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;background:#fff;padding:2px 7px;color:#5e7085;font-size:.65em;font-weight:700;letter-spacing:.08em}
+.roster{display:flex;flex-direction:column;min-width:0;min-height:0;width:100%;border:2px solid var(--ink);align-self:start;position:relative}
+.roster-head{text-align:center;font-weight:900;font-size:1.08em;background:#fff;border-bottom:2px solid var(--ink);padding:0 2px;height:2.7em;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.column-head{display:grid;grid-template-columns:48px minmax(0,1fr) 78px;align-items:stretch;height:2.15em;min-height:2.15em;background:#fff;border-bottom:1px solid var(--line);font-weight:700;font-size:.92em;flex:0 0 auto}
+.column-head>span{display:flex;align-items:center;justify-content:center;min-width:0;padding:2px 4px;border-right:1px solid var(--line);overflow-wrap:anywhere}
+.column-head>span:first-child{font-size:11px;line-height:1.1;white-space:nowrap;letter-spacing:0;padding:2px 1px}
+.column-head>span:last-child{border-right:0}
+.rows{flex:0 0 auto;display:flex;flex-direction:column;min-height:0;justify-content:flex-start}
+.row{flex:0 0 auto;height:var(--row-h);min-height:var(--row-h);display:grid;grid-template-columns:48px minmax(0,1fr);align-items:stretch;cursor:grab}
+.row-inner{display:grid;grid-template-columns:minmax(0,1fr) 78px;align-items:stretch;min-width:0;border-bottom:1px solid var(--line)}
+.row:last-child .row-inner{border-bottom:0}
+.floor-cell{display:flex;align-items:center;justify-content:center;min-width:0;padding:2px 1px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);font-weight:900;font-size:.88em;line-height:1;white-space:nowrap;overflow-wrap:anywhere;cursor:pointer}
+.floor-cell:hover{background:#eef4f9}
+.floor-cell:disabled{cursor:default}
+.floor-cell--empty{color:#b6c1cc;font-weight:400}
+.name-cell.group-single{border:2.5px solid #000}
+.name-cell.group-top{border:2.5px solid #000;border-bottom:1px solid var(--line)}
+.name-cell.group-middle{border-left:2.5px solid #000;border-right:2.5px solid #000;border-bottom:1px solid var(--line)}
+.name-cell.group-end{border-left:2.5px solid #000;border-right:2.5px solid #000;border-bottom:2.5px solid #000}
+.name-cell.group-top.group-after,.name-cell.group-single.group-after{border-top:0}
+.row.group-single .row-inner,.row.group-top .row-inner,.row.group-middle .row-inner,.row.group-end .row-inner{border:0}
+.row.group-single .floor-cell,.row.group-top .floor-cell,.row.group-middle .floor-cell,.row.group-end .floor-cell,.row.group-single .controls-cell,.row.group-top .controls-cell,.row.group-middle .controls-cell,.row.group-end .controls-cell{border-bottom:1px solid var(--line)}
+.row:active{cursor:grabbing}
+.row .cell input{cursor:text}
+.row .controls-cell{cursor:default}
+.insert-banner{position:absolute;left:6px;right:6px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:#fff3b0;border:2px solid #c9a400;border-radius:8px;box-shadow:0 6px 18px rgba(74,56,0,.28);padding:9px 10px;font-size:.92em;font-weight:800;color:#4a3800;transform:translateY(-100%)}
+.insert-banner--select{top:2.7em}
+.insert-banner--pending{top:calc(2.7em + 3em + 2.15em + var(--pending-index,0)*var(--row-h))}
+.insert-banner-btn{min-height:32px;border:1px solid #8a6d00;background:#fff;border-radius:8px;padding:0 12px;font-weight:800;font-size:.95em;color:#4a3800}
+.insert-banner-btn.cancel{background:transparent}
+.row.insert-placeholder{background:#fff3b0}
+.row.insert-placeholder .cell input{background:#fff3b0}
+.row.pending-edit{background:#fff3b0;box-shadow:inset 0 0 0 3px #d9a400,inset 0 0 0 4px #fff3b0}
+.row.pending-edit .cell input{background:#fff3b0}
+.row.pending-edit .cell input:focus{background:#fff3b0;outline:2px solid #8a6d00}
+.row.insert-pickable{cursor:pointer}
+.row.insert-pickable:hover{background:#fffbe6}
+.row.insert-guide{background:#fffbe6;box-shadow:inset 0 4px 0 #eab308}
+.row.dragging{background:#fff3bd}
+.row.drop-target{background:#dceefb;box-shadow:inset 0 3px 0 var(--accent)}
+.cell{display:flex;align-items:center;min-width:0;padding:4px 5px;border-right:1px solid var(--line)}
+.cell:last-child{border-right:0}
+.controls-cell{display:flex;align-items:center;justify-content:flex-end;min-width:0;padding:3px 3px;overflow:hidden}
+.cell input{width:100%;min-width:0;border:1px solid transparent;background:transparent;font-size:.92em;padding:2px 4px;color:var(--ink);overflow-wrap:anywhere}
+.name-cell>input{flex:1 1 0;font-size:var(--name-fs,.92em);line-height:1.15}
+.cell input:focus{outline:2px solid var(--accent);background:#fff;border-radius:3px}
+.cell input::placeholder{color:#9aa6b2}
+.row-controls{display:flex;align-items:center;gap:2px;padding:0;flex-wrap:nowrap}
+.mini-btn{width:23px;height:23px;min-width:23px;border:1px solid #b8c5d0;border-radius:4px;background:#fff;color:#33465c;display:grid;place-items:center;font-size:12px;line-height:1;padding:0}
+.mini-btn.confirm-btn{width:auto;min-width:0;height:23px;padding:0 6px;font-size:11px;font-weight:800;white-space:nowrap;color:#4a3800;background:#ffe45e;border-color:#8a6d00}
+.mini-btn.delete{color:#9b3a3a}
+.add-row{width:100%;border:0;border-top:1px dashed var(--line);background:#fbfcfd;color:var(--accent);font-weight:800;font-size:.78em;padding:.35em}
+.add-row-top{border-top:0;border-bottom:1px dashed var(--line);height:3em;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.add-row:hover{background:var(--accent-soft)}
+.confirm-bar{margin-top:10px;padding:10px 12px;border:1px solid #d5a9a9;background:#fff5f5;border-radius:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
+.error-note{color:#8f3535;font-size:13px;margin-top:8px}
+@media(max-width:760px){
+.toolbar{padding:10px 10px 8px}.toolbar-title{font-size:18px}input[type=range]{width:120px}.stage{padding:0 8px 20px}.sheet{width:100%;aspect-ratio:auto;min-height:0;padding:14px 10px 12px}.sheet-head{align-items:center;flex-direction:column}.sheet-body{display:flex;flex-direction:column;gap:14px;align-items:stretch}.left-tables{display:flex;flex-direction:column;gap:14px;padding-right:0;align-items:stretch}.right-table{padding-left:0;margin-left:0}.fold{display:none}.roster{min-height:0}.row{min-height:max(48px,var(--row-h));height:max(48px,var(--row-h));grid-template-columns:48px minmax(0,1fr)}.row-inner{grid-template-columns:minmax(0,1fr) 78px}.row-controls{gap:2px}.mini-btn{width:23px;height:23px;font-size:12px}.mini-btn.confirm-btn{width:auto;height:23px;padding:0 6px;font-size:11px}.controls-cell{padding:2px 3px}.column-head{height:48px;min-height:48px;grid-template-columns:48px minmax(0,1fr) 78px}.insert-banner--pending{top:calc(2.7em + 3em + 48px + var(--pending-index,0)*var(--row-h))}
+}
+@page{size:A4 landscape;margin:6mm}
+
+/* --- A案: よく使うものだけを上に --- */
+.toolbar{position:sticky;top:0;z-index:20}
+.status-line{min-height:20px;font-size:13px;color:var(--muted);font-weight:700;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.status-line:empty{min-height:20px}
+.main-row{margin-top:10px;align-items:center}
+.action-btn.move-btn.move-btn--hero{min-width:200px;min-height:56px;font-size:20px;border-radius:12px;background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;box-shadow:0 3px 10px rgba(23,90,140,.28);margin-left:0!important;padding:0 24px}
+.action-btn.move-btn.move-btn--hero.move-btn--active{background:#0d4a73!important;box-shadow:0 0 0 3px #cfe2f0}
+.main-hint{font-size:13px;color:var(--muted);font-weight:600}
+.settings-toggle{margin-top:12px;width:100%;min-height:40px;border-radius:9px;border:1px solid #b8c7d4;background:#f7f9fb;font-weight:800;font-size:14px;cursor:pointer;text-align:left;padding:0 14px}
+.settings-panel{margin-top:8px;padding:14px;border-radius:10px;background:#f7f9fb;border:1px solid #d7e0e8}
+.settings-group{padding:10px 0;border-bottom:1px dashed #cfd9e2}
+.settings-group:last-child{border-bottom:0;padding-bottom:2px}
+.settings-label{font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px}
+.settings-group .font-controls{margin:0}
+.danger-group .action-btn{min-height:34px;font-size:13px;padding:0 10px;opacity:.92}
+.danger-note{font-size:12px;color:var(--muted);margin-left:8px}
+@media print{
+
+html,body{background:#fff!important}.app-shell{padding-top:0!important;min-height:0;background:#fff!important}.toolbar,.confirm-bar,.error-note{display:none!important}.stage{padding:0!important;overflow:visible}.sheet{width:285mm!important;height:auto!important;min-height:198mm!important;max-width:none!important;aspect-ratio:auto!important;margin:0 0 0 -15px!important;box-shadow:none!important;padding:0!important;overflow:visible!important;font-size:var(--fs)!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.row-controls,.add-row,.controls-cell,.insert-banner,.move-bottom-btn{display:none!important}.fold{display:none!important}
+.sheet-body{display:grid!important;grid-template-columns:11.32px calc(25% + 3.34px) 16px calc(25% + 3.34px) 34px calc(25% + 3.34px) 1fr!important;gap:0!important;padding:0!important}
+.left-tables{display:contents!important;padding:0!important}.left-tables>.roster:nth-child(1){grid-column:2!important}.left-tables>.roster:nth-child(2){grid-column:4!important}.right-table{margin:0!important;padding:0!important;width:auto!important;grid-column:6!important}
+.row.pending-edit,.row.insert-placeholder,.row.insert-guide,.row.insert-pickable,.row.move-selected,.row.move-guide,.row.move-pickable{background:transparent!important;box-shadow:none!important}.row.pending-edit .cell input,.row.insert-placeholder .cell input{background:transparent!important}
+.row{grid-template-columns:48px minmax(0,1fr)!important}.row-inner{grid-template-columns:1fr 0px!important;border:0!important}.row:last-child .row-inner{border:0!important}
+.floor-cell{border:0!important;font-weight:400!important;justify-content:center!important;padding-left:0!important}.cell{border:0!important}
+.name-cell.group-single{border:2.5px solid #000!important}.name-cell.group-top{border:2.5px solid #000!important;border-bottom:0!important}.name-cell.group-middle{border-left:2.5px solid #000!important;border-right:2.5px solid #000!important;border-top:0!important;border-bottom:0!important}.name-cell.group-end{border-left:2.5px solid #000!important;border-right:2.5px solid #000!important;border-top:0!important;border-bottom:2.5px solid #000!important}.name-cell.group-top.group-after,.name-cell.group-single.group-after{border-top:0!important}.name-cell{grid-column:1}.name-cell input{text-align:center!important;padding-left:0!important;padding-right:0!important;font-weight:700!important}
+.name-cell{max-width:var(--name-box-w,10em)!important;width:100%!important;margin-left:8px!important;margin-right:auto!important;justify-self:start!important}
+.name-cell input::placeholder{color:transparent!important}.floor-cell--empty{color:transparent!important}
+.sheet-body{align-items:start!important}.roster{align-self:start!important}.rows{justify-content:flex-start!important}.cell input{border-color:transparent!important;background:transparent!important}.sheet-head{border-bottom-width:2.5pt}.sheet-head{display:flex!important;justify-content:flex-end!important;align-items:end!important;border-bottom:0!important;padding-right:0!important}.sheet-head .sheet-title{justify-self:auto!important;margin:0!important}
+.roster{border:0!important}.roster-head{background:#fff!important;border:0!important;padding:0!important;display:grid!important;grid-template-columns:48px 1fr!important}.roster-head-title{grid-column:2!important;max-width:calc(var(--name-box-w,10em) * 0.926)!important;width:100%!important;margin-left:8px!important;margin-right:auto!important;text-align:center!important}.column-head{background:#fff!important;border:0!important;height:2.15em!important;min-height:2.15em!important;grid-template-columns:48px minmax(0,1fr) 78px!important}.column-head>span{visibility:hidden!important;border:0!important}
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+<header class="toolbar"><div class="toolbar-card">
+<div class="toolbar-row">
+<div><div class="toolbar-title">機械浴 曜日別 名前の表</div><div class="toolbar-sub" id="toolbarSub"></div></div>
+<div class="save-status" id="saveStatus"><span class="dot" id="saveDot"></span><span id="saveText"></span></div>
+</div>
+<div class="status-line"><span class="export-note" id="exportMsg"></span><span class="export-note" id="dataMsg"></span></div>
+<div class="toolbar-row main-row">
+<button class="action-btn move-btn move-btn--hero" id="moveBtn">⇄ 移す</button>
+<button class="action-btn primary excel-btn" id="excelBtn">エクセルで出す</button>
+<button class="help-toggle" id="helpToggle">つかいかた ▼</button>
+<span class="main-hint">名前を入れるときは、表の上の「＋ 新しく名前を入れる」</span>
+</div>
+<button class="settings-toggle" id="settingsToggle">データ・履歴・設定 ▼</button>
+<div class="settings-panel" id="settingsPanel" style="display:none">
+<div class="settings-group"><div class="settings-label">文字の大きさ</div><div class="font-controls">
+<div class="font-group"><label for="font-size-all">全体の文字</label><button class="font-btn" id="fontAllMinus">小さく</button><input id="font-size-all" type="range" min="12" max="24" step="1"><button class="font-btn" id="fontAllPlus">大きく</button><span class="font-value" id="fontAllVal"></span></div>
+<div class="font-group"><label for="font-size-name">名前だけの文字</label><button class="font-btn" id="fontNameMinus">小さく</button><input id="font-size-name" type="range" min="12" max="35" step="1"><button class="font-btn" id="fontNamePlus">大きく</button><span class="font-value" id="fontNameVal"></span></div>
+</div></div>
+<div class="settings-group"><div class="settings-label">データ</div><div class="toolbar-row"><button class="action-btn" id="exportDataBtn">データを出す</button><button class="action-btn" id="importDataBtn">データを読み込む</button><input type="file" id="importDataFile" accept=".json,application/json" style="display:none"></div><div class="toolbar-row" style="margin-top:8px"><button class="action-btn primary" id="importExcelBtn">エクセルから読み込む</button><input type="file" id="importExcelFile" accept=".xlsx,.csv" style="display:none"><span class="danger-note">今あるエクセル（月・木などが書いてある表）を選ぶと、この表に入ります。読み込む前に今の表は履歴に残ります。</span></div></div>
+<div class="settings-group"><div class="settings-label">履歴</div><div class="toolbar-row"><button class="action-btn" id="saveHistoryBtn">今を履歴に残す</button><button class="action-btn" id="historyToggleBtn">履歴を見る ▼</button></div><div class="history-box" id="historyBox" style="display:none"></div></div>
+<div class="settings-group danger-group"><div class="settings-label">あぶない操作（おすと確認が出ます）</div><div class="toolbar-row"><button class="action-btn danger" id="clearBtn">全部消す</button><button class="action-btn" id="resetBtn">はじめに戻す</button><span class="danger-note">間違えておしても、履歴から戻せます</span></div></div>
+</div>
+<div class="move-banner" id="moveBanner" style="display:none"></div>
+<div class="confirm-bar" id="confirmBar" style="display:none"></div>
+<div class="help-box" id="helpBox" style="display:none"><ol class="help-list"><li><strong>名前を入れる：</strong>表の上の「＋ 新しく名前を入れる」をおしてください。入れたい場所の行をおしてください。その上に黄色い空きができます。名前を打って「確定」をおしてください。</li><li><strong>順番を変える：</strong>行の「↑」「↓」をおすと、名前が1つ上・下に動きます。つまんで動かすこともできます。</li><li><strong>名前を消す：</strong>消したい行の「×」をおしてください。</li><li><strong>移す：</strong>上の大きな「⇄ 移す」をおして、移す人を選んでください。次に移す先の行をおして、「確定」をおしてください。選び直すときは「選び直す」をおしてください。</li><li><strong>データを出す・読み込む：</strong>「データ・履歴・設定」を開いて「データを出す」をおすと、今の表がファイル（.json）で出ます。別の日や別の機械で「データを読み込む」をおして、そのファイルを選ぶと、表がそのときの状態に戻ります。</li><li><strong>エクセルから読み込む：</strong>「データ・履歴・設定」を開いて「エクセルから読み込む」をおして、今あるエクセル（.xlsx）かCSVを選んでください。「月・木」「火・金」「水・土」の見出しの下にある名前と、その左の「2階」「3階」を読み込みます。見出しが見つからなかった曜日はそのまま残ります。読み込む前に今の表は履歴に残るので、間違えても「履歴を見る」から戻せます。古い .xls のときは、エクセルで開いて「名前を付けて保存」で .xlsx か .csv にしてから選んでください。</li><li><strong>履歴：</strong>「データ・履歴・設定」を開いて「今を履歴に残す」をおすと、今の表がこのアプリの中に残ります。「履歴を見る」で前の表に戻せます。全部消す・はじめに戻す・データを読み込む前にも、自動で履歴に残ります。</li><li><strong>フロア：</strong>名前の左の細い列をおすたびに、空欄 →「2階」→「3階」→ 空欄と変わります。同じフロアが続く所は名前のセルだけが1つの太い黒枠で囲まれます。まとまりの一番上の行に「2階」・「3階」が出ます。同じフロアの間に入れた新しい名前は、上の行と同じフロアになります。</li></ol><p class="help-note">紙にするときは、ブラウザの印刷でA4横・余白6mmにしてください。</p></div>
+<div class="error-note" id="loadNote" style="display:none">保存したものを読んでいます…</div>
+</div></header>
+<main class="stage"><article class="sheet" id="sheet"><div class="sheet-head"><h1 class="sheet-title">機械浴</h1></div><div class="sheet-body"><div class="left-tables" id="leftTables"></div><div class="right-table" id="rightTable"></div><div class="fold" aria-hidden="true"><span>ここで折る</span></div></div></article></main>
+</div>
+<script>
+const GROUP_META={monThu:{title:"月・木"},tueFri:{title:"火・金"},wedSat:{title:"水・土"}};
+const GROUP_KEYS=["monThu","tueFri","wedSat"];
+const uid=()=>Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);
+const blankRows=()=>Array.from({length:16},()=>({id:uid(),name:"",floor:""}));
+function defaultSchedule(){return {fontSize:17,nameFontSize:17,groups:{monThu:{rows:blankRows()},tueFri:{rows:blankRows()},wedSat:{rows:blankRows()}}}}
+function normalize(v){const base=defaultSchedule(); if(!v||typeof v!=="object") return base; const s=v; const groups={...base.groups}; GROUP_KEYS.forEach(k=>{const g=s.groups?.[k]; if(g){groups[k]={rows:Array.isArray(g.rows)&&g.rows.length?g.rows.map(r=>{const raw=String(r?.floor||""); const floor=raw==="2階"||raw==="2"?"2":raw==="3階"||raw==="3"?"3":""; return {id:String(r?.id||uid()),name:String(r?.name||""),floor}}):blankRows()}}}); return {fontSize:typeof s.fontSize==="number"&&s.fontSize>=12&&s.fontSize<=24?s.fontSize:17,nameFontSize:typeof s.nameFontSize==="number"&&s.nameFontSize>=12&&s.nameFontSize<=35?s.nameFontSize:17,groups};}
+// --- XLSX builder (same as Ui 16) ---
+const CRC_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=(d)=>{let c=0xffffffff;for(let i=0;i<d.length;i++)c=CRC_TABLE[(c^d[i])&0xff]^(c>>>8);return (c^0xffffffff)>>>0};
+const le16=n=>new Uint8Array([n&0xff,(n>>8)&0xff]);
+const le32=n=>new Uint8Array([n&0xff,(n>>8)&0xff,(n>>16)&0xff,(n>>24)&0xff]);
+const concatBytes=(...parts)=>{const total=parts.reduce((n,p)=>n+p.length,0);const out=new Uint8Array(total);let off=0;parts.forEach(p=>{out.set(p,off);off+=p.length});return out};
+const buildZip=(files)=>{const enc=new TextEncoder();const localParts=[],centralParts=[];let offset=0;files.forEach(f=>{const nameBytes=enc.encode(f.name);const crc=crc32(f.data);const localHeader=concatBytes(le32(0x04034b50),le16(20),le16(0x0800),le16(0),le16(0),le16(0),le32(crc),le32(f.data.length),le32(f.data.length),le16(nameBytes.length),le16(0));localParts.push(localHeader,nameBytes,f.data);const central=concatBytes(le32(0x02014b50),le16(20),le16(20),le16(0x0800),le16(0),le16(0),le16(0),le32(crc),le32(f.data.length),le32(f.data.length),le16(nameBytes.length),le16(0),le16(0),le16(0),le16(0),le32(0),le32(offset));centralParts.push(central,nameBytes);offset+=localHeader.length+nameBytes.length+f.data.length});const central=concatBytes(...centralParts);const end=concatBytes(le32(0x06054b50),le16(0),le16(0),le16(files.length),le16(files.length),le32(central.length),le32(offset),le16(0));return concatBytes(...localParts,central,end)};
+const xmlEscape=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
+const inlineCell=(ref,style,value)=>value===""?`<c r="${ref}" s="${style}"/>`:`<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(value)}</t></is></c>`;
+function buildXlsx(sched){
+  const enc=new TextEncoder(); const groupTitles={monThu:"月・木",tueFri:"火・金",wedSat:"水・土"}; const colLetter=n=>String.fromCharCode(65+n);
+  const overallSize=sched.fontSize, nameSize=sched.nameFontSize, titleSize=Math.min(28,overallSize+3);
+  const dataRowHt=Math.max(22,Math.ceil(Math.max(overallSize,nameSize)*1.45)), titleHt=Math.max(30,Math.ceil(titleSize*1.6)), groupHt=Math.max(22,Math.ceil(overallSize*1.45));
+  const positions=GROUP_KEYS.map(k=>{const rows=sched.groups[k].rows; return rows.map((r,idx)=>{if(!r.name.trim()||!r.floor) return "none"; const prev=rows[idx-1],next=rows[idx+1]; const prevSame=!!prev&&!!prev.name.trim()&&prev.floor===r.floor; const nextSame=!!next&&!!next.name.trim()&&next.floor===r.floor; return !prevSame&&!nextSame?"single":!prevSame?"top":!nextSame?"end":"middle";})});
+  const borderFor=pos=>pos==="single"?2:pos==="top"?3:pos==="middle"?4:pos==="end"?5:1;
+  const styleFor=(border,center)=>4+(border-1)*2+(center?0:1);
+  const styleForName=border=>14+(border-1);
+  const floorLabelFor=(gi,ri)=>{const row=sched.groups[GROUP_KEYS[gi]].rows[ri]; if(!row||!row.name.trim()||!row.floor) return ""; const pos=positions[gi][ri]; return pos==="top"||pos==="single"?`${row.floor}階`:"";};
+  const rowsXml=[]; let titleCells=""; for(let c=0;c<10;c++) titleCells+=inlineCell(`${colLetter(c)}1`,c===0?1:0,c===0?"機械浴":""); rowsXml.push(`<row r="1" ht="${titleHt}">${titleCells}</row>`);
+  let groupCells=""; for(let c=0;c<10;c++){const gi=c===2?0:c===5?1:c===8?2:-1; groupCells+=inlineCell(`${colLetter(c)}2`,2,gi>=0?groupTitles[GROUP_KEYS[gi]]:"");} rowsXml.push(`<row r="2" ht="${groupHt}">${groupCells}</row>`);
+  let headCells=""; for(let c=0;c<10;c++) headCells+=inlineCell(`${colLetter(c)}3`,0,""); rowsXml.push(`<row r="3" ht="${groupHt}">${headCells}</row>`);
+  const rowCount=Math.max(16,...GROUP_KEYS.map(k=>sched.groups[k].rows.length));
+  for(let i=0;i<rowCount;i++){let cells=""; for(let c=0;c<10;c++){const ref=`${colLetter(c)}${4+i}`; if(c===0||c===3||c===6||c===9){cells+=inlineCell(ref,0,"");continue} const gi=c<3?0:c<6?1:2; const base=c<3?1:c<6?4:7; const local=c-base; const row=sched.groups[GROUP_KEYS[gi]].rows[i]; const pos=positions[gi][i]||"none"; const border=borderFor(pos); if(local===0) cells+=inlineCell(ref,styleFor(1,true),floorLabelFor(gi,i)); else cells+=inlineCell(ref,styleForName(border),row?row.name:"");} rowsXml.push(`<row r="${4+i}" ht="${dataRowHt}">${cells}</row>`);}
+  const lastRow=3+rowCount;
+  const borderSideXml=(tag,style)=>style==="none"?`<${tag}/>`:`<${tag} style="${style}"><color rgb="FF000000"/></${tag}>`;
+  const borderXml=(l,r,t,b)=>`<border>${borderSideXml("left",l)}${borderSideXml("right",r)}${borderSideXml("top",t)}${borderSideXml("bottom",b)}<diagonal/></border>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="0"/><fonts count="5"><font><sz val="${overallSize}"/><name val="Yu Gothic"/></font><font><b/><sz val="${titleSize}"/><name val="Yu Gothic"/></font><font><b/><sz val="${overallSize}"/><name val="Yu Gothic"/></font><font><sz val="${nameSize}"/><name val="Yu Gothic"/></font><font><b/><sz val="${nameSize}"/><name val="Yu Gothic"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDBE4EC"/><bgColor rgb="FFDBE4EC"/></patternFill></fill></fills><borders count="6"><border><left/><right/><top/><bottom/><diagonal/></border>${borderXml("none","none","none","none")}${borderXml("medium","medium","medium","medium")}${borderXml("medium","medium","medium","none")}${borderXml("medium","medium","none","none")}${borderXml("medium","medium","none","medium")}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellStyleXfs><cellXfs count="19"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>${[1,2,3,4,5].map(b=>`<xf numFmtId="0" fontId="0" fillId="0" borderId="${b}" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1" shrinkToFit="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="${b}" xfId="0" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>`).join("")}${[1,2,3,4,5].map(b=>`<xf numFmtId="0" fontId="4" fillId="0" borderId="${b}" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>`).join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:J${lastRow}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="1" width="2.8" customWidth="1"/><col min="2" max="2" width="6" customWidth="1"/><col min="3" max="3" width="${(()=>{const m=Math.max(...sched.groups.monThu.rows.map(r=>[...r.name.trim()].length),0); return Math.min(24,Math.max(10,Math.round(m*2.4+5)));})()}" customWidth="1"/><col min="4" max="4" width="4.2" customWidth="1"/><col min="5" max="5" width="6" customWidth="1"/><col min="6" max="6" width="${(()=>{const m=Math.max(...sched.groups.tueFri.rows.map(r=>[...r.name.trim()].length),0); return Math.min(24,Math.max(10,Math.round(m*2.4+5)));})()}" customWidth="1"/><col min="7" max="7" width="7.2" customWidth="1"/><col min="8" max="8" width="6" customWidth="1"/><col min="9" max="9" width="${(()=>{const m=Math.max(...sched.groups.wedSat.rows.map(r=>[...r.name.trim()].length),0); return Math.min(24,Math.max(10,Math.round(m*2.4+5)));})()}" customWidth="1"/><col min="10" max="10" width="20" customWidth="1"/></cols><sheetData>${rowsXml.join("")}</sheetData><mergeCells count="1"><mergeCell ref="A1:J1"/></mergeCells><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="1"/></worksheet>`;
+  const workbook=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="機械浴" sheetId="1" r:id="rId1"/></sheets></workbook>`;
+  const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+  const workbookRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+  const contentTypes=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
+  return buildZip([{name:"[Content_Types].xml",data:enc.encode(contentTypes)},{name:"_rels/.rels",data:enc.encode(rels)},{name:"xl/workbook.xml",data:enc.encode(workbook)},{name:"xl/_rels/workbook.xml.rels",data:enc.encode(workbookRels)},{name:"xl/worksheets/sheet1.xml",data:enc.encode(sheet)},{name:"xl/styles.xml",data:enc.encode(styles)}]);
+}
+// --- state ---
+let schedule=defaultSchedule();
+try{const raw=localStorage.getItem("kikaiboku-schedule-v1"); if(raw) schedule=normalize(JSON.parse(raw));}catch(e){}
+let saveState="saved", confirm=null, helpOpen=false, drag=null, dropIndex=null, insertMode=null, pending=null, insertHover=null, focusId=null, moveState=null, moveHover=null, moveFullError=null, exportMessage=null;
+let history=[], historyOpen=false, dataMessage=null, settingsOpen=false;
+function toggleSettings(){settingsOpen=!settingsOpen; render();}
+try{const rawH=localStorage.getItem("kikaiboku-history-v1"); if(rawH){const parsedH=JSON.parse(rawH); if(Array.isArray(parsedH)) history=parsedH.filter(h=>h&&h.id&&h.savedAt&&h.schedule).map(h=>({id:String(h.id),savedAt:String(h.savedAt),label:String(h.label||""),schedule:normalize(h.schedule)}));}}catch(e){history=[];}
+function historyCountFor(sched){try{return GROUP_KEYS.reduce((n,k)=>n+sched.groups[k].rows.filter(r=>r.name.trim()).length,0)}catch(e){return 0}}
+function saveHistoryToStorage(){try{localStorage.setItem("kikaiboku-history-v1",JSON.stringify(history))}catch(e){}}
+function pushHistory(label){const entry={id:uid(),savedAt:new Date().toISOString(),label:label||"",schedule:JSON.parse(JSON.stringify(schedule))}; history.unshift(entry); history=history.slice(0,10); saveHistoryToStorage(); return entry;}
+function formatHistoryDate(iso){try{const d=new Date(iso); return `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`}catch(e){return "";}}
+let pendingBlurGuard=false, saveTimer=null, firstSave=true;
+const nameInputs={};
+function filledCount(){return GROUP_KEYS.reduce((n,k)=>n+schedule.groups[k].rows.filter(r=>r.name.trim()).length,0)}
+function filledCountFor(g,s){return s.groups[g].rows.filter(r=>r.name.trim()).length}
+function scheduleSave(){
+  if(firstSave){firstSave=false;return}
+  if(saveTimer) clearTimeout(saveTimer);
+  setSaveState("saving");
+  saveTimer=setTimeout(()=>{try{localStorage.setItem("kikaiboku-schedule-v1",JSON.stringify(schedule)); setSaveState("saved");}catch(e){setSaveState("error");}},800);
+}
+function setSaveState(v){saveState=v; const dot=document.getElementById("saveDot"); const txt=document.getElementById("saveText"); const map={saved:"保存できました",saving:"保存しています…",error:"保存できませんでした",offline:"保存はできません"}; txt.textContent=map[v]; dot.className="dot"+(v==="saving"?" busy":v==="saved"?"":v==="error"?" error":"");}
+function setSchedule(fn){schedule=fn(schedule); scheduleSave(); render();}
+function groupPosFor(group){const pos={}; group.rows.forEach((r,idx)=>{if(!r.name.trim()||!r.floor){pos[idx]="none";return} const prev=group.rows[idx-1],next=group.rows[idx+1]; const prevSame=!!prev&&!!prev.name.trim()&&prev.floor===r.floor; const nextSame=!!next&&!!next.name.trim()&&next.floor===r.floor; pos[idx]=!prevSame&&!nextSame?"single":!prevSame?"top":!nextSame?"end":"middle";}); return pos;}
+// --- actions ---
+function moveRow(group,index,delta){setSchedule(s=>{const rows=[...s.groups[group].rows]; const next=index+delta; if(next<0||next>=rows.length) return s; [rows[index],rows[next]]=[rows[next],rows[index]]; return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};});}
+function startInsert(group){if(insertMode?.group===group) return; setPending(null); const placeholderId=uid(); insertHover=null; setSchedule(s=>{let groups={...s.groups}; if(insertMode){const old=insertMode; groups={...groups,[old.group]:{...groups[old.group],rows:groups[old.group].rows.filter(r=>r.id!==old.placeholderId)}};} const targetRows=[...groups[group].rows]; targetRows.splice(0,0,{id:placeholderId,name:"",floor:""}); groups={...groups,[group]:{...groups[group],rows:targetRows}}; return {...s,groups};}); insertMode={group,placeholderId}; render();}
+function cancelInsert(){if(!insertMode) return; const {group,placeholderId}=insertMode; insertMode=null; insertHover=null; setSchedule(s=>({...s,groups:{...s.groups,[group]:{...s.groups[group],rows:s.groups[group].rows.filter(r=>r.id!==placeholderId)}}})); render();}
+function cancelPending(){if(!pending) return; pendingBlurGuard=false; const {group,placeholderId}=pending; pending=null; setSchedule(s=>({...s,groups:{...s.groups,[group]:{...s.groups[group],rows:s.groups[group].rows.filter(r=>r.id!==placeholderId)}}})); render();}
+function confirmPending(){if(!pending) return; pendingBlurGuard=false; pending=null; render();}
+function confirmInsertAt(group,targetIndex){if(!insertMode||insertMode.group!==group) return; const {placeholderId}=insertMode; insertMode=null; insertHover=null; pending={group,placeholderId}; focusId=placeholderId; setSchedule(s=>{const rows=[...s.groups[group].rows]; const phIndex=rows.findIndex(r=>r.id===placeholderId); if(phIndex===-1) return s; if(targetIndex===phIndex) return s; const [ph]=rows.splice(phIndex,1); let insertAt=targetIndex>phIndex?targetIndex-1:targetIndex; insertAt=Math.max(0,Math.min(insertAt,rows.length)); rows.splice(insertAt,0,ph); const prevRow=rows[insertAt-1],nextRow=rows[insertAt+1]; if(prevRow&&nextRow&&prevRow.floor&&prevRow.floor===nextRow.floor) rows[insertAt]={...ph,floor:prevRow.floor}; return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};}); render();}
+function movePendingAt(group,targetIndex){if(!pending||pending.group!==group) return; const {placeholderId}=pending; insertHover=null; focusId=placeholderId; setSchedule(s=>{const rows=[...s.groups[group].rows]; const phIndex=rows.findIndex(r=>r.id===placeholderId); if(phIndex===-1) return s; if(targetIndex===phIndex) return s; const [ph]=rows.splice(phIndex,1); let insertAt=targetIndex>phIndex?targetIndex-1:targetIndex; insertAt=Math.max(0,Math.min(insertAt,rows.length)); rows.splice(insertAt,0,ph); const prevRow=rows[insertAt-1],nextRow=rows[insertAt+1]; rows[insertAt]={...ph,floor:prevRow&&nextRow&&prevRow.floor&&prevRow.floor===nextRow.floor?prevRow.floor:""}; return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};}); render();}
+function confirmInsertAtBottom(group){if(!insertMode||insertMode.group!==group) return; const {placeholderId}=insertMode; insertMode=null; insertHover=null; pending={group,placeholderId}; focusId=placeholderId; setSchedule(s=>{const rows=[...s.groups[group].rows]; const phIndex=rows.findIndex(r=>r.id===placeholderId); if(phIndex===-1) return s; const [ph]=rows.splice(phIndex,1); rows.push(ph); return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};}); render();}
+function removeRow(group,index){setSchedule(s=>{const rows=s.groups[group].rows.filter((_,i)=>i!==index); return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows:rows.length?rows:[{id:uid(),name:"",floor:""}]}}};});}
+function updateRow(group,index,field,value){setSchedule(s=>{const rows=s.groups[group].rows.map((r,i)=>i===index?{...r,[field]:value}:r); return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};});}
+// move
+function cancelMove(){moveState=null; moveHover=null; moveFullError=null; render();}
+function toggleMove(){if(moveState){cancelMove();return} if(insertMode||pending) return; moveFullError=null; moveHover=null; moveState={phase:"selectPerson"}; render();}
+function reselectPerson(){moveFullError=null; moveHover=null; moveState={phase:"selectPerson"}; render();}
+function handleMoveRowClick(group,index,row){
+  if(!moveState) return false;
+  if(moveState.phase==="selectPerson"){if(!row.name.trim()) return true; moveFullError=null; moveHover=null; moveState={phase:"selectDest",personId:row.id,personGroup:group,personName:row.name.trim()}; render(); return true;}
+  if(moveState.phase==="selectDest"){
+    if(row.id===moveState.personId) return true;
+    if(row.name.trim()&&group===moveState.personGroup){moveFullError=null; moveHover=null; moveState={phase:"selectDest",personId:row.id,personGroup:group,personName:row.name.trim()}; render(); return true;}
+    if(group!==moveState.personGroup&&filledCountFor(group,schedule)>=16){moveFullError=`${GROUP_META[group].title}はいっぱいです`; render(); return true;}
+    moveFullError=null; moveHover=null; moveState={phase:"confirm",personId:moveState.personId,personGroup:moveState.personGroup,personName:moveState.personName,destGroup:group,destIndex:index,destBottom:false}; render(); return true;
+  }
+  return true;
+}
+function handleMoveToBottom(group){if(!moveState||moveState.phase!=="selectDest") return; if(group!==moveState.personGroup&&filledCountFor(group,schedule)>=16){moveFullError=`${GROUP_META[group].title}はいっぱいです`; render(); return;} moveFullError=null; moveHover=null; moveState={phase:"confirm",personId:moveState.personId,personGroup:moveState.personGroup,personName:moveState.personName,destGroup:group,destIndex:-1,destBottom:true}; render();}
+function confirmMove(){
+  if(!moveState||moveState.phase!=="confirm") return; const {personId,personGroup,destGroup,destIndex,destBottom}=moveState;
+  setSchedule(s=>{
+    if(destGroup!==personGroup&&filledCountFor(destGroup,s)>=16) return s;
+    if(destGroup===personGroup){
+      const rows=[...s.groups[personGroup].rows]; const personIdx=rows.findIndex(r=>r.id===personId); if(personIdx===-1) return s; const [person]=rows.splice(personIdx,1); let insertAt; if(destBottom){const lastFilled=rows.map((r,i)=>r.name.trim()?i:-1).reduce((a,b)=>Math.max(a,b),-1); insertAt=lastFilled+1;} else {if(destIndex===personIdx||destIndex===personIdx+1) return s; insertAt=destIndex>personIdx?destIndex-1:destIndex;} insertAt=Math.max(0,Math.min(insertAt,rows.length)); rows.splice(insertAt,0,person); return {...s,groups:{...s.groups,[personGroup]:{...s.groups[personGroup],rows}}};
+    }
+    const sourceRows=[...s.groups[personGroup].rows]; const personIdx=sourceRows.findIndex(r=>r.id===personId); if(personIdx===-1) return s; const [person]=sourceRows.splice(personIdx,1); sourceRows.push({id:uid(),name:"",floor:""}); const destRows=[...s.groups[destGroup].rows]; let insertAt; if(destBottom){const lastFilled=destRows.map((r,i)=>r.name.trim()?i:-1).reduce((a,b)=>Math.max(a,b),-1); insertAt=lastFilled+1;} else insertAt=destIndex; insertAt=Math.max(0,Math.min(insertAt,destRows.length)); destRows.splice(insertAt,0,person); let emptyIdx=-1; for(let i=destRows.length-1;i>=0;i--){if(destRows[i].id!==person.id&&!destRows[i].name.trim()){emptyIdx=i;break}} if(emptyIdx!==-1) destRows.splice(emptyIdx,1);
+    return {...s,groups:{...s.groups,[personGroup]:{...s.groups[personGroup],rows:sourceRows},[destGroup]:{...s.groups[destGroup],rows:destRows}}};
+  });
+  cancelMove();
+}
+function clearAll(){pushHistory("全部消す前の状態"); insertMode=null; pending=null; insertHover=null; setSchedule(s=>({...s,groups:Object.fromEntries(GROUP_KEYS.map(k=>[k,{rows:s.groups[k].rows.map(r=>({...r,name:"",floor:""}))}]))})); confirm=null; render();}
+function resetAll(){pushHistory("はじめに戻す前の状態"); insertMode=null; pending=null; insertHover=null; schedule=defaultSchedule(); firstSave=false; scheduleSave(); confirm=null; render();}
+function exportData(){try{const payload={app:"kikaiboku",version:1,savedAt:new Date().toISOString(),schedule:JSON.parse(JSON.stringify(schedule))}; const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="機械浴_曜日別利用者表_データ.json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); dataMessage="データを出しました";}catch(e){dataMessage="データを出せませんでした";} render();}
+function importDataFromText(text){try{const parsed=JSON.parse(text); const rawSched=parsed&&parsed.schedule?parsed.schedule:parsed; if(!rawSched||typeof rawSched!=="object"||!rawSched.groups) throw new Error("bad"); const next=normalize(rawSched); pushHistory("読み込み前の状態"); schedule=next; firstSave=false; scheduleSave(); dataMessage="データを読み込みました";}catch(e){dataMessage="読み込めませんでした。データを出したときのファイルを選んでください";} render();}
+
+function colLettersToNum(letters){let n=0; for(let i=0;i<letters.length;i++){n=n*26+(letters.charCodeAt(i)-64);} return n;}
+function cellRefToPos(ref){const m=/^([A-Z]+)(\d+)$/.exec(ref||""); if(!m) return null; return {col:colLettersToNum(m[1]), row:parseInt(m[2],10)};}
+function gridGet(grid,row,col){return (grid[row]&&grid[row][col])||"";}
+function isFloorText(v){if(!v) return false; const s=String(v).trim(); if(s==="〃"||s==="″"||s==="同上"||s==="同"||s==="〃階") return true; if(/^[２３23]$/.test(s)) return true; if(/^[２３23]階$/.test(s)) return true; return false;}
+function floorFromText(v){if(!v) return null; const s=String(v).trim(); if(s==="〃"||s==="″"||s==="同上"||s==="同") return "same"; if(s.includes("2")||s.includes("２")) return "2"; if(s.includes("3")||s.includes("３")) return "3"; return null;}
+function isIgnoreName(v){if(!v) return true; const s=String(v).trim(); if(!s) return true; if(s==="機械浴"||s==="名前"||s==="氏名"||s==="フロア"||s==="階"||s==="月・木"||s==="火・金"||s==="水・土"||s==="水・木") return true; if(/^[A-Z]$/.test(s)) return true; if(/^[A-Za-z]\s*$/.test(s)) return true; if(/^(R\d+|H\d+|S\d+)?\/?\d{1,2}\/\d{1,2}(\/\d{1,2})?$/.test(s)) return true; if(/^\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}$/.test(s)) return true; if(s.length<=1&&/[A-Za-z]/.test(s)) return true; return false;}
+function groupKeyFromLabel(v){if(!v) return null; const s=String(v); if(s.includes("月")&&s.includes("木")) return "monThu"; if(s.includes("火")&&s.includes("金")) return "tueFri"; if(s.includes("水")&&(s.includes("土")||s.includes("木"))) return "wedSat"; return null;}
+async function unzipXlsx(buf){const view=new DataView(buf); let eocd=-1; for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--){if(view.getUint32(i,true)===0x06054b50){eocd=i; break;}} if(eocd<0) throw new Error("zip"); const count=view.getUint16(eocd+10,true); let off=view.getUint32(eocd+16,true); const out=new Map(); for(let n=0;n<count;n++){if(view.getUint32(off,true)!==0x02014b50) break; const method=view.getUint16(off+10,true); const compSize=view.getUint32(off+20,true); const nameLen=view.getUint16(off+28,true); const extraLen=view.getUint16(off+30,true); const commentLen=view.getUint16(off+32,true); const localOff=view.getUint32(off+42,true); const name=new TextDecoder().decode(new Uint8Array(buf,off+46,nameLen)); const lNameLen=view.getUint16(localOff+26,true); const lExtraLen=view.getUint16(localOff+28,true); const dataStart=localOff+30+lNameLen+lExtraLen; const comp=new Uint8Array(buf,dataStart,compSize); let raw; if(method===0) raw=comp; else if(method===8){if(typeof DecompressionStream==="undefined") throw new Error("deflate"); const ds=new DecompressionStream("deflate-raw"); const stream=new Blob([comp]).stream().pipeThrough(ds); raw=new Uint8Array(await new Response(stream).arrayBuffer());} else throw new Error("method"); out.set(name,raw); off+=46+nameLen+extraLen+commentLen;} return out;}
+function parseXlsxGrid(files){const parser=new DOMParser(); let shared=[]; if(files.has("xl/sharedStrings.xml")){const ssText=new TextDecoder().decode(files.get("xl/sharedStrings.xml")); const ssDoc=parser.parseFromString(ssText,"application/xml"); const sis=ssDoc.getElementsByTagName("si"); for(let i=0;i<sis.length;i++){let txt=""; const ts=sis[i].getElementsByTagName("t"); for(let j=0;j<ts.length;j++) txt+=ts[j].textContent||""; shared.push(txt);}} const sheetNames=[...files.keys()].filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort(); let bestGrid=null, bestScore=-1; for(const sname of sheetNames){const sText=new TextDecoder().decode(files.get(sname)); const doc=parser.parseFromString(sText,"application/xml"); const grid={}; const cells=doc.getElementsByTagName("c"); for(let i=0;i<cells.length;i++){const c=cells[i]; const ref=c.getAttribute("r")||""; const pos=cellRefToPos(ref); if(!pos) continue; let val=""; const t=c.getAttribute("t"); const vEl=c.getElementsByTagName("v")[0]; const isEl=c.getElementsByTagName("is")[0]; if(t==="s"&&vEl){const idx=parseInt((vEl.textContent||"").trim(),10); val=shared[idx]||"";} else if(isEl){const ts=isEl.getElementsByTagName("t"); for(let j=0;j<ts.length;j++) val+=ts[j].textContent||"";} else if(vEl){val=vEl.textContent||"";} val=String(val).trim(); if(!val) continue; if(!grid[pos.row]) grid[pos.row]={}; grid[pos.row][pos.col]=val;} let score=0; for(const r in grid){for(const cc in grid[r]){if(groupKeyFromLabel(grid[r][cc])) score++;}} if(score>bestScore){bestScore=score; bestGrid=grid; if(score>=3) break;}} return bestGrid||{};}
+function parseCsvGrid(text){const grid={}; let row=1, col=1, cur="", inQ=false; const pushCell=()=>{const v=cur.trim(); if(v){if(!grid[row]) grid[row]={}; grid[row][col]=v;} cur=""; col++;}; const pushRow=()=>{pushCell(); row++; col=1;}; for(let i=0;i<text.length;i++){const ch=text[i]; if(inQ){if(ch==='"'){if(text[i+1]==='"'){cur+='"'; i++;} else inQ=false;} else cur+=ch;} else if(ch==='"'){inQ=true;} else if(ch===","){pushCell();} else if(ch==="\r"){if(text[i+1]==="\n") i++; pushRow();} else if(ch==="\n"){pushRow();} else cur+=ch;} if(cur.trim()||col>1) pushCell(); return grid;}
+function gridToGroups(grid){const headers={}; for(const rStr in grid){const r=parseInt(rStr,10); for(const cStr in grid[r]){const c=parseInt(cStr,10); const k=groupKeyFromLabel(grid[r][c]); if(k&&!headers[k]) headers[k]={row:r,col:c};}} const result={}; for(const key of GROUP_KEYS){const h=headers[key]; if(!h){result[key]=null; continue;} const candCols=[h.col-1,h.col,h.col+1,h.col+2].filter(cc=>cc>=1); let bestCol=h.col, bestCount=-1; for(const cc of candCols){let cnt=0; for(let rr=h.row+1;rr<=h.row+40;rr++){const v=gridGet(grid,rr,cc); if(!v) continue; if(isFloorText(v)) continue; if(groupKeyFromLabel(v)) continue; if(isIgnoreName(v)) continue; cnt++;} if(cnt>bestCount){bestCount=cnt; bestCol=cc;}} const nameCol=bestCol; let floorCol=null; for(let rr=h.row+1;rr<=h.row+40;rr++){const v=gridGet(grid,rr,nameCol-1); if(v&&isFloorText(v)){floorCol=nameCol-1; break;}} let curFloor=""; const collected=[]; for(let rr=h.row+1;rr<=h.row+60&&collected.length<40;rr++){const fRaw=floorCol?gridGet(grid,rr,floorCol):""; if(fRaw){const f=floorFromText(fRaw); if(f==="2"||f==="3") curFloor=f; else if(f==="same"){} else if(fRaw&&/^[２３23]階/.test(fRaw)) curFloor=f||curFloor;} let nRaw=gridGet(grid,rr,nameCol); if(!nRaw) continue; nRaw=nRaw.trim(); if(!nRaw) continue; if(isFloorText(nRaw)){const f=floorFromText(nRaw); if(f==="2"||f==="3") curFloor=f; continue;} if(groupKeyFromLabel(nRaw)) continue; if(isIgnoreName(nRaw)) continue; const m=/^([２３23]階)\s*(.+)$/.exec(nRaw); if(m){const f=floorFromText(m[1]); if(f==="2"||f==="3") curFloor=f; nRaw=m[2].trim(); if(!nRaw) continue;} if(isIgnoreName(nRaw)) continue; collected.push({id:uid(),name:nRaw,floor:curFloor});} result[key]=collected;} return {headers,result};}
+async function importExcelFile(file){try{const name=(file.name||"").toLowerCase(); let grid=null; if(name.endsWith(".csv")){const text=await file.text(); grid=parseCsvGrid(text);} else if(name.endsWith(".xlsx")){const buf=await file.arrayBuffer(); const files=await unzipXlsx(buf); grid=parseXlsxGrid(files);} else{dataMessage="エクセル（.xlsx）かCSVを選んでください。古い .xls のときは .xlsx か .csv で保存し直してください"; render(); return;} const {headers,result}=gridToGroups(grid); const foundKeys=GROUP_KEYS.filter(k=>headers[k]); if(!foundKeys.length){dataMessage="月・木・火・金・水・土の見出しが見つかりませんでした。見出しの下に名前がある表を選んでください"; render(); return;} pushHistory("読み込み前の状態"); const nextGroups={}; let counts=[]; for(const key of GROUP_KEYS){if(result[key]===null){nextGroups[key]=schedule.groups[key]; counts.push(`${GROUP_META[key].title}はそのまま`);} else{const rows=result[key].map(r=>({id:r.id,name:r.name,floor:r.floor})); while(rows.length<16) rows.push({id:uid(),name:"",floor:""}); nextGroups[key]={rows}; counts.push(`${GROUP_META[key].title} ${result[key].length}人`);}} schedule={...schedule,groups:nextGroups}; firstSave=false; scheduleSave(); dataMessage=`エクセルから読み込みました（${counts.join("・")}）`; render();}catch(e){dataMessage="エクセルから読み込めませんでした。エクセルで開いて .xlsx か .csv で保存し直して、もう一度選んでください"; render();}}
+function restoreHistory(id){const entry=history.find(h=>h.id===id); if(!entry) return; pushHistory("戻す前の状態"); schedule=JSON.parse(JSON.stringify(entry.schedule)); firstSave=false; scheduleSave(); dataMessage="履歴に戻しました"; render();}
+function deleteHistory(id){history=history.filter(h=>h.id!==id); saveHistoryToStorage(); dataMessage="履歴を消しました"; render();}
+function toggleHistory(){historyOpen=!historyOpen; render();}
+function exportExcel(){try{const bytes=buildXlsx(schedule); const blob=new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="機械浴_曜日別利用者表.xlsx"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); exportMessage="エクセルで出しました";}catch(e){exportMessage="エクセルで出せませんでした";} render();}
+function setPending(v){pending=v}
+// --- render ---
+function render(){
+  const sheet=document.getElementById("sheet"); sheet.style.setProperty("--fs",schedule.fontSize+"px"); sheet.style.setProperty("--name-fs",schedule.nameFontSize+"px");
+  document.getElementById("toolbarSub").textContent=`名前が入っているのは ${filledCount()}人です ・ A4横1枚 ・ 左側を折って使います`;
+  document.getElementById("font-size-all").value=schedule.fontSize; document.getElementById("fontAllVal").textContent=schedule.fontSize+"px";
+  document.getElementById("font-size-name").value=schedule.nameFontSize; document.getElementById("fontNameVal").textContent=schedule.nameFontSize+"px";
+  setSaveState(saveState);
+  document.getElementById("exportMsg").textContent=exportMessage||"";
+  const dm=document.getElementById("dataMsg"); if(dm) dm.textContent=dataMessage||"";
+  const ht=document.getElementById("historyToggleBtn"); if(ht) ht.textContent=`履歴を見る ${historyOpen?"▲":"▼"}（${history.length}件）`;
+  const hb=document.getElementById("historyBox");
+  const st=document.getElementById("settingsToggle"); if(st) st.textContent=`データ・履歴・設定 ${settingsOpen?"▲":"▼"}`;
+  const sp=document.getElementById("settingsPanel"); if(sp) sp.style.display=settingsOpen?"block":"none";
+  if(hb){
+    if(!historyOpen||!settingsOpen){hb.style.display="none";}
+    else{
+      hb.style.display="block";
+      if(!history.length){hb.innerHTML=`<div>まだ履歴がありません。「今を履歴に残す」をおすと、ここに残ります。</div><div class="history-note">全部消す・はじめに戻す・データを読み込む前にも、自動で残ります。最大10件まで残ります。</div>`;}
+      else{
+        hb.innerHTML=`<div style="font-weight:800;margin-bottom:4px">前の表に戻すときは「この状態に戻す」をおしてください。今の表は、戻す前に自動で履歴に残ります。</div>`+history.map(h=>`<div class="history-item"><span class="history-meta">${formatHistoryDate(h.savedAt)}${h.label?` ・ ${h.label}`:""}</span><span class="history-note">${historyCountFor(h.schedule)}人</span><button class="primary" data-restore="${h.id}">この状態に戻す</button><button class="danger" data-del="${h.id}">消す</button></div>`).join("")+`<div class="history-note">最大10件まで残ります。古いものから自動で消えます。</div>`;
+        hb.querySelectorAll("[data-restore]").forEach(b=>{b.onclick=()=>restoreHistory(b.getAttribute("data-restore"));});
+        hb.querySelectorAll("[data-del]").forEach(b=>{b.onclick=()=>deleteHistory(b.getAttribute("data-del"));});
+      }
+    }
+  }
+  // move button
+  const moveBtn=document.getElementById("moveBtn"); moveBtn.className="action-btn move-btn move-btn--hero"+(moveState?" move-btn--active":""); moveBtn.disabled=!!insertMode||!!pending;
+  document.getElementById("clearBtn").disabled=!!moveState; document.getElementById("resetBtn").disabled=!!moveState;
+  // help
+  document.getElementById("helpBox").style.display=helpOpen?"block":"none"; document.getElementById("helpToggle").textContent=`つかいかた ${helpOpen?"▲":"▼"}`;
+  // confirm bar
+  const cb=document.getElementById("confirmBar"); if(confirm){cb.style.display="flex"; cb.innerHTML=`<span>${confirm==="clear"?"名前を全部消します。文字の大きさはそのままです。":"表と文字の大きさを、はじめの状態に戻します。"}</span><button class="action-btn danger" id="confirmYes">${confirm==="clear"?"全部消す":"はじめに戻す"}</button><button class="action-btn" id="confirmNo">やめる</button>`; document.getElementById("confirmYes").onclick=()=>{confirm==="clear"?clearAll():resetAll()}; document.getElementById("confirmNo").onclick=()=>{confirm=null; render();};} else cb.style.display="none";
+  // move banner
+  const mb=document.getElementById("moveBanner"); if(moveState){mb.style.display="flex"; if(moveState.phase==="selectPerson") mb.innerHTML=`<span>移す人を選んでください</span><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`; else if(moveState.phase==="selectDest") mb.innerHTML=`<span>${moveState.personName}さんをどこに移しますか？ 移す先の行をおしてください</span>${moveFullError?`<span class="move-banner-error">${moveFullError}</span>`:""}<button class="move-banner-btn" id="mbReselect">選び直す</button><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`; else mb.innerHTML=`<span>${moveState.personName}さんを ${GROUP_META[moveState.personGroup].title} から ${GROUP_META[moveState.destGroup].title} へ移しますか？</span><button class="move-banner-btn primary" id="mbConfirm">確定</button><button class="move-banner-btn" id="mbReselect">選び直す</button><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`; const c=document.getElementById("mbCancel"); if(c) c.onclick=cancelMove; const r=document.getElementById("mbReselect"); if(r) r.onclick=reselectPerson; const cf=document.getElementById("mbConfirm"); if(cf) cf.onclick=confirmMove; } else mb.style.display="none";
+  // groups
+  const left=document.getElementById("leftTables"); const right=document.getElementById("rightTable"); left.innerHTML=""; right.innerHTML="";
+  GROUP_KEYS.forEach(key=>{
+    const meta=GROUP_META[key]; const group=schedule.groups[key];
+    const isInsertGroup=insertMode?.group===key, isPendingGroup=pending?.group===key;
+    const placeholderId=insertMode?.placeholderId, pendingId=pending?.placeholderId;
+    const pendingIndex=pendingId?group.rows.findIndex(r=>r.id===pendingId):-1;
+    const movePersonId=moveState&&moveState.phase!=="selectPerson"?moveState.personId:null;
+    const isMoveDestPhase=moveState?.phase==="selectDest";
+    const pos=groupPosFor(group);
+    const sec=document.createElement("section"); sec.className="roster";
+    const maxLen=group.rows.reduce((m,r)=>Math.max(m,[...r.name.trim()].length),0);
+    const boxEm=Math.min(14,Math.max(6,maxLen+2));
+    sec.style.setProperty("--name-box-w",boxEm+"em");
+    sec.innerHTML=`<div class="roster-head"><span class="roster-head-title">${meta.title}</span></div><button class="add-row add-row-top" type="button">${isInsertGroup?"場所を選んでいます…":"＋ 新しく名前を入れる"}</button><div class="column-head"><span>フロア</span><span>名前</span><span></span></div>`;
+    sec.querySelector(".add-row").disabled=isInsertGroup||!!moveState; sec.querySelector(".add-row").onclick=()=>startInsert(key);
+    if(isInsertGroup||isPendingGroup){
+      const b=document.createElement("div"); b.className=`insert-banner ${isInsertGroup?"insert-banner--select":"insert-banner--pending"}`;
+      if(isPendingGroup) b.style.setProperty("--pending-index",Math.max(0,pendingIndex));
+      if(isInsertGroup){b.innerHTML=`<span>どこに入れますか？ 入れたい場所をおしてください</span><button class="insert-banner-btn" id="ibBottom">一番下に入れる</button><button class="insert-banner-btn cancel" id="ibCancel">やめる</button>`; b.querySelector("#ibBottom").onclick=()=>confirmInsertAtBottom(key); b.querySelector("#ibCancel").onclick=cancelInsert;}
+      else {b.innerHTML=`<button class="insert-banner-btn" id="ibName">名前入力</button><button class="insert-banner-btn cancel" id="ibCancel">キャンセル</button>`; b.querySelector("#ibName").onclick=()=>confirmPending(); b.querySelector("#ibCancel").onclick=cancelPending;}
+      sec.appendChild(b);
+    }
+    const rowsDiv=document.createElement("div"); rowsDiv.className="rows";
+    group.rows.forEach((row,i)=>{
+      const isPlaceholder=row.id===placeholderId, isPendingRow=row.id===pendingId, isYellow=isPlaceholder||isPendingRow;
+      const showGuide=((isInsertGroup&&!isPlaceholder)||(isPendingGroup&&!isPendingRow))&&insertHover===i;
+      const isMovePerson=row.id===movePersonId;
+      const isMovePickable=!!moveState&&(moveState.phase==="selectPerson"?!!row.name.trim():moveState.phase==="selectDest"?row.id!==movePersonId:false);
+      const isReselectCandidate=moveState?.phase==="selectDest"&&!!row.name.trim()&&key===moveState.personGroup&&row.id!==movePersonId;
+      const showMoveGuide=isMoveDestPhase&&!isReselectCandidate&&moveHover?.group===key&&moveHover.index===i&&row.id!==movePersonId;
+      const p=pos[i]||"none"; const prevPos=i>0?pos[i-1]||"none":"none"; const groupClass=p==="none"?"":`group-${p}${prevPos!=="none"&&(p==="top"||p==="single")?" group-after":""}`;
+      const floorLabel=!row.floor?"":p==="top"||p==="single"?`${row.floor}階`:"";
+      const floorClass=!row.floor?"floor-cell--empty":"";
+      const floorDisabled=isInsertGroup||!!pending||!!moveState;
+      const rowEl=document.createElement("div"); rowEl.className=`row ${drag?.group===key&&drag.index===i?"dragging":""} ${dropIndex===i&&drag?.group===key?"drop-target":""} ${isYellow?"pending-edit insert-placeholder":""} ${showGuide?"insert-guide":""} ${((isInsertGroup&&!isPlaceholder)||(isPendingGroup&&!isPendingRow))?"insert-pickable":""} ${isMovePerson?"move-selected":""} ${isMovePickable?"move-pickable":""} ${showMoveGuide?"move-guide":""} ${groupClass}`;
+      rowEl.draggable=!isInsertGroup&&!pending&&!moveState;
+      rowEl.onmousedown=(e)=>{if(isPendingGroup&&!isPendingRow) e.preventDefault(); else if(isPendingRow) pendingBlurGuard=true;};
+      rowEl.onclick=(e)=>{if(handleMoveRowClick(key,i,row)) return; if(isInsertGroup&&!isPlaceholder) confirmInsertAt(key,i); else if(isPendingGroup&&!isPendingRow) movePendingAt(key,i); else if(isPendingRow&&!(e.target instanceof HTMLInputElement)&&!(e.target instanceof HTMLButtonElement)) nameInputs[row.id]?.focus(); pendingBlurGuard=false;};
+      rowEl.onmouseenter=()=>{if((isInsertGroup||isPendingGroup)){insertHover=i; document.querySelectorAll('.row.insert-guide').forEach(el=>el.classList.remove('insert-guide')); if(!isPlaceholder && !isPendingRow) rowEl.classList.add('insert-guide');} if(isMoveDestPhase){moveHover={group:key,index:i}; document.querySelectorAll('.row.move-guide').forEach(el=>el.classList.remove('move-guide')); if(!isReselectCandidate && row.id!==movePersonId) rowEl.classList.add('move-guide');}};
+      rowEl.onmouseleave=()=>{if((isInsertGroup||isPendingGroup)){insertHover=null; rowEl.classList.remove('insert-guide');} if(isMoveDestPhase){moveHover=null; rowEl.classList.remove('move-guide');}};
+      rowEl.ondragstart=(e)=>{if(e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement){e.preventDefault();return} drag={group:key,index:i}; render();};
+      rowEl.ondragover=(e)=>{if(drag?.group===key){e.preventDefault(); if(dropIndex!==i){dropIndex=i; document.querySelectorAll('.row.drop-target').forEach(el=>el.classList.remove('drop-target')); rowEl.classList.add('drop-target');}}};
+      rowEl.ondrop=(e)=>{e.preventDefault(); if(drag&&drag.group===key&&drag.index!==i){const rows=[...group.rows]; const [item]=rows.splice(drag.index,1); rows.splice(i,0,item); setSchedule(s=>({...s,groups:{...s.groups,[key]:{...s.groups[key],rows}}}));} drag=null; dropIndex=null; render();};
+      rowEl.ondragend=()=>{drag=null; dropIndex=null; render();};
+      const floorBtn=document.createElement("button"); floorBtn.className=`floor-cell ${floorClass}`; floorBtn.type="button"; floorBtn.disabled=floorDisabled; floorBtn.textContent=floorLabel||"—"; floorBtn.onmousedown=e=>e.stopPropagation(); floorBtn.onclick=e=>{e.stopPropagation(); if(floorDisabled) return; updateRow(key,i,"floor",row.floor===""?"2":row.floor==="2"?"3":"");};
+      const inner=document.createElement("div"); inner.className="row-inner";
+      const nameCell=document.createElement("div"); nameCell.className=`cell name-cell ${groupClass}`;
+      const inp=document.createElement("input"); inp.placeholder="名前入力"; inp.value=row.name; inp.readOnly=!!moveState||(isInsertGroup&&!isPlaceholder)||(isPendingGroup&&!isPendingRow); nameInputs[row.id]=inp;
+      inp.onkeydown=e=>{if(e.key==="Enter"&&isPendingRow){e.preventDefault(); confirmPending();} else if(e.key==="Escape"&&isPendingRow){e.preventDefault(); cancelPending();} else if(e.key==="Escape"&&isPlaceholder){e.preventDefault(); cancelInsert();}};
+      inp.onblur=()=>{if(pendingBlurGuard){pendingBlurGuard=false; return} if(isPendingRow&&row.name.trim()) confirmPending();};
+      inp.onchange=e=>updateRow(key,i,"name",e.target.value);
+      // iOS: inputイベントでも即反映して太枠を更新
+      inp.oninput=e=>{row.name=e.target.value; schedule.groups[key].rows[i].name=e.target.value; scheduleSave(); const p2=groupPosFor(schedule.groups[key]); const nc=inp.parentElement; nc.className=`cell name-cell ${p2[i]!=="none"?`group-${p2[i]}${i>0&&p2[i-1]!=="none"&&(p2[i]==="top"||p2[i]==="single")?" group-after":""}`:""}`;};
+      nameCell.appendChild(inp);
+      const controls=document.createElement("div"); controls.className="controls-cell"; controls.onclick=e=>e.stopPropagation();
+      if(isPendingRow){controls.innerHTML=`<span class="row-controls"><button class="mini-btn confirm-btn" type="button">確定</button><button class="mini-btn delete" type="button">×</button></span>`; controls.querySelector(".confirm-btn").onmousedown=e=>e.preventDefault(); controls.querySelector(".confirm-btn").onclick=()=>confirmPending(); controls.querySelector(".delete").onmousedown=e=>e.preventDefault(); controls.querySelector(".delete").onclick=()=>cancelPending();}
+      else {controls.innerHTML=`<span class="row-controls"><button class="mini-btn" type="button">↑</button><button class="mini-btn" type="button">↓</button><button class="mini-btn delete" type="button">×</button></span>`; const btns=controls.querySelectorAll("button"); btns[0].disabled=isInsertGroup||!!pending||!!moveState; btns[0].onclick=()=>moveRow(key,i,-1); btns[1].disabled=isInsertGroup||!!pending||!!moveState; btns[1].onclick=()=>moveRow(key,i,1); btns[2].disabled=isInsertGroup||!!pending||!!moveState; btns[2].onclick=()=>removeRow(key,i);}
+      inner.appendChild(nameCell); inner.appendChild(controls);
+      rowEl.appendChild(floorBtn); rowEl.appendChild(inner);
+      rowsDiv.appendChild(rowEl);
+    });
+    sec.appendChild(rowsDiv);
+    if(isMoveDestPhase){const b=document.createElement("button"); b.className="move-bottom-btn"; b.type="button"; b.textContent="この曜日の一番下に移す"; b.onclick=()=>handleMoveToBottom(key); sec.appendChild(b);}
+    if(key==="wedSat") right.appendChild(sec); else left.appendChild(sec);
+  });
+  if(focusId){setTimeout(()=>{const el=nameInputs[focusId]; if(el) el.focus(); focusId=null;},0);}
+}
+// toolbar events
+document.getElementById("font-size-all").onchange=e=>{setSchedule(s=>({...s,fontSize:Number(e.target.value)}));};
+document.getElementById("font-size-name").onchange=e=>{setSchedule(s=>({...s,nameFontSize:Number(e.target.value)}));};
+document.getElementById("fontAllMinus").onclick=()=>setSchedule(s=>({...s,fontSize:Math.max(12,s.fontSize-1)}));
+document.getElementById("fontAllPlus").onclick=()=>setSchedule(s=>({...s,fontSize:Math.min(24,s.fontSize+1)}));
+document.getElementById("fontNameMinus").onclick=()=>setSchedule(s=>({...s,nameFontSize:Math.max(12,s.nameFontSize-1)}));
+document.getElementById("fontNamePlus").onclick=()=>setSchedule(s=>({...s,nameFontSize:Math.min(35,s.nameFontSize+1)}));
+document.getElementById("clearBtn").onclick=()=>{confirm="clear"; render();};
+document.getElementById("resetBtn").onclick=()=>{confirm="reset"; render();};
+document.getElementById("excelBtn").onclick=exportExcel;
+document.getElementById("exportDataBtn").onclick=exportData;
+document.getElementById("importDataBtn").onclick=()=>{document.getElementById("importDataFile").click();};
+document.getElementById("importExcelBtn").onclick=()=>{document.getElementById("importExcelFile").click();};
+document.getElementById("importExcelFile").onchange=(e)=>{const f=e.target.files&&e.target.files[0]; if(!f) return; importExcelFile(f); e.target.value="";};
+document.getElementById("importDataFile").onchange=(e)=>{const f=e.target.files&&e.target.files[0]; if(!f) return; const reader=new FileReader(); reader.onload=()=>{importDataFromText(String(reader.result||""));}; reader.readAsText(f); e.target.value="";};
+document.getElementById("saveHistoryBtn").onclick=()=>{pushHistory("手動で残した状態"); dataMessage="履歴に残しました"; render();};
+document.getElementById("historyToggleBtn").onclick=toggleHistory;
+document.getElementById("settingsToggle").onclick=toggleSettings;
+document.getElementById("moveBtn").onclick=toggleMove;
+document.getElementById("helpToggle").onclick=()=>{helpOpen=!helpOpen; render();};
+render();
+</script>
+</body>
+</html>
