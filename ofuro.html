@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>機械浴 曜日別 名前の表・オムツ表・一般浴 v2026.12.02-6</title>
+<title>機械浴 曜日別 名前の表・オムツ表・一般浴 v2026.12.02-7</title>
 <style>
 :root{--surface:#eef2f5;--paper:#fff;--ink:#17233a;--muted:#607083;--line:#9aaabb;--accent:#27689f;--accent-soft:#e7f0f7;--header:#dbe4ec;--danger:#a53f3f}
 *{box-sizing:border-box}
@@ -288,13 +288,16 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 .name-cell.group-single{border:2.5px solid #000!important}.name-cell.group-top{border:2.5px solid #000!important;border-bottom:0!important}.name-cell.group-middle{border-left:2.5px solid #000!important;border-right:2.5px solid #000!important;border-top:0!important;border-bottom:0!important}.name-cell.group-end{border-left:2.5px solid #000!important;border-right:2.5px solid #000!important;border-top:0!important;border-bottom:2.5px solid #000!important}.name-cell.group-top.group-after,.name-cell.group-single.group-after{border-top:0!important}.name-cell{grid-column:1}.name-cell input{text-align:center!important;padding-left:0!important;padding-right:0!important;font-weight:700!important}
 .name-cell{max-width:var(--name-box-w,10em)!important;width:100%!important;margin-left:8px!important;margin-right:auto!important;justify-self:start!important}
 .name-cell input::placeholder{color:transparent!important}.floor-cell--empty{color:transparent!important}
-/* 機械浴 印刷：空の名前・枠線を消し、フロア分け太線だけ残す */
+/* 機械浴 印刷：空の名前・枠線を消し、フロア分け太線だけ残す。フロア未指定でも名前は出す */
 .row{border:0!important;box-shadow:none!important}.rows{border:0!important}.row-inner{border:0!important;box-shadow:none!important}.cell{border:0!important;box-shadow:none!important}.floor-cell{border:0!important;box-shadow:none!important}.roster{border:0!important;box-shadow:none!important}.column-head{border:0!important;box-shadow:none!important}.sheet-head{border-bottom:0!important;box-shadow:none!important}
 .row:not(.group-single):not(.group-top):not(.group-middle):not(.group-end) .name-cell{border:0!important;box-shadow:none!important;background:transparent!important}
 .row:not(.group-single):not(.group-top):not(.group-middle):not(.group-end) .floor-cell{border:0!important;color:transparent!important}
-.row:not(.group-single):not(.group-top):not(.group-middle):not(.group-end) .cell input{border:0!important;background:transparent!important;color:transparent!important}
+.row:not(.group-single):not(.group-top):not(.group-middle):not(.group-end) .cell input{border:0!important;background:transparent!important;color:var(--ink)!important;font-weight:700!important}
+.row:not(.group-single):not(.group-top):not(.group-middle):not(.group-end) .name-cell input{color:var(--ink)!important;font-weight:700!important}
 .name-cell:not(.group-single):not(.group-top):not(.group-middle):not(.group-end){border:0!important;box-shadow:none!important}
+.name-cell:not(.group-single):not(.group-top):not(.group-middle):not(.group-end) input{color:var(--ink)!important;font-weight:700!important}
 .name-cell input{border:0!important;box-shadow:none!important}
+.name-cell input::placeholder{color:transparent!important}
 .floor-cell--empty{color:transparent!important}
 /* 機械浴 印刷：見出し70%・曜日を太い黒枠で囲って半行下げ寄り（-0.5行）、名前を4行上げる */
 .sheet .sheet-title{font-size:1.505em!important}
@@ -331,14 +334,12 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 .a4-preview-paper .right-table{display:flex!important;justify-content:center!important;align-items:start!important;padding:0!important;margin:0!important}
 .a4-preview-paper .right-table .roster{width:calc(50% - 12px)!important}
 .a4-preview-paper .fold{display:block!important;left:50%!important;border-left:2px dashed #71859a!important}
-/* 機械浴 プレビュー：見出し70%・左半分中央 */
 .a4-preview-paper .sheet .sheet-head{display:flex!important;justify-content:flex-start!important;align-items:end!important}
 .a4-preview-paper .sheet .sheet-title{width:50%!important;text-align:center!important;margin:0!important;padding-left:.35em!important;font-size:1.505em!important}
 .a4-preview-paper .general-double{grid-template-columns:1fr 1fr!important;gap:12px!important}
 .a4-preview-paper .general-double-gap{display:none!important}
 .a4-preview-paper .general-sheet{box-shadow:none!important}
 .a4-preview-paper .general-sheet .sheet-head .action-btn{display:none!important}
-/* 機械浴 プレビュー：曜日を太い黒枠で囲って半行下げ寄り（-0.5行）、名前を4行上げる */
 .a4-preview-paper .sheet .roster-head{margin-top:calc(var(--row-h) * -0.5)!important;background:transparent!important;border:0!important;padding:0!important;display:grid!important;grid-template-columns:48px 1fr!important}
 .a4-preview-paper .sheet .roster-head-title{grid-column:2!important;max-width:calc(var(--name-box-w,10em) * 0.926)!important;width:100%!important;margin-left:8px!important;margin-right:auto!important;text-align:center!important;border:3px solid #000!important;background:#fff!important;padding:4px 2px!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:var(--row-h)!important;box-sizing:border-box!important}
 .a4-preview-paper .sheet .rows{padding-top:calc(var(--row-h) * 2)!important;margin-top:calc(var(--row-h) * -4)!important}
@@ -353,9 +354,11 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 .a4-preview-paper .column-head{border:0!important;background:transparent!important}
 .a4-preview-paper .column-head>span{visibility:hidden!important;border:0!important}
 .a4-preview-paper .sheet-head{border-bottom:0!important;box-shadow:none!important}
+/* プレビュー：フロア未指定でも名前は出す。空の行だけ透明 */
 .a4-preview-paper .name-cell:not(.group-single):not(.group-top):not(.group-middle):not(.group-end){border:0!important;box-shadow:none!important;background:transparent!important}
 .a4-preview-paper .row:not(.group-single):not(.group-top):not(.group-middle):not(.group-end) .name-cell{border:0!important;box-shadow:none!important}
 .a4-preview-paper .row:not(.group-single):not(.group-top):not(.group-middle):not(.group-end) .floor-cell{color:transparent!important}
+.a4-preview-paper .row:not(.group-single):not(.group-top):not(.group-middle):not(.group-end) .a4-preview-text{color:var(--ink)!important;font-weight:800!important}
 .a4-preview-paper .name-cell input{border:0!important;box-shadow:none!important}
 .a4-preview-paper .name-cell input::placeholder{color:transparent!important}
 .a4-preview-paper .row .cell input{border-color:transparent!important}
@@ -392,7 +395,7 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 <div id="mainPage">
 <header class="toolbar"><div class="toolbar-card">
 <div class="toolbar-row">
-<div><div class="toolbar-title">機械浴 曜日別 名前の表 <span class="version-label-inline">v2026.12.02-6</span></div><div class="toolbar-sub" id="toolbarSub"></div></div>
+<div><div class="toolbar-title">機械浴 曜日別 名前の表 <span class="version-label-inline">v2026.12.02-7</span></div><div class="toolbar-sub" id="toolbarSub"></div></div>
 <div class="save-status" id="saveStatus"><span class="dot" id="saveDot"></span><span id="saveText"></span></div>
 </div>
 <div class="status-line"><span class="export-note" id="exportMsg"></span><span class="export-note" id="dataMsg"></span></div>
@@ -1273,7 +1276,7 @@ function openA4Preview(){
   try{
     clone.querySelectorAll(".row").forEach(r=>{
       const isGrouped=r.classList.contains("group-single")||r.classList.contains("group-top")||r.classList.contains("group-middle")||r.classList.contains("group-end");
-      if(!isGrouped){ r.querySelectorAll(".name-cell").forEach(c=>{c.style.border="0"; c.style.boxShadow="none"; c.style.background="transparent";}); r.querySelectorAll(".floor-cell").forEach(c=>{c.style.border="0"; c.style.color="transparent";}); r.querySelectorAll(".a4-preview-text").forEach(sp=>{if(!sp.textContent||!String(sp.textContent).trim()){sp.style.color="transparent";}}); }
+      if(!isGrouped){ r.querySelectorAll(".name-cell").forEach(c=>{c.style.border="0"; c.style.boxShadow="none"; c.style.background="transparent";}); r.querySelectorAll(".floor-cell").forEach(c=>{c.style.border="0"; c.style.color="transparent";}); r.querySelectorAll(".a4-preview-text").forEach(sp=>{if(!sp.textContent||!String(sp.textContent).trim()){sp.style.color="transparent";} else {sp.style.color="var(--ink)"; sp.style.fontWeight="800";}}); }
     });
     clone.querySelectorAll(".floor-cell--empty").forEach(c=>{c.style.color="transparent";});
   }catch(e){}
@@ -1290,6 +1293,6 @@ window.addEventListener("afterprint",()=>{try{delete document.body.dataset.print
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
-<div class="version-label">v2026.12.02-6 ・ 機械浴／オムツ表／一般浴 ・ 真ん中で折ると左に月・木と火・金、右に水・土</div>
+<div class="version-label">v2026.12.02-7 ・ 機械浴／オムツ表／一般浴 ・ 真ん中で折ると左に月・木と火・金、右に水・土</div>
 </body>
 </html>
