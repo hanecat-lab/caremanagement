@@ -1,4 +1,3 @@
-<!-- VERSION: v2026-12-02 最新版（履歴を整理） -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -29,43 +28,6 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .action-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .excel-btn{min-width:128px}
 .export-note{font-size:13px;color:var(--muted);font-weight:700}
-.more-panel{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5e1}
-.more-panel.open{display:block}
-.more-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.more-panel .diaper-note,.more-panel .general-note{margin-top:10px}
-.print-preview-row{margin-top:12px}
-.print-preview-box{display:none;margin-top:10px;border:1px solid #b8c7d4;border-radius:8px;background:#eef2f5;padding:12px}
-.print-preview-box.open{display:block}
-.print-preview-label{font-size:13px;font-weight:800;color:#33465c;margin-bottom:8px}
-.print-preview-paper{background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.14);overflow:hidden;margin:0 auto;max-width:100%}
-.print-preview-paper .sheet,.print-preview-paper .diaper-sheet,.print-preview-paper .general-double{width:100%!important;max-width:none!important;box-shadow:none!important;margin:0!important;aspect-ratio:auto!important}
-.print-preview-paper .general-double{display:grid!important;grid-template-columns:2.9fr .5fr 2.9fr!important;gap:0!important;background:#fff!important}
-.print-preview-paper .general-double-gap{background:#fff!important;display:block!important}
-.print-preview-paper .general-sheet{box-shadow:none!important;background:#fff!important;padding:3% 2.6% 2.4%!important}
-.print-preview-paper .preview-text{display:block;width:100%;text-align:center;font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}
-.print-preview-paper .row-controls,.print-preview-paper .add-row,.print-preview-paper .controls-cell,.print-preview-paper .insert-banner,.print-preview-paper .move-bottom-btn,.print-preview-paper .general-move-bottom,.print-preview-paper .general-move-btn,.print-preview-paper .general-insert-banner,.print-preview-paper .general-pending-actions,.print-preview-paper .fold{display:none!important}
- .print-preview-paper .floor-cell{border:0!important}
-.print-preview-paper .sheet{padding:2.4% 2.3% 2.1%!important}
-.print-preview-paper .sheet-head{border-bottom:0!important;display:flex!important;justify-content:center!important;align-items:center!important;flex-direction:column!important;padding-right:0!important}
-.print-preview-paper .sheet-body{display:grid!important;grid-template-columns:2fr 1.08fr!important;gap:0!important;padding-top:1.3%!important;align-items:start!important}
-.print-preview-paper .left-tables{display:grid!important;grid-template-columns:1fr 1fr!important;gap:2.2%!important;padding-right:2.2%!important}
-.print-preview-paper .right-table{padding-left:2.4%!important;margin-left:0!important}
-.print-preview-paper .roster{border:0!important}
-.print-preview-paper .roster-head{background:#fff!important;border:0!important;padding:0 2px!important;display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important}
-.print-preview-paper .column-head{background:#fff!important;border:0!important;height:2.15em!important;min-height:2.15em!important;grid-template-columns:48px minmax(0,1fr) 78px!important}
-.print-preview-paper .column-head>span{visibility:hidden!important;border:0!important}
-.print-preview-paper .row{grid-template-columns:48px minmax(0,1fr)!important}
-.print-preview-paper .row-inner{grid-template-columns:1fr 0px!important;border:0!important}
-.print-preview-paper .row:last-child .row-inner{border:0!important}
-.print-preview-paper .cell{border:0!important}
-.print-preview-paper .floor-cell{border:0!important;font-weight:400!important;justify-content:center!important;padding-left:0!important}
-.print-preview-paper .row.pending-edit,.print-preview-paper .row.insert-placeholder,.print-preview-paper .row.insert-guide,.print-preview-paper .row.insert-pickable,.print-preview-paper .row.move-selected,.print-preview-paper .row.move-guide,.print-preview-paper .row.move-pickable,.print-preview-paper .row.move-dest,.print-preview-paper .general-cell.move-selected,.print-preview-paper .general-cell.move-pickable,.print-preview-paper .general-cell.move-dest{background:transparent!important;box-shadow:none!important}
-.print-preview-paper .name-cell.group-single{border:2.5px solid #000!important}
-.print-preview-paper .name-cell.group-top{border:2.5px solid #000!important;border-bottom:0!important}
-.print-preview-paper .name-cell.group-middle{border-left:2.5px solid #000!important;border-right:2.5px solid #000!important;border-top:0!important;border-bottom:0!important}
-.print-preview-paper .name-cell.group-end{border-left:2.5px solid #000!important;border-right:2.5px solid #000!important;border-top:0!important;border-bottom:2.5px solid #000!important}
-.print-preview-paper .name-cell.group-top.group-after,.print-preview-paper .name-cell.group-single.group-after{border-top:0!important}
-.version-label{text-align:center;font-size:11px;color:#8a9aa8;padding:10px 0 14px}
 .action-btn.move-btn{margin-left:14px;min-width:88px;border:2px solid var(--accent);color:var(--accent);background:#fff}
 .action-btn.move-btn--active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 3px #cfe2f0}
 .move-banner{margin-top:10px;padding:11px 12px;border:2px solid #c9a400;background:#fff3b0;border-radius:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;font-weight:800;color:#4a3800}
@@ -74,32 +36,27 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .move-banner-btn.cancel{background:transparent}
 .move-banner-error{color:#a53f3f}
 .move-bottom-btn{width:100%;border:0;border-top:1px dashed var(--line);background:#fffbe6;color:var(--accent);font-weight:800;font-size:.78em;padding:.45em}
-.general-move-bottom{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line);background:#fffbe6}
-.general-move-bottom button{flex:1;border:0;background:transparent;color:var(--accent);font-weight:800;font-size:.78em;padding:.45em;cursor:pointer}
-.general-move-bottom button:hover{background:var(--accent-soft)}
 .move-bottom-btn:hover{background:var(--accent-soft)}
-.row.move-selected{background:#fff3b0;box-shadow:inset 0 0 0 3px #d9a400,inset 0 0 0 4px #fff3b0}
+.move-bottom-btn.move-dest-bottom{background:#dbeafe!important;border:2px solid #2563eb;color:#1e40af;box-shadow:inset 0 0 0 1px #2563eb}
+.row.move-selected{background:#fff3b0;box-shadow:inset 0 0 0 3px #d9a400,inset 0 0 0 4px #fff3b0;position:relative}
 .row.move-selected .cell input{background:#fff3b0}
-.row.move-dest,.general-cell.move-dest{background:#fff3b0!important;box-shadow:inset 0 0 0 3px #d9a400,inset 0 0 0 4px #fff3b0!important}
-.row.move-dest .cell input,.general-cell.move-dest input{background:#fff3b0}
-.move-bottom-btn.move-dest{background:#fff3b0!important;box-shadow:inset 0 0 0 3px #d9a400}
-.general-move-bottom button.move-dest{background:#fff3b0!important;box-shadow:inset 0 0 0 3px #d9a400}
-.general-cell.move-selected{background:#fff3b0;box-shadow:inset 0 0 0 3px #d9a400,inset 0 0 0 4px #fff3b0}
+.row.move-selected::after{content:"移す人";position:absolute;right:6px;top:50%;transform:translateY(-50%);background:#d9a400;color:#4a3800;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;z-index:5;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .row.move-pickable{cursor:pointer}
 .row.move-pickable:hover{background:#fffbe6}
-.row.move-guide{background:#fffbe6;box-shadow:inset 0 4px 0 #eab308}
+.row.move-guide{background:#dbeafe;box-shadow:inset 0 4px 0 #2563eb}
+.row.move-dest{background:#dbeafe!important;box-shadow:inset 0 0 0 3px #2563eb!important;position:relative}
+.row.move-dest .cell input{background:#dbeafe!important}
+.row.move-dest::after{content:"▼ 移す先";position:absolute;right:6px;top:50%;transform:translateY(-50%);background:#2563eb;color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;z-index:5;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .action-btn.danger{color:var(--danger);border-color:#d5a9a9}
 .save-status{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
 .dot{width:9px;height:9px;border-radius:50%;background:#2f9d63;box-shadow:0 0 0 4px #dff2e6}
 .dot.busy{background:#e3a62f;box-shadow:0 0 0 4px #fff2cf}
 .dot.error{background:#b64a4a;box-shadow:0 0 0 4px #f7dddd}
 .help-toggle{border:0;background:transparent;color:var(--accent);font-weight:700;padding:8px 0 0;font-size:14px}
-.machine-help-row{margin-top:12px;border-top:1px dashed #cbd5e1;padding-top:10px}
-.machine-help-row .help-toggle{padding:0}
 .help-box{margin-top:10px;padding:12px 14px;border-radius:8px;background:var(--accent-soft);color:#24394e;font-size:15px;line-height:1.8}
 .help-box strong{color:var(--accent)}
 .history-box{margin-top:10px;padding:12px 14px;border-radius:8px;background:#fff8e6;color:#24394e;font-size:14px;line-height:1.7;border:1px solid #ecd9a8}
-.history-item{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-bottom:1px dashed #e3d3a3}.history-current{margin:6px 0 2px;padding:8px 10px;background:#fff;border:1px solid #ecd9a8;border-radius:6px}.history-summary{color:#24394e;font-size:13px;line-height:1.6}.history-same{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#e3f2e7;color:#2e7d4f;font-size:12px;font-weight:800}.history-item-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.history-item button:disabled{opacity:.45}
+.history-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0;border-bottom:1px dashed #e3d3a3}
 .history-item:last-child{border-bottom:0}
 .history-meta{font-weight:700}
 .history-note{color:var(--muted);font-size:13px}
@@ -119,13 +76,14 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .fold span{position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;background:#fff;padding:2px 7px;color:#5e7085;font-size:.65em;font-weight:700;letter-spacing:.08em}
 .roster{display:flex;flex-direction:column;min-width:0;min-height:0;width:100%;border:2px solid var(--ink);align-self:start;position:relative}
 .roster-head{text-align:center;font-weight:900;font-size:1.08em;background:#fff;border-bottom:2px solid var(--ink);padding:0 2px;height:2.7em;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.column-head{display:grid;grid-template-columns:48px minmax(0,1fr) 78px;align-items:stretch;height:2.15em;min-height:2.15em;background:#fff;border-bottom:1px solid var(--line);font-weight:700;font-size:.92em;flex:0 0 auto}
+.column-head{display:grid;grid-template-columns:48px minmax(0,1fr) 0px;align-items:stretch;height:2.15em;min-height:2.15em;background:#fff;border-bottom:1px solid var(--line);font-weight:700;font-size:.92em;flex:0 0 auto}
 .column-head>span{display:flex;align-items:center;justify-content:center;min-width:0;padding:2px 4px;border-right:1px solid var(--line);overflow-wrap:anywhere}
 .column-head>span:first-child{font-size:11px;line-height:1.1;white-space:nowrap;letter-spacing:0;padding:2px 1px}
 .column-head>span:last-child{border-right:0}
 .rows{flex:0 0 auto;display:flex;flex-direction:column;min-height:0;justify-content:flex-start}
 .row{flex:0 0 auto;height:var(--row-h);min-height:var(--row-h);display:grid;grid-template-columns:48px minmax(0,1fr);align-items:stretch;cursor:grab}
-.row-inner{display:grid;grid-template-columns:minmax(0,1fr) 78px;align-items:stretch;min-width:0;border-bottom:1px solid var(--line)}
+.row-inner{display:grid;grid-template-columns:minmax(0,1fr) 0px;align-items:stretch;min-width:0;border-bottom:1px solid var(--line)}
+.row .controls-cell{display:none!important}
 .row:last-child .row-inner{border-bottom:0}
 .floor-cell{display:flex;align-items:center;justify-content:center;min-width:0;padding:2px 1px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);font-weight:900;font-size:.88em;line-height:1;white-space:nowrap;overflow-wrap:anywhere;cursor:pointer}
 .floor-cell:hover{background:#eef4f9}
@@ -171,12 +129,9 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .add-row-top{border-top:0;border-bottom:1px dashed var(--line);height:3em;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .add-row:hover{background:var(--accent-soft)}
 .confirm-bar{margin-top:10px;padding:10px 12px;border:1px solid #d5a9a9;background:#fff5f5;border-radius:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
-.undo-bar{margin-top:10px;padding:10px 12px;border:2px solid #7aa3d1;background:#e8f2ff;border-radius:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;font-weight:800;color:#243b5c}
-.undo-bar-btn{min-height:34px;border:1px solid #5b82b5;background:#fff;border-radius:8px;padding:0 13px;font-weight:800;font-size:14px;color:#243b5c;cursor:pointer}
-.undo-bar-btn.primary{background:#ffe45e;border-color:#8a6d00;color:#4a3800}
 .error-note{color:#8f3535;font-size:13px;margin-top:8px}
 @media(max-width:760px){
-.toolbar{padding:10px 10px 8px}.toolbar-title{font-size:18px}input[type=range]{width:120px}.stage{padding:0 8px 20px}.sheet{width:100%;aspect-ratio:auto;min-height:0;padding:14px 10px 12px}.sheet-head{align-items:center;flex-direction:column}.sheet-body{display:flex;flex-direction:column;gap:14px;align-items:stretch}.left-tables{display:flex;flex-direction:column;gap:14px;padding-right:0;align-items:stretch}.right-table{padding-left:0;margin-left:0}.fold{display:none}.roster{min-height:0}.row{min-height:max(48px,var(--row-h));height:max(48px,var(--row-h));grid-template-columns:48px minmax(0,1fr)}.row-inner{grid-template-columns:minmax(0,1fr) 78px}.row-controls{gap:2px}.mini-btn{width:23px;height:23px;font-size:12px}.mini-btn.confirm-btn{width:auto;height:23px;padding:0 6px;font-size:11px}.controls-cell{padding:2px 3px}.column-head{height:48px;min-height:48px;grid-template-columns:48px minmax(0,1fr) 78px}.insert-banner--pending{top:calc(2.7em + 3em + 48px + var(--pending-index,0)*var(--row-h))}
+.toolbar{padding:10px 10px 8px}.toolbar-title{font-size:18px}input[type=range]{width:120px}.stage{padding:0 8px 20px}.sheet{width:100%;aspect-ratio:auto;min-height:0;padding:14px 10px 12px}.sheet-head{align-items:center;flex-direction:column}.sheet-body{display:flex;flex-direction:column;gap:14px;align-items:stretch}.left-tables{display:flex;flex-direction:column;gap:14px;padding-right:0;align-items:stretch}.right-table{padding-left:0;margin-left:0}.fold{display:none}.roster{min-height:0}.row{min-height:max(48px,var(--row-h));height:max(48px,var(--row-h));grid-template-columns:48px minmax(0,1fr)}.row-inner{grid-template-columns:minmax(0,1fr) 0px}.row-controls{gap:2px}.mini-btn{width:23px;height:23px;font-size:12px}.mini-btn.confirm-btn{width:auto;height:23px;padding:0 6px;font-size:11px}.controls-cell{padding:2px 3px}.column-head{height:48px;min-height:48px;grid-template-columns:48px minmax(0,1fr) 0px}.insert-banner--pending{top:calc(2.7em + 3em + 48px + var(--pending-index,0)*var(--row-h))}
 }
 
 /* --- ページ切替タブ --- */
@@ -190,7 +145,6 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .diaper-week-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .diaper-note{margin-top:10px;font-size:13px;color:var(--muted);font-weight:700;line-height:1.7}
 .diaper-warning{margin-top:10px;padding:11px 12px;border:2px solid #c9a400;background:#fff3b0;border-radius:8px;font-size:14px;font-weight:800;color:#4a3800}
-.diaper-link-banner{margin-top:12px;padding:12px 14px;border:2px solid #c9a400;border-left:8px solid #c9a400;background:#fff3b0;border-radius:8px;font-size:15px;font-weight:900;line-height:1.6;color:#4a3800}
 .diaper-sheet{--fs:17px;width:min(1180px,100%);margin:0 auto;aspect-ratio:297/210;background:var(--paper);color:var(--ink);position:relative;overflow:hidden;box-shadow:0 12px 38px rgba(18,35,56,.22);padding:2.4% 2.3% 2.1%;display:flex;flex-direction:column;font-size:var(--fs)}
 .diaper-sheet .sheet-head{justify-content:center}
 .diaper-table{flex:0 0 auto;display:flex;flex-direction:column;border:2px solid var(--ink);margin-top:1.3%}
@@ -206,9 +160,6 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .diaper-select:focus{outline:2px solid var(--accent);background:#fff;border-radius:3px}
 .diaper-select:disabled{cursor:default;color:#9aa6b2}
 .diaper-input{width:100%;min-width:0;border:1px solid transparent;background:transparent;font-size:.92em;text-align:center;padding:6px 4px;color:var(--ink)}
-.diaper-pad-cell{flex-direction:column;justify-content:center;gap:2px}
-.diaper-pad-cell .diaper-select,.diaper-pad-cell .diaper-input{padding:4px 2px}
-.diaper-pad-free .diaper-pad-free-input{border-top:1px dashed #c9a400;background:#fffbe6}
 .diaper-input:focus{outline:2px solid var(--accent);background:#fff;border-radius:3px}
 .diaper-input:disabled{cursor:default}
 .diaper-input::placeholder{color:#9aa6b2}
@@ -219,15 +170,13 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .diaper-select,.diaper-input{font-size:15px}
 }
 @media print{
-.page-tabs,.diaper-toolbar,.diaper-week-tabs,.diaper-note,.version-label{display:none!important}
+.page-tabs,.diaper-toolbar,.diaper-week-tabs,.diaper-note{display:none!important}
 .diaper-sheet{width:285mm!important;height:auto!important;min-height:198mm!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important;font-size:var(--fs)!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .diaper-table{margin-top:0!important}
 .diaper-select,.diaper-input{appearance:none!important;-webkit-appearance:none!important;border:0!important;background:transparent!important;padding:0!important}
-.diaper-pad-free .diaper-pad-select{display:none!important}
 .diaper-select::-ms-expand{display:none!important}
 .diaper-input::placeholder{color:transparent!important}
-.diaper-select:disabled{color:var(--ink)!important}
-.print-preview-paper .diaper-pad-free .diaper-pad-select{display:none!important}
+.diaper-select:disabled{color:var(--ink)!important} .diaper-pad-select--free{display:none!important}
 }
 
 
@@ -243,8 +192,6 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .general-table{flex:1;min-height:0;display:flex;flex-direction:column;border:0;margin-top:2%}
 .general-head-row{display:grid;grid-template-columns:.3fr .375fr .625fr .3fr .375fr .625fr .3fr;background:transparent;border:0;flex:0 0 auto}
 .general-row{display:grid;grid-template-columns:.3fr .375fr .625fr .3fr .375fr .625fr .3fr;border:0;flex:1;min-height:0}
-#generalSheetMonThu .general-row,#generalSheetMonThu .general-head-row{grid-template-columns:.45fr .375fr .625fr .15fr .375fr .625fr .15fr!important}
-#generalSheetTueFri .general-row,#generalSheetTueFri .general-head-row{grid-template-columns:.15fr .375fr .625fr .15fr .375fr .625fr .45fr!important}
 .general-cell{display:flex;align-items:center;justify-content:center;min-width:0;padding:3px 4px;border:0;overflow:hidden}
 .general-blank-cell{background:transparent;border:0}
 .general-left-blank-cell{background:transparent;border:0}
@@ -267,7 +214,12 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .general-insert-banner{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff3b0;border:2px solid #c9a400;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:800;color:#4a3800;margin-bottom:8px}
 .general-insert-banner button{min-height:30px;border:1px solid #8a6d00;background:#fff;border-radius:8px;padding:0 10px;font-weight:800;font-size:13px;color:#4a3800;cursor:pointer}
 .general-insert-banner button.cancel{background:transparent}
-.general-name-cell.insert-pickable{cursor:pointer;outline:2px dashed #c9a400;outline-offset:-2px}
+.general-name-cell{position:relative}
+.general-name-cell.insert-pickable{cursor:pointer;outline:2px dashed #c9a400;outline-offset:-2px} .general-name-cell.general-move-selected{background:#fff3b0!important;box-shadow:inset 0 0 0 2px #d9a400,inset 0 0 0 3px #fff3b0} .general-name-cell.general-move-selected::after{content:"移す人";position:absolute;top:2px;right:2px;background:#d9a400;color:#4a3800;font-size:10px;font-weight:800;padding:1px 5px;border-radius:999px;white-space:nowrap;z-index:3;pointer-events:none} .general-name-cell.general-move-pickable{cursor:pointer;outline:2px dashed #c9a400;outline-offset:-2px}
+.general-name-cell.general-move-dest{background:#dbeafe!important;box-shadow:inset 0 0 0 2px #2563eb,inset 0 0 0 4px #dbeafe!important}
+.general-name-cell.general-move-dest::after{content:"▼ 移す先";position:absolute;top:2px;right:2px;background:#2563eb;color:#fff;font-size:10px;font-weight:800;padding:1px 5px;border-radius:999px;white-space:nowrap;z-index:3;pointer-events:none}
+.general-name-cell.general-move-dest-bottom::after{content:"▼ 一番下に移す"}
+.move-banner-btn.move-dest-bottom{background:#dbeafe!important;border-color:#2563eb!important;color:#1e40af!important;box-shadow:0 0 0 2px #bfdbfe}
 .general-name-cell.pending-cell{background:#fff3b0;box-shadow:inset 0 0 0 2px #d9a400,inset 0 0 0 3px #fff3b0}
 
 .general-floor-btn{width:100%;min-width:0;border:0;background:transparent;font-size:.86em;font-weight:900;text-align:center;padding:5px 2px;color:var(--ink);cursor:pointer;line-height:1}
@@ -295,8 +247,8 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .general-name-input{appearance:none!important;-webkit-appearance:none!important;border:0!important;background:transparent!important;padding:0!important}
 .general-floor-btn{appearance:none!important;-webkit-appearance:none!important;border:0!important;background:transparent!important;padding:0!important}
 .general-name-input::placeholder{color:transparent!important}
-.general-floor-cell--empty{color:transparent!important} .general-floor-cell--empty .general-floor-btn{color:transparent!important;visibility:hidden!important}
-.general-move-btn,.general-insert-banner,.general-pending-actions,.general-sheet .sheet-head .action-btn{display:none!important}
+.general-floor-cell--empty{color:transparent!important}
+.general-move-btn,.general-insert-banner,.general-pending-actions{display:none!important}.general-name-cell.general-move-dest,.general-name-cell.general-move-selected{background:transparent!important;box-shadow:none!important}.general-name-cell.general-move-selected::after,.general-name-cell.general-move-dest::after{display:none!important}
 .general-right-blank-cell{border:0!important}
 .general-name-cell.group-single{border:2.5px solid #000!important}
 .general-name-cell.group-top{border:2.5px solid #000!important;border-bottom:0!important}
@@ -325,11 +277,11 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .danger-note{font-size:12px;color:var(--muted);margin-left:8px}
 @media print{
 
-html,body{background:#fff!important}.app-shell{padding-top:0!important;min-height:0;background:#fff!important}.toolbar,.confirm-bar,.error-note{display:none!important}.stage{padding:0!important;overflow:visible}.sheet{width:276mm!important;height:auto!important;min-height:198mm!important;max-width:none!important;aspect-ratio:auto!important;margin:0 0 0 19px!important;box-shadow:none!important;padding:0!important;overflow:visible!important;font-size:var(--fs)!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-.row-controls,.add-row,.controls-cell,.insert-banner,.move-bottom-btn,.general-move-bottom{display:none!important}.fold{display:none!important}
+html,body{background:#fff!important}.app-shell{padding-top:0!important;min-height:0;background:#fff!important}.toolbar,.confirm-bar,.error-note{display:none!important}.stage{padding:0!important;overflow:visible}.sheet{width:285mm!important;height:auto!important;min-height:198mm!important;max-width:none!important;aspect-ratio:auto!important;margin:0 0 0 -15px!important;box-shadow:none!important;padding:0!important;overflow:visible!important;font-size:var(--fs)!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.row-controls,.add-row,.controls-cell,.insert-banner,.move-bottom-btn{display:none!important}.fold{display:none!important}
 .sheet-body{display:grid!important;grid-template-columns:11.32px calc(25% + 3.34px) 16px calc(25% + 3.34px) 34px calc(25% + 3.34px) 1fr!important;gap:0!important;padding:0!important}
 .left-tables{display:contents!important;padding:0!important}.left-tables>.roster:nth-child(1){grid-column:2!important}.left-tables>.roster:nth-child(2){grid-column:4!important}.right-table{margin:0!important;padding:0!important;width:auto!important;grid-column:6!important}
-.row.pending-edit,.row.insert-placeholder,.row.insert-guide,.row.insert-pickable,.row.move-selected,.move-dest,.row.move-guide,.row.move-pickable{background:transparent!important;box-shadow:none!important}.row.pending-edit .cell input,.row.insert-placeholder .cell input{background:transparent!important}
+.row.pending-edit,.row.insert-placeholder,.row.insert-guide,.row.insert-pickable,.row.move-selected,.row.move-guide,.row.move-pickable,.row.move-dest{background:transparent!important;box-shadow:none!important}.row.pending-edit .cell input,.row.insert-placeholder .cell input,.row.move-dest .cell input{background:transparent!important}.row.move-selected::after,.row.move-dest::after{display:none!important}
 .row{grid-template-columns:48px minmax(0,1fr)!important}.row-inner{grid-template-columns:1fr 0px!important;border:0!important}.row:last-child .row-inner{border:0!important}
 .floor-cell{border:0!important;font-weight:400!important;justify-content:center!important;padding-left:0!important}.cell{border:0!important}
 .name-cell.group-single{border:2.5px solid #000!important}.name-cell.group-top{border:2.5px solid #000!important;border-bottom:0!important}.name-cell.group-middle{border-left:2.5px solid #000!important;border-right:2.5px solid #000!important;border-top:0!important;border-bottom:0!important}.name-cell.group-end{border-left:2.5px solid #000!important;border-right:2.5px solid #000!important;border-top:0!important;border-bottom:2.5px solid #000!important}.name-cell.group-top.group-after,.name-cell.group-single.group-after{border-top:0!important}.name-cell{grid-column:1}.name-cell input{text-align:center!important;padding-left:0!important;padding-right:0!important;font-weight:700!important}
@@ -338,52 +290,7 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 .sheet-body{align-items:start!important}.roster{align-self:start!important}.rows{justify-content:flex-start!important}.cell input{border-color:transparent!important;background:transparent!important}.sheet-head{border-bottom-width:2.5pt}.sheet-head{display:flex!important;justify-content:flex-end!important;align-items:end!important;border-bottom:0!important;padding-right:0!important}.sheet-head .sheet-title{justify-self:auto!important;margin:0!important}
 .roster{border:0!important}.roster-head{background:#fff!important;border:0!important;padding:0!important;display:grid!important;grid-template-columns:48px 1fr!important}.roster-head-title{grid-column:2!important;max-width:calc(var(--name-box-w,10em) * 0.926)!important;width:100%!important;margin-left:8px!important;margin-right:auto!important;text-align:center!important}.column-head{background:#fff!important;border:0!important;height:2.15em!important;min-height:2.15em!important;grid-template-columns:48px minmax(0,1fr) 78px!important}.column-head>span{visibility:hidden!important;border:0!important}
 }
-@media print{
-html.print-a5 .sheet{zoom:.685!important}
-html.print-a5 .general-double{zoom:.685!important}
-html.print-a5 .diaper-sheet{zoom:.685!important}
-}
-/* 機械浴: 見出しは左端から1/4の真ん中(械が1/8)、折り目は真ん中より左 */
-#sheet .sheet-head{display:grid!important;grid-template-columns:repeat(4,1fr)!important;justify-content:normal!important;align-items:center!important;flex-direction:row!important;border-bottom:0!important;padding:0!important;gap:0!important}
-#sheet .sheet-head .sheet-title{grid-column:1!important;justify-self:center!important;text-align:center!important;margin:0!important}
-#sheet .sheet-body{display:grid!important;grid-template-columns:0px 23% 8px 23% 16px 23% 1fr!important;gap:0!important;padding:0!important;align-items:start!important}
-#sheet .left-tables{display:contents!important;padding:0!important}
-#sheet .left-tables>.roster:nth-child(1){grid-column:2!important}
-#sheet .left-tables>.roster:nth-child(2){grid-column:4!important}
-#sheet .right-table{margin:0!important;padding:0!important;width:auto!important;grid-column:6!important}
-#sheet .fold{left:calc(46% + 16px)!important}
-.print-preview-paper .sheet .sheet-head{display:grid!important;grid-template-columns:repeat(4,1fr)!important;justify-content:normal!important;align-items:center!important;flex-direction:row!important;border-bottom:0!important;padding:0!important;gap:0!important}
-.print-preview-paper .sheet .sheet-head .sheet-title{grid-column:1!important;justify-self:center!important;text-align:center!important;margin:0!important}
-.print-preview-paper .sheet-body{display:grid!important;grid-template-columns:0px 23% 8px 23% 16px 23% 1fr!important;gap:0!important;padding:0!important;align-items:start!important}
-.print-preview-paper .left-tables{display:contents!important;padding:0!important}
-.print-preview-paper .left-tables>.roster:nth-child(1){grid-column:2!important}
-.print-preview-paper .left-tables>.roster:nth-child(2){grid-column:4!important}
-.print-preview-paper .right-table{margin:0!important;padding:0!important;width:auto!important;grid-column:6!important}
-/* 機械浴・一般浴: 見出し1.3倍 + 曜日まで1行空け */
-#sheet .sheet-head .sheet-title{font-size:2.80em!important}
-.print-preview-paper .sheet .sheet-head .sheet-title{font-size:2.80em!important}
-.general-sheet .sheet-title{font-size:1.50em!important}
-.print-preview-paper .general-sheet .sheet-title{font-size:1.50em!important}
-#sheet .sheet-head{margin-bottom:1em!important}
-.print-preview-paper .sheet .sheet-head{margin-bottom:1em!important}
-.general-sheet .sheet-head{margin-bottom:1em!important}
-.print-preview-paper .general-sheet .sheet-head{margin-bottom:1em!important}
-/* 一般浴プレビュー: 名前行が狭くて切れるのを直す + 印刷で「新しく入れる」を隠す + 機械浴印刷を右へ2文字 */
-.print-preview-paper .general-sheet{aspect-ratio:auto!important;height:auto!important;min-height:0!important}
-.print-preview-paper .general-table{flex:none!important}
-.print-preview-paper .general-head-row{display:none!important}
-.print-preview-paper .general-row{flex:none!important;min-height:32px!important;height:32px!important}
-.print-preview-paper .general-sheet .sheet-head .action-btn{display:none!important}
-/* 一般浴プレビュー: フロア未選択の横線(—)を隠す */
-.print-preview-paper .general-floor-cell--empty .general-floor-btn{color:transparent!important;visibility:hidden!important}
-.print-preview-paper .general-floor-cell--empty .preview-text{color:transparent!important}
-/* プレビュー トグル */
-.action-btn.preview-on{background:#ffe066!important;border-color:#c9a400!important;color:#4a3800!important}
-.preview-state{font-size:13px;font-weight:800;min-width:32px;text-align:center}
-.preview-state.on{color:#7a5b00}
-.preview-state.off{color:#8a9aa8}
 </style>
-<style id="printPageStyle">@page{size:A4 landscape;margin:6mm}</style>
 </head>
 <body>
 <div class="app-shell">
@@ -398,26 +305,22 @@ html.print-a5 .diaper-sheet{zoom:.685!important}
 <div class="toolbar-row main-row">
 <button class="action-btn move-btn move-btn--hero" id="moveBtn">⇄ 移す</button>
 <button class="action-btn primary excel-btn" id="excelBtn">エクセルで出す</button>
-<button class="action-btn primary" id="machinePrintA4Btn" type="button">A4横で印刷</button>
-<button class="action-btn" id="machineMoreBtn" type="button" aria-expanded="false">その他・説明 ▽</button>
-
-<span class="main-hint">入れたい位置に入れる時は、表の上の「＋ 新しく名前を入れる」→ 入れたい行をおす</span>
+<button class="help-toggle" id="helpToggle">つかいかた ▼</button>
+<span class="main-hint">名前を入れるときは、表の上の「＋ 新しく名前を入れる」</span>
 </div>
-<div class="more-panel" id="machineMorePanel"><div class="more-row"><button class="action-btn" id="machinePrintA5Btn" type="button" title="印刷ダイアログで用紙をA5横にしてください">A5横で印刷</button><span class="export-note">A5のときは印刷ダイアログで用紙をA5横にしてください</span></div><div class="more-row print-preview-row"><button class="action-btn" id="machinePreviewA4Btn" type="button">プレビュー A4</button><span class="preview-state off" id="machinePreviewA4State">オフ</span><button class="action-btn" id="machinePreviewA5Btn" type="button">プレビュー A5</button><span class="preview-state off" id="machinePreviewA5State">オフ</span><span class="export-note">押した時点の表が下に表示されます</span></div><div class="print-preview-box" id="machinePreviewBox"><div class="print-preview-label" id="machinePreviewLabel"></div><div class="print-preview-paper" id="machinePreviewPaper"></div></div><div class="more-row machine-help-row"><button class="help-toggle" id="helpToggle">機械浴の画面のつかいかた ▼</button></div><div class="help-box" id="helpBox" style="display:none"><ol class="help-list"><li><strong>入れたい位置に入れる時：</strong>表の上の「＋ 新しく名前を入れる」をおしてください。最初は黄色い空きは出ません（一番上が自動では選ばれません）。入れたい位置の行をおしてください。その上に黄色い空きが出ます。名前を打って「確定」をおしてください。名前の入力中にEnterをおすと、次の行に移ります。入力中に別の表（オムツ表・一般浴）に変えても、名前が入っていればそのまま残ります。名前が空のまま「確定」をおすと、黄色い行は消えます。</li><li><strong>順番を変える：</strong>行の「↑」「↓」をおすと、名前が1つ上・下に動きます。つまんで動かすこともできます。</li><li><strong>名前を消す：</strong>消したい行の「×」をおしてください。消した直後は上の「○○を消しました」の「戻す」で1回だけ戻せます。</li><li><strong>移す：</strong>上の大きな「⇄ 移す」をおして、移す人を選んでください。次に移す先の行をおして、「確定」をおしてください。選び直すときは「選び直す」を、やめるときは「やめる」をおしてください。</li><li><strong>データを出す・読み込む：</strong>「データ・履歴・設定」を開いて「データを出す」をおすと、今の表がファイル（.json）で出ます。別の日や別の機械で「データを読み込む」をおして、そのファイルを選ぶと、表がそのときの状態に戻ります。</li><li><strong>エクセルから読み込む：</strong>「データ・履歴・設定」を開いて「エクセルから読み込む」をおして、今あるエクセル（.xlsx）かCSVを選んでください。機械浴・オムツ表・一般浴のどのエクセルでも読めます。機械浴は「月・木」「火・金」「水・土」の見出しの下にある名前と、その左の「2階」「3階」を読み込みます。オムツ表は「名前・サイズ・パットの種類」を読み込みます（曜日は表のタイトルで判断します。名前が機械浴にある人は、その人のフロアはそのまま残ります）。一般浴は「名前・フロア」を読み込みます。見出しが見つからなかった曜日・表はそのまま残ります。読み込む前に今の表は履歴に残るので、間違えても「履歴を見る」から戻せます。古い .xls のときは、エクセルで開いて「名前を付けて保存」で .xlsx か .csv にしてから選んでください。オムツ表・一般浴のページの上にも、同じ「エクセルから読み込む」があります。</li><li><strong>方向キーで枠を移動：</strong>方向キー（↑↓←→）で、フロア・名前・サイズ・パットの枠を上下左右に移動できます。機械浴では ←→ でとなりの曜日にも移ります。一般浴では ←→ で左・右の列や、となりの表（月・木 ⇔ 火・金）にも移ります。名前を直しているとき、←→ は文字の端にいるときだけ枠を移動して、それ以外は文字の中を動きます。サイズの枠では ↑↓ はサイズの変更に使います。黄色い空き（新しく入れる途中）では、方向キーでその空き自体が上下左右に移動します。</li><li><strong>履歴：</strong>「データ・履歴・設定」を開いて「今を履歴に残す」をおすと、今の表がこのアプリの中に残ります。「履歴を見る」で前の表に戻せます。全部消す・はじめに戻す・データを読み込む前にも、自動で履歴に残ります。</li><li><strong>フロア：</strong>名前の左の細い列をおすたびに、空欄 →「2階」→「3階」→ 空欄と変わります。同じフロアが続く所は名前のセルだけが1つの太い黒枠で囲まれます。まとまりの一番上の行に「2階」・「3階」が出ます。同じフロアの間に入れた新しい名前は、上の行と同じフロアになります。</li></ol><p class="help-note">紙にするときは、上の「A4横で印刷」をおしてください。A5で出したいときは「その他・説明」を開いて「A5横で印刷」をおしてください。A5のときは印刷ダイアログで用紙をA5横にしてください。</p></div></div>
 <button class="settings-toggle" id="settingsToggle">データ・履歴・設定 ▼</button>
 <div class="settings-panel" id="settingsPanel" style="display:none">
 <div class="settings-group"><div class="settings-label">文字の大きさ</div><div class="font-controls">
 <div class="font-group"><label for="font-size-all">全体の文字</label><button class="font-btn" id="fontAllMinus">小さく</button><input id="font-size-all" type="range" min="12" max="24" step="1"><button class="font-btn" id="fontAllPlus">大きく</button><span class="font-value" id="fontAllVal"></span></div>
 <div class="font-group"><label for="font-size-name">名前だけの文字</label><button class="font-btn" id="fontNameMinus">小さく</button><input id="font-size-name" type="range" min="12" max="35" step="1"><button class="font-btn" id="fontNamePlus">大きく</button><span class="font-value" id="fontNameVal"></span></div>
 </div></div>
-<div class="settings-group"><div class="settings-label">データ（一括：機械浴・オムツ表・一般浴）</div><div class="toolbar-row"><button class="action-btn" id="exportDataBtn">データを出す</button><button class="action-btn" id="importDataBtn">データを読み込む</button><input type="file" id="importDataFile" accept=".json,application/json" style="display:none"></div><div class="toolbar-row" style="margin-top:8px"><button class="action-btn primary" id="importExcelBtn">エクセルから読み込む</button><input type="file" id="importExcelFile" accept=".xlsx,.csv" style="display:none"><span class="danger-note">今あるエクセル（機械浴・オムツ表・一般浴のどれか）を選ぶと、その表に入ります。読み込む前に今の表は履歴に残ります。</span></div></div>
+<div class="settings-group"><div class="settings-label">データ（一括：機械浴・オムツ表・一般浴）</div><div class="toolbar-row"><button class="action-btn" id="exportDataBtn">データを出す</button><button class="action-btn" id="importDataBtn">データを読み込む</button><input type="file" id="importDataFile" accept=".json,application/json" style="display:none"></div><div class="toolbar-row" style="margin-top:8px"><button class="action-btn primary" id="importExcelBtn">エクセルから読み込む</button><input type="file" id="importExcelFile" accept=".xlsx,.csv" style="display:none"><span class="danger-note">今あるエクセル（月・木などが書いてある表）を選ぶと、この表に入ります。読み込む前に今の表は履歴に残ります。</span></div></div>
 <div class="settings-group"><div class="settings-label">履歴</div><div class="toolbar-row"><button class="action-btn" id="saveHistoryBtn">今を履歴に残す</button><button class="action-btn" id="historyToggleBtn">履歴を見る ▼</button></div><div class="history-box" id="historyBox" style="display:none"></div></div>
 <div class="settings-group danger-group"><div class="settings-label">あぶない操作（おすと確認が出ます）</div><div class="toolbar-row"><button class="action-btn danger" id="clearBtn">全部消す</button><button class="action-btn" id="resetBtn">はじめに戻す</button><span class="danger-note">間違えておしても、履歴から戻せます</span></div></div>
 </div>
 <div class="move-banner" id="moveBanner" style="display:none"></div>
 <div class="confirm-bar" id="confirmBar" style="display:none"></div>
-  <div class="undo-bar" id="undoBar" style="display:none"></div>
-
+<div class="help-box" id="helpBox" style="display:none"><ol class="help-list"><li><strong>名前を入れる：</strong>表の上の「＋ 新しく名前を入れる」をおしてください。入れたい位置の行をおしてください。その上に黄色い空きができます。名前を打って「確定」をおしてください。名前の入力中にEnterをおすと、次の行に移ります。</li><li><strong>順番を変える：</strong>上の「⇄ 移す」か、行をつまんで動かしてください。</li><li><strong>名前を消す：</strong>消したい名前を全部消してください。空欄になります。</li><li><strong>移す：</strong>上の大きな「⇄ 移す」をおして、移す人を選んでください。次に移す先の行をおして、「確定」をおしてください。移す人は黄色の「移す人」、移す先は青の「▼ 移す先」で表示されます。同じ列では空いた枠は上へ詰まります。キャンセルすると元に戻ります。選び直すときは「選び直す」をおしてください。</li><li><strong>データを出す・読み込む：</strong>「データ・履歴・設定」を開いて「データを出す」をおすと、今の表がファイル（.json）で出ます。別の日や別の機械で「データを読み込む」をおして、そのファイルを選ぶと、表がそのときの状態に戻ります。</li><li><strong>エクセルから読み込む：</strong>「データ・履歴・設定」を開いて「エクセルから読み込む」をおして、今あるエクセル（.xlsx）かCSVを選んでください。「月・木」「火・金」「水・土」の見出しの下にある名前と、その左の「2階」「3階」を読み込みます。見出しが見つからなかった曜日はそのまま残ります。読み込む前に今の表は履歴に残るので、間違えても「履歴を見る」から戻せます。古い .xls のときは、エクセルで開いて「名前を付けて保存」で .xlsx か .csv にしてから選んでください。</li><li><strong>履歴：</strong>「データ・履歴・設定」を開いて「今を履歴に残す」をおすと、今の表がこのアプリの中に残ります。「履歴を見る」で前の表に戻せます。全部消す・はじめに戻す・データを読み込む前にも、自動で履歴に残ります。</li><li><strong>フロア：</strong>名前の左の細い列をおすたびに、空欄 →「2階」→「3階」→ 空欄と変わります。同じフロアが続く所は名前のセルだけが1つの太い黒枠で囲まれます。まとまりの一番上の行に「2階」・「3階」が出ます。同じフロアの間に入れた新しい名前は、上の行と同じフロアになります。</li></ol><p class="help-note">紙にするときは、ブラウザの印刷でA4横・余白6mmにしてください。</p></div>
 <div class="error-note" id="loadNote" style="display:none">保存したものを読んでいます…</div>
 </div></header>
 <main class="stage"><article class="sheet" id="sheet"><div class="sheet-head"><h1 class="sheet-title">機械浴</h1></div><div class="sheet-body"><div class="left-tables" id="leftTables"></div><div class="right-table" id="rightTable"></div><div class="fold" aria-hidden="true"><span>ここで折る</span></div></div></article></main>
@@ -432,18 +335,13 @@ html.print-a5 .diaper-sheet{zoom:.685!important}
 <button class="diaper-week-tab active" data-diaper-group="monThu" type="button">月・木</button>
 <button class="diaper-week-tab" data-diaper-group="tueFri" type="button">火・金</button>
 <button class="diaper-week-tab" data-diaper-group="wedSat" type="button">水・土</button>
-<button class="action-btn primary" id="diaperPrintBtn" type="button">A4横で印刷</button>
+<button class="action-btn primary" id="diaperPrintBtn" type="button">この表を印刷する</button>
 <button class="action-btn" id="diaperExcelBtn" type="button">エクセルで出す</button>
-<button class="action-btn" id="diaperMoreBtn" type="button" aria-expanded="false">その他・説明 ▽</button>
-<span class="export-note" id="diaperExportMsg"></span>
-</div>
-<div class="diaper-link-banner">🔗 このオムツ表の名前・順番は「機械浴」の表と連動しています。名前の変更・並び替えは機械浴の表で行ってください。ここでは変えられません。</div>
-<div class="more-panel" id="diaperMorePanel"><div class="more-row">
-<button class="action-btn" id="diaperImportExcelBtn" type="button">エクセルから読み込む</button><input type="file" id="diaperImportExcelFile" accept=".xlsx,.csv" style="display:none">
 <button class="action-btn" id="diaperBulkExportBtn" type="button">データを出す（一括）</button>
 <button class="action-btn" id="diaperBulkImportBtn" type="button">データを読み込む（一括）</button><input type="file" id="diaperBulkImportFile" accept=".json,application/json" style="display:none">
-</div><div class="more-row print-preview-row"><button class="action-btn" id="diaperPreviewA4Btn" type="button">プレビュー A4</button><span class="preview-state off" id="diaperPreviewA4State">オフ</span><span class="export-note">押した時点の表が下に表示されます</span></div><div class="print-preview-box" id="diaperPreviewBox"><div class="print-preview-label" id="diaperPreviewLabel"></div><div class="print-preview-paper" id="diaperPreviewPaper"></div></div>
-<div class="diaper-note">パットの種類は 白２回・白４回・ミドリ・グレー・青・特多・１０回・１２回から選びます。自由記入を選ぶと自由に書けます。自由記入の文字は残ります。サイズは S・M・L・リハパンから選びます。方向キー（↑↓←→）で、サイズ・パットの枠を上下左右に移動できます。サイズの枠では ↑↓ はサイズの変更に使います。表はA4横・人数に合わせて行数が変わります（最大9行・最大18人）です。左の列を上から下まで埋めてから、右の列に続きます。奇数のときは右下が空欄になります。</div></div>
+<span class="export-note" id="diaperExportMsg"></span>
+</div>
+<div class="diaper-note">名前と順番は「機械浴」の表と同じです。名前の変更・並び替えは機械浴の表で行ってください。サイズは S・M・L・リハパンから選びます。パットの種類は選んでください。自由記入を選ぶと自由に打てます。表はA4横・人数に合わせて行数が変わります（最大9行・最大18人）です。左の列を上から下まで埋めてから、右の列に続きます。奇数のときは右下が空欄になります。</div>
 <div class="diaper-warning" id="diaperOverNote" style="display:none"></div>
 </div></header>
 <main class="stage"><article class="diaper-sheet" id="diaperSheet"><div class="sheet-head"><h1 class="sheet-title" id="diaperSheetTitle">オムツ表</h1></div><div class="diaper-table" id="diaperTable"></div></article></main>
@@ -455,19 +353,15 @@ html.print-a5 .diaper-sheet{zoom:.685!important}
 <div class="save-status"><span class="dot" id="generalSaveDot"></span><span id="generalSaveText"></span></div>
 </div>
 <div class="toolbar-row" style="margin-top:12px">
-<button class="action-btn move-btn move-btn--hero" id="generalMoveBtn" type="button">⇄ 移す</button><button class="action-btn primary" id="generalPrintBtn" type="button">A4横で印刷</button>
+<button class="action-btn" id="generalMoveBtn" type="button">⇄ 移す</button> <button class="action-btn primary" id="generalPrintBtn" type="button">この表を印刷する</button>
 <button class="action-btn" id="generalExcelBtn" type="button">エクセルで出す</button>
-<button class="action-btn" id="generalMoreBtn" type="button" aria-expanded="false">その他・説明 ▽</button>
-<span class="export-note" id="generalExportMsg"></span>
-</div>
-<div class="move-banner" id="generalMoveBanner" style="display:none"></div><div class="more-panel" id="generalMorePanel"><div class="more-row">
-<button class="action-btn" id="generalPrintA5Btn" type="button" title="印刷ダイアログで用紙をA5横にしてください">A5横で印刷</button>
-<button class="action-btn" id="generalImportExcelBtn" type="button">エクセルから読み込む</button><input type="file" id="generalImportExcelFile" accept=".xlsx,.csv" style="display:none">
 <button class="action-btn" id="generalBulkExportBtn" type="button">データを出す（一括）</button>
 <button class="action-btn" id="generalBulkImportBtn" type="button">データを読み込む（一括）</button><input type="file" id="generalBulkImportFile" accept=".json,application/json" style="display:none">
-</div><div class="more-row print-preview-row"><button class="action-btn" id="generalPreviewA4Btn" type="button">プレビュー A4</button><span class="preview-state off" id="generalPreviewA4State">オフ</span><button class="action-btn" id="generalPreviewA5Btn" type="button">プレビュー A5</button><span class="preview-state off" id="generalPreviewA5State">オフ</span><span class="export-note">押した時点の表が下に表示されます</span></div><div class="print-preview-box" id="generalPreviewBox"><div class="print-preview-label" id="generalPreviewLabel"></div><div class="print-preview-paper" id="generalPreviewPaper"></div></div>
-<div class="general-note">フロアはタップで 空欄 → 2階 → 3階 と変わります。名前の ↑ ↓ で並び替えができます。新しく入れるは、各表の「＋ 新しく入れる」をおして、入れたい場所の名前をおしてください。機械浴と同じ入れ方です。名前の入力中にEnterをおすと、同じ列の次の行に移ります。移すときは、上の「⇄ 移す」をおして、移す人の名前をおし、移す先の名前をおして、「確定」をおしてください。方向キー（↑↓←→）で、フロア・名前の枠を上下左右に移動できます。名前を直しているときは、←→ は文字の端にいるときだけ枠を移動します。</div></div>
-</div></header>
+<span class="export-note" id="generalExportMsg"></span>
+</div>
+
+<div class="general-note">フロアはタップで 空欄 → 2階 → 3階 と変わります。並び替えは上の「⇄ 移す」で行います。移す人は黄色の「移す人」、移す先は青の「▼ 移す先」で表示されます。新しく入れるは、各表の「＋ 新しく入れる」をおして、入れたい位置の名前をおしてください。機械浴と同じ入れ方です。名前の入力中にEnterをおすと、同じ列の次の行に移ります。</div>
+</div><div class="move-banner" id="generalMoveBanner" style="display:none"></div></div></header>
 <main class="stage"><div class="general-double" id="generalDouble"><article class="general-sheet" id="generalSheetMonThu"><div class="sheet-head"><h1 class="sheet-title" id="generalSheetTitleMonThu">一般浴</h1><button class="action-btn" id="generalAddPersonMonThu" type="button">＋ 新しく入れる</button></div><div class="general-table" id="generalTableMonThu"></div></article><div class="general-double-gap" aria-hidden="true"></div><article class="general-sheet" id="generalSheetTueFri"><div class="sheet-head"><h1 class="sheet-title" id="generalSheetTitleTueFri">一般浴</h1><button class="action-btn" id="generalAddPersonTueFri" type="button">＋ 新しく入れる</button></div><div class="general-table" id="generalTableTueFri"></div></article></div></main>
 </div>
 </div>
@@ -479,10 +373,8 @@ const blankRows=()=>Array.from({length:16},()=>({id:uid(),name:"",floor:""}));
 const GENERAL_KEYS=["monThu","tueFri"];
 const blankGeneralRows=()=>Array.from({length:12},()=>({id:uid(),leftName:"",leftFloor:"",rightName:"",rightFloor:""}));
 const normalizeGeneralFloor=v=>{const s=String(v||"").trim(); if(s==="2階"||s==="2") return "2"; if(s==="3階"||s==="3") return "3"; return "";};
-const DIAPER_PADS=["","白２回","白４回","ミドリ","グレー","青","特多","１０回","１２回"];
-const DIAPER_PAD_FREE="自由記入";
 function defaultSchedule(){return {fontSize:17,nameFontSize:17,diapers:{},general:{monThu:{rows:blankGeneralRows()},tueFri:{rows:blankGeneralRows()}},groups:{monThu:{rows:blankRows()},tueFri:{rows:blankRows()},wedSat:{rows:blankRows()}}}}
-function normalize(v){const base=defaultSchedule(); if(!v||typeof v!=="object") return base; const s=v; const groups={...base.groups}; GROUP_KEYS.forEach(k=>{const g=s.groups?.[k]; if(g){groups[k]={rows:Array.isArray(g.rows)&&g.rows.length?g.rows.map(r=>{const raw=String(r?.floor||""); const floor=raw==="2階"||raw==="2"?"2":raw==="3階"||raw==="3"?"3":""; return {id:String(r?.id||uid()),name:String(r?.name||""),floor}}):blankRows()}}}); const diapers={}; if(s.diapers&&typeof s.diapers==="object"){Object.keys(s.diapers).forEach(id=>{const d=s.diapers[id]||{}; const sizeRaw=String(d.size||""); const size=(sizeRaw==="S"||sizeRaw==="M"||sizeRaw==="L"||sizeRaw==="リハパン")?sizeRaw:""; const padRaw=String(d.pad||""); const padFreeRaw=String(d.padFree||""); let padSelect; if(d.padSelect===undefined||d.padSelect===null){if(padRaw==="") padSelect=""; else if(DIAPER_PADS.includes(padRaw)) padSelect=padRaw; else padSelect=DIAPER_PAD_FREE;} else {padSelect=String(d.padSelect); if(padSelect!==DIAPER_PAD_FREE&&!DIAPER_PADS.includes(padSelect)){if(padRaw==="") padSelect=""; else if(DIAPER_PADS.includes(padRaw)) padSelect=padRaw; else padSelect=DIAPER_PAD_FREE;}} let padFree=padFreeRaw; if(!padFree&&padSelect===DIAPER_PAD_FREE&&padRaw&&!DIAPER_PADS.includes(padRaw)) padFree=padRaw; let pad=padRaw; if(padSelect===DIAPER_PAD_FREE) pad=padFree; else if(DIAPER_PADS.includes(padSelect)) pad=padSelect; else pad=""; diapers[String(id)]={size,pad,padFree,padSelect};});} const general={}; GENERAL_KEYS.forEach(k=>{const g=s.general&&s.general[k]; if(g&&Array.isArray(g.rows)&&g.rows.length){general[k]={rows:g.rows.map(r=>({id:String(r?.id||uid()),leftName:String(r?.leftName||""),leftFloor:normalizeGeneralFloor(r?.leftFloor),rightName:String(r?.rightName||""),rightFloor:normalizeGeneralFloor(r?.rightFloor)}))};} else {general[k]={rows:blankGeneralRows()};}}); return {fontSize:typeof s.fontSize==="number"&&s.fontSize>=12&&s.fontSize<=24?s.fontSize:17,nameFontSize:typeof s.nameFontSize==="number"&&s.nameFontSize>=12&&s.nameFontSize<=35?s.nameFontSize:17,diapers,general,groups};}
+function normalize(v){const base=defaultSchedule(); if(!v||typeof v!=="object") return base; const s=v; const groups={...base.groups}; GROUP_KEYS.forEach(k=>{const g=s.groups?.[k]; if(g){groups[k]={rows:Array.isArray(g.rows)&&g.rows.length?g.rows.map(r=>{const raw=String(r?.floor||""); const floor=raw==="2階"||raw==="2"?"2":raw==="3階"||raw==="3"?"3":""; return {id:String(r?.id||uid()),name:String(r?.name||""),floor}}):blankRows()}}}); const diapers={}; if(s.diapers&&typeof s.diapers==="object"){Object.keys(s.diapers).forEach(id=>{const d=s.diapers[id]||{}; const size=String(d.size||""); const rawPad=String(d.pad||""); const padFreeRaw=String(d.padFree||""); let pad=rawPad, padFree=padFreeRaw; if(rawPad==="自由記入"){pad="自由記入"; padFree=padFreeRaw;} else if(!["","白２回","白４回","ミドリ","グレー","青","特多","１０回","１２回","自由記入"].includes(rawPad)&&rawPad){pad="自由記入"; padFree=rawPad;} diapers[String(id)]={size:(size==="S"||size==="M"||size==="L"||size==="リハパン")?size:"",pad,padFree};});} const general={}; GENERAL_KEYS.forEach(k=>{const g=s.general&&s.general[k]; if(g&&Array.isArray(g.rows)&&g.rows.length){general[k]={rows:g.rows.map(r=>({id:String(r?.id||uid()),leftName:String(r?.leftName||""),leftFloor:normalizeGeneralFloor(r?.leftFloor),rightName:String(r?.rightName||""),rightFloor:normalizeGeneralFloor(r?.rightFloor)}))};} else {general[k]={rows:blankGeneralRows()};}}); return {fontSize:typeof s.fontSize==="number"&&s.fontSize>=12&&s.fontSize<=24?s.fontSize:17,nameFontSize:typeof s.nameFontSize==="number"&&s.nameFontSize>=12&&s.nameFontSize<=35?s.nameFontSize:17,diapers,general,groups};}
 // --- XLSX builder (same as Ui 16) ---
 const CRC_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=(d)=>{let c=0xffffffff;for(let i=0;i<d.length;i++)c=CRC_TABLE[(c^d[i])&0xff]^(c>>>8);return (c^0xffffffff)>>>0};
@@ -494,7 +386,7 @@ const xmlEscape=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&g
 const inlineCell=(ref,style,value)=>value===""?`<c r="${ref}" s="${style}"/>`:`<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(value)}</t></is></c>`;
 function buildXlsx(sched){
   const enc=new TextEncoder(); const groupTitles={monThu:"月・木",tueFri:"火・金",wedSat:"水・土"}; const colLetter=n=>String.fromCharCode(65+n);
-  const overallSize=sched.fontSize, nameSize=sched.nameFontSize, titleSize=Math.min(36,Math.round((overallSize+3)*1.3));
+  const overallSize=sched.fontSize, nameSize=sched.nameFontSize, titleSize=Math.min(28,overallSize+3);
   const dataRowHt=Math.max(22,Math.ceil(Math.max(overallSize,nameSize)*1.45)), titleHt=Math.max(30,Math.ceil(titleSize*1.6)), groupHt=Math.max(22,Math.ceil(overallSize*1.45));
   const positions=GROUP_KEYS.map(k=>{const rows=sched.groups[k].rows; return rows.map((r,idx)=>{if(!r.name.trim()||!r.floor) return "none"; const prev=rows[idx-1],next=rows[idx+1]; const prevSame=!!prev&&!!prev.name.trim()&&prev.floor===r.floor; const nextSame=!!next&&!!next.name.trim()&&next.floor===r.floor; return !prevSame&&!nextSame?"single":!prevSame?"top":!nextSame?"end":"middle";})});
   const borderFor=pos=>pos==="single"?2:pos==="top"?3:pos==="middle"?4:pos==="end"?5:1;
@@ -502,15 +394,15 @@ function buildXlsx(sched){
   const styleForName=border=>14+(border-1);
   const floorLabelFor=(gi,ri)=>{const row=sched.groups[GROUP_KEYS[gi]].rows[ri]; if(!row||!row.name.trim()||!row.floor) return ""; const pos=positions[gi][ri]; return pos==="top"||pos==="single"?`${row.floor}階`:"";};
   const rowsXml=[]; let titleCells=""; for(let c=0;c<10;c++) titleCells+=inlineCell(`${colLetter(c)}1`,c===0?1:0,c===0?"機械浴":""); rowsXml.push(`<row r="1" ht="${titleHt}">${titleCells}</row>`);
-  let blankCells=""; for(let c=0;c<10;c++) blankCells+=inlineCell(`${colLetter(c)}2`,0,""); rowsXml.push(`<row r="2" ht="${groupHt}">${blankCells}</row>`); let groupCells=""; for(let c=0;c<10;c++){const gi=c===2?0:c===5?1:c===8?2:-1; groupCells+=inlineCell(`${colLetter(c)}3`,2,gi>=0?groupTitles[GROUP_KEYS[gi]]:"");} rowsXml.push(`<row r="3" ht="${groupHt}">${groupCells}</row>`);
-  let headCells=""; for(let c=0;c<10;c++) headCells+=inlineCell(`${colLetter(c)}4`,0,""); rowsXml.push(`<row r="4" ht="${groupHt}">${headCells}</row>`);
+  let groupCells=""; for(let c=0;c<10;c++){const gi=c===2?0:c===5?1:c===8?2:-1; groupCells+=inlineCell(`${colLetter(c)}2`,2,gi>=0?groupTitles[GROUP_KEYS[gi]]:"");} rowsXml.push(`<row r="2" ht="${groupHt}">${groupCells}</row>`);
+  let headCells=""; for(let c=0;c<10;c++) headCells+=inlineCell(`${colLetter(c)}3`,0,""); rowsXml.push(`<row r="3" ht="${groupHt}">${headCells}</row>`);
   const rowCount=Math.max(16,...GROUP_KEYS.map(k=>sched.groups[k].rows.length));
-  for(let i=0;i<rowCount;i++){let cells=""; for(let c=0;c<10;c++){const ref=`${colLetter(c)}${4+i}`; if(c===0||c===3||c===6||c===9){cells+=inlineCell(ref,0,"");continue} const gi=c<3?0:c<6?1:2; const base=c<3?1:c<6?4:7; const local=c-base; const row=sched.groups[GROUP_KEYS[gi]].rows[i]; const pos=positions[gi][i]||"none"; const border=borderFor(pos); if(local===0) cells+=inlineCell(ref,styleFor(1,true),floorLabelFor(gi,i)); else cells+=inlineCell(ref,styleForName(border),row?row.name:"");} rowsXml.push(`<row r="${5+i}" ht="${dataRowHt}">${cells}</row>`);}
-  const lastRow=4+rowCount;
+  for(let i=0;i<rowCount;i++){let cells=""; for(let c=0;c<10;c++){const ref=`${colLetter(c)}${4+i}`; if(c===0||c===3||c===6||c===9){cells+=inlineCell(ref,0,"");continue} const gi=c<3?0:c<6?1:2; const base=c<3?1:c<6?4:7; const local=c-base; const row=sched.groups[GROUP_KEYS[gi]].rows[i]; const pos=positions[gi][i]||"none"; const border=borderFor(pos); if(local===0) cells+=inlineCell(ref,styleFor(1,true),floorLabelFor(gi,i)); else cells+=inlineCell(ref,styleForName(border),row?row.name:"");} rowsXml.push(`<row r="${4+i}" ht="${dataRowHt}">${cells}</row>`);}
+  const lastRow=3+rowCount;
   const borderSideXml=(tag,style)=>style==="none"?`<${tag}/>`:`<${tag} style="${style}"><color rgb="FF000000"/></${tag}>`;
   const borderXml=(l,r,t,b)=>`<border>${borderSideXml("left",l)}${borderSideXml("right",r)}${borderSideXml("top",t)}${borderSideXml("bottom",b)}<diagonal/></border>`;
-  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="0"/><fonts count="5"><font><sz val="${overallSize}"/><name val="Yu Gothic"/></font><font><b/><sz val="${titleSize}"/><name val="Yu Gothic"/></font><font><b/><sz val="${overallSize}"/><name val="Yu Gothic"/></font><font><sz val="${nameSize}"/><name val="Yu Gothic"/></font><font><b/><sz val="${nameSize}"/><name val="Yu Gothic"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDBE4EC"/><bgColor rgb="FFDBE4EC"/></patternFill></fill></fills><borders count="6"><border><left/><right/><top/><bottom/><diagonal/></border>${borderXml("none","none","none","none")}${borderXml("medium","medium","medium","medium")}${borderXml("medium","medium","medium","none")}${borderXml("medium","medium","none","none")}${borderXml("medium","medium","none","medium")}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellStyleXfs><cellXfs count="19"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>${[1,2,3,4,5].map(b=>`<xf numFmtId="0" fontId="0" fillId="0" borderId="${b}" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1" shrinkToFit="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="${b}" xfId="0" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>`).join("")}${[1,2,3,4,5].map(b=>`<xf numFmtId="0" fontId="4" fillId="0" borderId="${b}" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>`).join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
-  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:J${lastRow}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="1" width="2.8" customWidth="1"/><col min="2" max="2" width="6" customWidth="1"/><col min="3" max="3" width="${(()=>{const m=Math.max(...sched.groups.monThu.rows.map(r=>[...r.name.trim()].length),0); return Math.min(24,Math.max(10,Math.round(m*2.4+5)));})()}" customWidth="1"/><col min="4" max="4" width="2" customWidth="1"/><col min="5" max="5" width="6" customWidth="1"/><col min="6" max="6" width="${(()=>{const m=Math.max(...sched.groups.tueFri.rows.map(r=>[...r.name.trim()].length),0); return Math.min(24,Math.max(10,Math.round(m*2.4+5)));})()}" customWidth="1"/><col min="7" max="7" width="3" customWidth="1"/><col min="8" max="8" width="6" customWidth="1"/><col min="9" max="9" width="${(()=>{const m=Math.max(...sched.groups.wedSat.rows.map(r=>[...r.name.trim()].length),0); return Math.min(24,Math.max(10,Math.round(m*2.4+5)));})()}" customWidth="1"/><col min="10" max="10" width="28" customWidth="1"/></cols><sheetData>${rowsXml.join("")}</sheetData><mergeCells count="1"><mergeCell ref="A1:C1"/></mergeCells><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="1"/></worksheet>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="0"/><fonts count="5"><font><sz val="${overallSize}"/><name val="Yu Gothic"/></font><font><b/><sz val="${titleSize}"/><name val="Yu Gothic"/></font><font><b/><sz val="${overallSize}"/><name val="Yu Gothic"/></font><font><sz val="${nameSize}"/><name val="Yu Gothic"/></font><font><b/><sz val="${nameSize}"/><name val="Yu Gothic"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDBE4EC"/><bgColor rgb="FFDBE4EC"/></patternFill></fill></fills><borders count="6"><border><left/><right/><top/><bottom/><diagonal/></border>${borderXml("none","none","none","none")}${borderXml("medium","medium","medium","medium")}${borderXml("medium","medium","medium","none")}${borderXml("medium","medium","none","none")}${borderXml("medium","medium","none","medium")}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellStyleXfs><cellXfs count="19"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>${[1,2,3,4,5].map(b=>`<xf numFmtId="0" fontId="0" fillId="0" borderId="${b}" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1" shrinkToFit="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="${b}" xfId="0" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>`).join("")}${[1,2,3,4,5].map(b=>`<xf numFmtId="0" fontId="4" fillId="0" borderId="${b}" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>`).join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:J${lastRow}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="1" width="2.8" customWidth="1"/><col min="2" max="2" width="6" customWidth="1"/><col min="3" max="3" width="${(()=>{const m=Math.max(...sched.groups.monThu.rows.map(r=>[...r.name.trim()].length),0); return Math.min(24,Math.max(10,Math.round(m*2.4+5)));})()}" customWidth="1"/><col min="4" max="4" width="4.2" customWidth="1"/><col min="5" max="5" width="6" customWidth="1"/><col min="6" max="6" width="${(()=>{const m=Math.max(...sched.groups.tueFri.rows.map(r=>[...r.name.trim()].length),0); return Math.min(24,Math.max(10,Math.round(m*2.4+5)));})()}" customWidth="1"/><col min="7" max="7" width="7.2" customWidth="1"/><col min="8" max="8" width="6" customWidth="1"/><col min="9" max="9" width="${(()=>{const m=Math.max(...sched.groups.wedSat.rows.map(r=>[...r.name.trim()].length),0); return Math.min(24,Math.max(10,Math.round(m*2.4+5)));})()}" customWidth="1"/><col min="10" max="10" width="20" customWidth="1"/></cols><sheetData>${rowsXml.join("")}</sheetData><mergeCells count="1"><mergeCell ref="A1:J1"/></mergeCells><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="1"/></worksheet>`;
   const workbook=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="機械浴" sheetId="1" r:id="rId1"/></sheets></workbook>`;
   const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
   const workbookRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
@@ -519,23 +411,22 @@ function buildXlsx(sched){
 }
 // --- state ---
 let schedule=defaultSchedule();
-let currentPage="main", currentDiaperGroup="monThu", previewState={machine:null,diaper:null,general:null}, diaperExportMessage=null, generalExportMessage=null, generalInsertMode=null, generalPending=null, generalMoveState=null;
-try{const raw=localStorage.getItem("kikaiboku-schedule-v1"); if(raw) schedule=normalize(JSON.parse(raw));}catch(e){}
-let saveState="saved", confirm=null, helpOpen=false, drag=null, dropIndex=null, insertMode=null, pending=null, insertHover=null, focusId=null, moveState=null, moveHover=null, moveFullError=null, exportMessage=null, lastDeleted=null;
+let currentPage="main", currentDiaperGroup="monThu", diaperExportMessage=null, generalExportMessage=null, generalInsertMode=null, generalPending=null;
+try{const raw=localStorage.getItem("kikaiboku-schedule-v1"); if(raw){schedule=normalize(JSON.parse(raw)); firstSave=false;}}catch(e){}
+let saveState="saved", confirm=null, helpOpen=false, drag=null, dropIndex=null, insertMode=null, pending=null, insertHover=null, focusId=null, moveState=null, moveHover=null, moveFullError=null, exportMessage=null, moveSnapshot=null, generalMoveState=null, generalMoveSnapshot=null, generalMoveError=null;
 let history=[], historyOpen=false, dataMessage=null, settingsOpen=false;
 function toggleSettings(){settingsOpen=!settingsOpen; render();}
-try{const rawH=localStorage.getItem("kikaiboku-history-v1"); if(rawH){const parsedH=JSON.parse(rawH); if(Array.isArray(parsedH)) {const loaded=parsedH.filter(h=>h&&h.id&&h.savedAt&&h.schedule).map(h=>({id:String(h.id),savedAt:String(h.savedAt),label:String(h.label||"").replace("前の状態","前の表").replace("戻す前の状態","戻す前の今の表").replace("手動で残した状態","手動で保存"),schedule:normalize(h.schedule)})); history=[]; loaded.forEach(h=>{if(!history.length || JSON.stringify(history[history.length-1].schedule)!==JSON.stringify(h.schedule)) history.push(h);}); history=history.slice(0,10);}}}catch(e){history=[];}
+try{const rawH=localStorage.getItem("kikaiboku-history-v1"); if(rawH){const parsedH=JSON.parse(rawH); if(Array.isArray(parsedH)) history=parsedH.filter(h=>h&&h.id&&h.savedAt&&h.schedule).map(h=>({id:String(h.id),savedAt:String(h.savedAt),label:String(h.label||""),schedule:normalize(h.schedule)}));}}catch(e){history=[];}
 function historyCountFor(sched){try{return GROUP_KEYS.reduce((n,k)=>n+sched.groups[k].rows.filter(r=>r.name.trim()).length,0)}catch(e){return 0}}
 function saveHistoryToStorage(){try{localStorage.setItem("kikaiboku-history-v1",JSON.stringify(history))}catch(e){}}
-function historySummary(sched){try{const parts=GROUP_KEYS.map(k=>{const rows=(sched.groups[k].rows||[]).filter(r=>r.name.trim()); const names=rows.slice(0,2).map(r=>r.name).join("、"); const more=rows.length>2?` ほか${rows.length-2}人`:""; return `${GROUP_META[k].title} ${rows.length}人${names?`（${names}${more}）`:""}`;}); const gParts=GENERAL_KEYS.map(k=>{const rows=sched.general&&sched.general[k] ? sched.general[k].rows||[] : []; const n=rows.filter(r=>(r.leftName||"").trim()||(r.rightName||"").trim()).length; return `一般浴 ${GROUP_META[k].title} ${n}人`;}); return parts.join(" ・ ")+" ・ "+gParts.join(" ・ ");}catch(e){return "";}}
-function pushHistory(label){const snap=JSON.parse(JSON.stringify(schedule)); const snapStr=JSON.stringify(snap); if(history.length && JSON.stringify(history[0].schedule)===snapStr) return history[0]; const entry={id:uid(),savedAt:new Date().toISOString(),label:label||"",schedule:snap}; history.unshift(entry); history=history.slice(0,10); saveHistoryToStorage(); return entry;}
+function pushHistory(label){const entry={id:uid(),savedAt:new Date().toISOString(),label:label||"",schedule:JSON.parse(JSON.stringify(schedule))}; history.unshift(entry); history=history.slice(0,10); saveHistoryToStorage(); return entry;}
 function formatHistoryDate(iso){try{const d=new Date(iso); return `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`}catch(e){return "";}}
 let pendingBlurGuard=false, saveTimer=null, firstSave=true;
 const nameInputs={};
 function filledCount(){return GROUP_KEYS.reduce((n,k)=>n+schedule.groups[k].rows.filter(r=>r.name.trim()).length,0)}
 function filledCountFor(g,s){return s.groups[g].rows.filter(r=>r.name.trim()).length}
 function scheduleSave(){
-  if(firstSave){firstSave=false;return}
+  firstSave=false;
   if(saveTimer) clearTimeout(saveTimer);
   setSaveState("saving");
   saveTimer=setTimeout(()=>{try{localStorage.setItem("kikaiboku-schedule-v1",JSON.stringify(schedule)); setSaveState("saved");}catch(e){setSaveState("error");}},800);
@@ -545,55 +436,48 @@ function setSchedule(fn){schedule=fn(schedule); scheduleSave(); render();}
 function groupPosFor(group){const pos={}; group.rows.forEach((r,idx)=>{if(!r.name.trim()||!r.floor){pos[idx]="none";return} const prev=group.rows[idx-1],next=group.rows[idx+1]; const prevSame=!!prev&&!!prev.name.trim()&&prev.floor===r.floor; const nextSame=!!next&&!!next.name.trim()&&next.floor===r.floor; pos[idx]=!prevSame&&!nextSame?"single":!prevSame?"top":!nextSame?"end":"middle";}); return pos;}
 // --- actions ---
 function moveRow(group,index,delta){setSchedule(s=>{const rows=[...s.groups[group].rows]; const next=index+delta; if(next<0||next>=rows.length) return s; [rows[index],rows[next]]=[rows[next],rows[index]]; return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};});}
-function startInsert(group){if(insertMode?.group===group) return; setPending(null); insertHover=null; setSchedule(s=>{let groups={...s.groups}; if(insertMode?.placeholderId){const old=insertMode; groups={...groups,[old.group]:{...groups[old.group],rows:groups[old.group].rows.filter(r=>r.id!==old.placeholderId)}};} return {...s,groups};}); insertMode={group,placeholderId:null}; render();}
-function cancelInsert(){if(!insertMode) return; const {group,placeholderId}=insertMode; insertMode=null; insertHover=null; if(!placeholderId){render(); return;} setSchedule(s=>({...s,groups:{...s.groups,[group]:{...s.groups[group],rows:s.groups[group].rows.filter(r=>r.id!==placeholderId)}}})); render();}
+function startInsert(group){if(insertMode?.group===group) return; setPending(null); const placeholderId=uid(); insertHover=null; setSchedule(s=>{let groups={...s.groups}; if(insertMode){const old=insertMode; groups={...groups,[old.group]:{...groups[old.group],rows:groups[old.group].rows.filter(r=>r.id!==old.placeholderId)}};} const targetRows=[...groups[group].rows]; targetRows.splice(0,0,{id:placeholderId,name:"",floor:""}); groups={...groups,[group]:{...groups[group],rows:targetRows}}; return {...s,groups};}); insertMode={group,placeholderId}; render();}
+function cancelInsert(){if(!insertMode) return; const {group,placeholderId}=insertMode; insertMode=null; insertHover=null; setSchedule(s=>({...s,groups:{...s.groups,[group]:{...s.groups[group],rows:s.groups[group].rows.filter(r=>r.id!==placeholderId)}}})); render();}
 function cancelPending(){if(!pending) return; pendingBlurGuard=false; const {group,placeholderId}=pending; pending=null; setSchedule(s=>({...s,groups:{...s.groups,[group]:{...s.groups[group],rows:s.groups[group].rows.filter(r=>r.id!==placeholderId)}}})); render();}
-function confirmPending(){if(!pending) return; pendingBlurGuard=false; const {group,placeholderId}=pending; pending=null; const g=schedule.groups[group]; if(g){const row=g.rows.find(r=>r.id===placeholderId); if(row&&!row.name.trim()){setSchedule(s=>({...s,groups:{...s.groups,[group]:{...s.groups[group],rows:s.groups[group].rows.filter(r=>r.id!==placeholderId)}}})); return;}} render();}
-function confirmInsertAt(group,targetIndex){if(!insertMode||insertMode.group!==group) return; const oldPlaceholderId=insertMode.placeholderId; const placeholderId=oldPlaceholderId||uid(); insertMode=null; insertHover=null; pending={group,placeholderId}; focusId=placeholderId; setSchedule(s=>{const rows=[...s.groups[group].rows]; if(!oldPlaceholderId){const insertAt=Math.max(0,Math.min(targetIndex,rows.length)); const prevRow=rows[insertAt-1],nextRow=rows[insertAt]; const floor=(prevRow&&nextRow&&prevRow.floor&&prevRow.floor===nextRow.floor)?prevRow.floor:""; rows.splice(insertAt,0,{id:placeholderId,name:"",floor}); return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};} const phIndex=rows.findIndex(r=>r.id===placeholderId); if(phIndex===-1) return s; if(targetIndex===phIndex) return s; const [ph]=rows.splice(phIndex,1); let insertAt=targetIndex>phIndex?targetIndex-1:targetIndex; insertAt=Math.max(0,Math.min(insertAt,rows.length)); rows.splice(insertAt,0,ph); const prevRow=rows[insertAt-1],nextRow=rows[insertAt+1]; if(prevRow&&nextRow&&prevRow.floor&&prevRow.floor===nextRow.floor) rows[insertAt]={...ph,floor:prevRow.floor}; return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};}); render();}
+function confirmPending(){if(!pending) return; pendingBlurGuard=false; pending=null; render();}
+function confirmInsertAt(group,targetIndex){if(!insertMode||insertMode.group!==group) return; const {placeholderId}=insertMode; insertMode=null; insertHover=null; pending={group,placeholderId}; focusId=placeholderId; setSchedule(s=>{const rows=[...s.groups[group].rows]; const phIndex=rows.findIndex(r=>r.id===placeholderId); if(phIndex===-1) return s; if(targetIndex===phIndex) return s; const [ph]=rows.splice(phIndex,1); let insertAt=targetIndex>phIndex?targetIndex-1:targetIndex; insertAt=Math.max(0,Math.min(insertAt,rows.length)); rows.splice(insertAt,0,ph); const prevRow=rows[insertAt-1],nextRow=rows[insertAt+1]; if(prevRow&&nextRow&&prevRow.floor&&prevRow.floor===nextRow.floor) rows[insertAt]={...ph,floor:prevRow.floor}; return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};}); render();}
 function movePendingAt(group,targetIndex){if(!pending||pending.group!==group) return; const {placeholderId}=pending; insertHover=null; focusId=placeholderId; setSchedule(s=>{const rows=[...s.groups[group].rows]; const phIndex=rows.findIndex(r=>r.id===placeholderId); if(phIndex===-1) return s; if(targetIndex===phIndex) return s; const [ph]=rows.splice(phIndex,1); let insertAt=targetIndex>phIndex?targetIndex-1:targetIndex; insertAt=Math.max(0,Math.min(insertAt,rows.length)); rows.splice(insertAt,0,ph); const prevRow=rows[insertAt-1],nextRow=rows[insertAt+1]; rows[insertAt]={...ph,floor:prevRow&&nextRow&&prevRow.floor&&prevRow.floor===nextRow.floor?prevRow.floor:""}; return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};}); render();}
-function confirmInsertAtBottom(group){if(!insertMode||insertMode.group!==group) return; const oldPlaceholderId=insertMode.placeholderId; const placeholderId=oldPlaceholderId||uid(); insertMode=null; insertHover=null; pending={group,placeholderId}; focusId=placeholderId; setSchedule(s=>{const rows=[...s.groups[group].rows]; if(!oldPlaceholderId){rows.push({id:placeholderId,name:"",floor:""}); return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};} const phIndex=rows.findIndex(r=>r.id===placeholderId); if(phIndex===-1) return s; const [ph]=rows.splice(phIndex,1); rows.push(ph); return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};}); render();}
-function removeRow(group,index){const row=schedule.groups[group]&&schedule.groups[group].rows[index]; if(row){const d=schedule.diapers&&schedule.diapers[row.id]; const hasContent=!!row.name.trim()||!!row.floor||!!(d&&(d.size||d.pad)); if(hasContent) lastDeleted={group,index,row:{...row}};} setSchedule(s=>{const rows=s.groups[group].rows.filter((_,i)=>i!==index); return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows:rows.length?rows:[{id:uid(),name:"",floor:""}]}}};});} function undoDelete(){if(!lastDeleted) return; const {group,index,row}=lastDeleted; lastDeleted=null; setSchedule(s=>{const rows=[...s.groups[group].rows]; if(rows.length===1&&!rows[0].name.trim()&&!rows[0].floor){rows[0]=row;} else {const at=Math.max(0,Math.min(index,rows.length)); rows.splice(at,0,row);} return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};});}
+function confirmInsertAtBottom(group){if(!insertMode||insertMode.group!==group) return; const {placeholderId}=insertMode; insertMode=null; insertHover=null; pending={group,placeholderId}; focusId=placeholderId; setSchedule(s=>{const rows=[...s.groups[group].rows]; const phIndex=rows.findIndex(r=>r.id===placeholderId); if(phIndex===-1) return s; const [ph]=rows.splice(phIndex,1); rows.push(ph); return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};}); render();}
+function removeRow(group,index){setSchedule(s=>{const rows=s.groups[group].rows.filter((_,i)=>i!==index); return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows:rows.length?rows:[{id:uid(),name:"",floor:""}]}}};});}
 function updateRow(group,index,field,value){setSchedule(s=>{const rows=s.groups[group].rows.map((r,i)=>i===index?{...r,[field]:value}:r); return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};});}
 // move
-function cancelMove(){moveState=null; moveHover=null; moveFullError=null; render();}
-function toggleMove(){if(moveState){cancelMove();return} if(insertMode||pending) return; moveFullError=null; moveHover=null; moveState={phase:"selectPerson"}; render();}
+function cancelMove(){if(moveSnapshot && JSON.stringify(schedule)!==moveSnapshot){schedule=JSON.parse(moveSnapshot); firstSave=false; scheduleSave();} moveSnapshot=null; moveState=null; moveHover=null; moveFullError=null; render();}
+function toggleMove(){if(moveState){cancelMove();return} if(insertMode||pending) return; moveSnapshot=JSON.stringify(schedule); moveFullError=null; moveHover=null; moveState={phase:"selectPerson"}; render();}
 function reselectPerson(){moveFullError=null; moveHover=null; moveState={phase:"selectPerson"}; render();}
 function handleMoveRowClick(group,index,row){
   if(!moveState) return false;
   if(moveState.phase==="selectPerson"){if(!row.name.trim()) return true; moveFullError=null; moveHover=null; moveState={phase:"selectDest",personId:row.id,personGroup:group,personName:row.name.trim()}; render(); return true;}
   if(moveState.phase==="selectDest"){
     if(row.id===moveState.personId) return true;
-    if(row.name.trim()&&group===moveState.personGroup){moveFullError=null; moveHover=null; moveState={phase:"selectDest",personId:row.id,personGroup:group,personName:row.name.trim()}; render(); return true;}
     if(group!==moveState.personGroup&&filledCountFor(group,schedule)>=16){moveFullError=`${GROUP_META[group].title}はいっぱいです`; render(); return true;}
-    moveFullError=null; moveHover=null; moveState={phase:"confirm",personId:moveState.personId,personGroup:moveState.personGroup,personName:moveState.personName,destGroup:group,destIndex:index,destBottom:false}; render(); return true;
+    const destWasFilled=!!row.name.trim();
+    moveFullError=null; moveHover=null; moveState={phase:"confirm",personId:moveState.personId,personGroup:moveState.personGroup,personName:moveState.personName,destGroup:group,destIndex:index,destBottom:false,destWasFilled,destName:row.name.trim()}; render(); return true;
   }
   return true;
 }
-function handleMoveToBottom(group){if(!moveState||moveState.phase!=="selectDest") return; if(group!==moveState.personGroup&&filledCountFor(group,schedule)>=16){moveFullError=`${GROUP_META[group].title}はいっぱいです`; render(); return;} moveFullError=null; moveHover=null; moveState={phase:"confirm",personId:moveState.personId,personGroup:moveState.personGroup,personName:moveState.personName,destGroup:group,destIndex:-1,destBottom:true}; render();}
+function handleMoveToBottom(group){if(!moveState||moveState.phase!=="selectDest") return; if(group!==moveState.personGroup&&filledCountFor(group,schedule)>=16){moveFullError=`${GROUP_META[group].title}はいっぱいです`; render(); return;} moveFullError=null; moveHover=null; moveState={phase:"confirm",personId:moveState.personId,personGroup:moveState.personGroup,personName:moveState.personName,destGroup:group,destIndex:-1,destBottom:true,destWasFilled:false,destName:""}; render();}
 function confirmMove(){
-  if(!moveState||moveState.phase!=="confirm") return; const {personId,personGroup,destGroup,destIndex,destBottom}=moveState;
+  if(!moveState||moveState.phase!=="confirm") return; const {personId,personGroup,destGroup,destIndex,destBottom,destWasFilled}=moveState;
   setSchedule(s=>{
     if(destGroup!==personGroup&&filledCountFor(destGroup,s)>=16) return s;
     if(destGroup===personGroup){
-      const rows=[...s.groups[personGroup].rows]; const personIdx=rows.findIndex(r=>r.id===personId); if(personIdx===-1) return s; const [person]=rows.splice(personIdx,1); let insertAt; if(destBottom){const lastFilled=rows.map((r,i)=>r.name.trim()?i:-1).reduce((a,b)=>Math.max(a,b),-1); insertAt=lastFilled+1;} else {if(destIndex===personIdx||destIndex===personIdx+1) return s; insertAt=destIndex>personIdx?destIndex-1:destIndex;} insertAt=Math.max(0,Math.min(insertAt,rows.length)); rows.splice(insertAt,0,person); return {...s,groups:{...s.groups,[personGroup]:{...s.groups[personGroup],rows}}};
+      const rows=[...s.groups[personGroup].rows]; const personIdx=rows.findIndex(r=>r.id===personId); if(personIdx===-1) return s; if(!destBottom&&destIndex===personIdx) return s;
+      const [person]=rows.splice(personIdx,1); let insertAt; if(destBottom){const lastFilled=rows.map((r,i)=>r.name.trim()?i:-1).reduce((a,b)=>Math.max(a,b),-1); insertAt=lastFilled+1;} else if(destWasFilled){insertAt=destIndex;} else {insertAt=destIndex>personIdx?destIndex-1:destIndex;} insertAt=Math.max(0,Math.min(insertAt,rows.length)); rows.splice(insertAt,0,person); return {...s,groups:{...s.groups,[personGroup]:{...s.groups[personGroup],rows}}};
     }
     const sourceRows=[...s.groups[personGroup].rows]; const personIdx=sourceRows.findIndex(r=>r.id===personId); if(personIdx===-1) return s; const [person]=sourceRows.splice(personIdx,1); sourceRows.push({id:uid(),name:"",floor:""}); const destRows=[...s.groups[destGroup].rows]; let insertAt; if(destBottom){const lastFilled=destRows.map((r,i)=>r.name.trim()?i:-1).reduce((a,b)=>Math.max(a,b),-1); insertAt=lastFilled+1;} else insertAt=destIndex; insertAt=Math.max(0,Math.min(insertAt,destRows.length)); destRows.splice(insertAt,0,person); let emptyIdx=-1; for(let i=destRows.length-1;i>=0;i--){if(destRows[i].id!==person.id&&!destRows[i].name.trim()){emptyIdx=i;break}} if(emptyIdx!==-1) destRows.splice(emptyIdx,1);
     return {...s,groups:{...s.groups,[personGroup]:{...s.groups[personGroup],rows:sourceRows},[destGroup]:{...s.groups[destGroup],rows:destRows}}};
   });
-  cancelMove();
+  moveSnapshot=null; moveState=null; moveHover=null; moveFullError=null; render();
 }
-function generalDayLabel(sheet,column){if(sheet==="monThu") return column==="left"?"月":"木"; if(sheet==="tueFri") return column==="left"?"火":"金"; return "";}
-function generalSetColumnListSilent(sheetKey,column,list){const g=schedule.general[sheetKey]; if(!g) return; const other=column==="left"?"right":"left"; const otherList=generalGetColumnList(sheetKey,other); const newLen=Math.max(list.length,otherList.length); const newRows=[]; for(let i=0;i<newLen;i++){const old=g.rows[i]||{id:uid(),leftName:"",leftFloor:"",rightName:"",rightFloor:""}; const a=column==="left"?list[i]:otherList[i]; const b=column==="left"?otherList[i]:list[i]; newRows.push({id:old.id,leftName:a?a.name:"",leftFloor:a?a.floor:"",rightName:b?b.name:"",rightFloor:b?b.floor:""});} g.rows=newRows;}
-function cancelGeneralMove(){generalMoveState=null; render();}
-function toggleGeneralMove(){if(generalMoveState){cancelGeneralMove();return} if(generalInsertMode||generalPending) return; generalMoveState={phase:"selectPerson"}; render();}
-function reselectGeneralPerson(){generalMoveState={phase:"selectPerson"}; render();}
-function handleGeneralMoveCellClick(sheet,column,index){if(!generalMoveState) return false; const g=schedule.general[sheet]; if(!g||!g.rows[index]) return true; const row=g.rows[index]; const name=column==="left"?row.leftName:row.rightName; const floor=column==="left"?row.leftFloor:row.rightFloor; if(generalMoveState.phase==="selectPerson"){if(!String(name||"").trim()) return true; generalMoveState={phase:"selectDest",personSheet:sheet,personColumn:column,personIndex:index,personName:String(name).trim(),personFloor:floor||""}; render(); return true;} if(generalMoveState.phase==="selectDest"){if(sheet===generalMoveState.personSheet&&column===generalMoveState.personColumn&&index===generalMoveState.personIndex) return true; if(sheet===generalMoveState.personSheet&&column===generalMoveState.personColumn&&String(name||"").trim()){generalMoveState={phase:"selectDest",personSheet:sheet,personColumn:column,personIndex:index,personName:String(name).trim(),personFloor:floor||""}; render(); return true;} generalMoveState={phase:"confirm",personSheet:generalMoveState.personSheet,personColumn:generalMoveState.personColumn,personIndex:generalMoveState.personIndex,personName:generalMoveState.personName,personFloor:generalMoveState.personFloor,destSheet:sheet,destColumn:column,destIndex:index,destBottom:false}; render(); return true;} return true;}
-function handleGeneralMoveToBottom(sheet,column){if(!generalMoveState||generalMoveState.phase!=="selectDest") return; generalMoveState={phase:"confirm",personSheet:generalMoveState.personSheet,personColumn:generalMoveState.personColumn,personIndex:generalMoveState.personIndex,personName:generalMoveState.personName,personFloor:generalMoveState.personFloor,destSheet:sheet,destColumn:column,destIndex:-1,destBottom:true}; render();}
-function confirmGeneralMove(){if(!generalMoveState||generalMoveState.phase!=="confirm") return; const {personSheet,personColumn,personIndex,destSheet,destColumn,destIndex,destBottom}=generalMoveState; const savedState={...generalMoveState}; generalMoveState=null; if(personSheet===destSheet&&personColumn===destColumn){const list=generalGetColumnList(personSheet,personColumn); if(personIndex<0||personIndex>=list.length){render(); return;} const [person]=list.splice(personIndex,1); let insertAt; if(destBottom){let last=-1; list.forEach((c,i)=>{if(c.name.trim()) last=i;}); insertAt=last+1;} else {if(destIndex===personIndex||destIndex===personIndex+1){render(); return;} insertAt=destIndex>personIndex?destIndex-1:destIndex;} insertAt=Math.max(0,Math.min(insertAt,list.length)); list.splice(insertAt,0,person); generalSetColumnList(personSheet,personColumn,list); return;} const srcList=generalGetColumnList(personSheet,personColumn); const dstList=generalGetColumnList(destSheet,destColumn); if(personIndex<0||personIndex>=srcList.length){render(); return;} const [person]=srcList.splice(personIndex,1); let insertAt; if(destBottom){let last=-1; dstList.forEach((c,i)=>{if(c.name.trim()) last=i;}); insertAt=last+1;} else insertAt=destIndex; insertAt=Math.max(0,Math.min(insertAt,dstList.length)); dstList.splice(insertAt,0,person); generalSetColumnListSilent(personSheet,personColumn,srcList); generalSetColumnListSilent(destSheet,destColumn,dstList); scheduleSave(); render();}
-function clearAll(){pushHistory("全部消す前の表"); lastDeleted=null; generalMoveState=null; insertMode=null; pending=null; insertHover=null; setSchedule(s=>({...s,diapers:{},groups:Object.fromEntries(GROUP_KEYS.map(k=>[k,{rows:s.groups[k].rows.map(r=>({...r,name:"",floor:""}))}]))})); confirm=null; render();}
-function resetAll(){pushHistory("はじめに戻す前の表"); lastDeleted=null; generalMoveState=null; insertMode=null; pending=null; insertHover=null; schedule=defaultSchedule(); firstSave=false; scheduleSave(); confirm=null; render();}
+function clearAll(){pushHistory("全部消す前の状態"); insertMode=null; pending=null; insertHover=null; setSchedule(s=>({...s,diapers:{},groups:Object.fromEntries(GROUP_KEYS.map(k=>[k,{rows:s.groups[k].rows.map(r=>({...r,name:"",floor:""}))}]))})); confirm=null; render();}
+function resetAll(){pushHistory("はじめに戻す前の状態"); insertMode=null; pending=null; insertHover=null; schedule=defaultSchedule(); firstSave=false; scheduleSave(); confirm=null; render();}
 function exportData(){try{const payload={app:"kikaiboku",version:1,savedAt:new Date().toISOString(),schedule:JSON.parse(JSON.stringify(schedule))}; const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="機械浴_曜日別利用者表_データ.json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); dataMessage="データを出しました";}catch(e){dataMessage="データを出せませんでした";} render();}
-function importDataFromText(text){try{const parsed=JSON.parse(text); const rawSched=parsed&&parsed.schedule?parsed.schedule:parsed; if(!rawSched||typeof rawSched!=="object"||!rawSched.groups) throw new Error("bad"); const next=normalize(rawSched); pushHistory("読み込み前の表"); schedule=next; firstSave=false; scheduleSave(); dataMessage="データを読み込みました";}catch(e){dataMessage="読み込めませんでした。データを出したときのファイルを選んでください";} render();}
+function importDataFromText(text){try{const parsed=JSON.parse(text); const rawSched=parsed&&parsed.schedule?parsed.schedule:parsed; if(!rawSched||typeof rawSched!=="object"||!rawSched.groups) throw new Error("bad"); const next=normalize(rawSched); pushHistory("読み込み前の状態"); schedule=next; firstSave=false; scheduleSave(); dataMessage="データを読み込みました";}catch(e){dataMessage="読み込めませんでした。データを出したときのファイルを選んでください";} render();}
 
 function colLettersToNum(letters){let n=0; for(let i=0;i<letters.length;i++){n=n*26+(letters.charCodeAt(i)-64);} return n;}
 function cellRefToPos(ref){const m=/^([A-Z]+)(\d+)$/.exec(ref||""); if(!m) return null; return {col:colLettersToNum(m[1]), row:parseInt(m[2],10)};}
@@ -606,90 +490,19 @@ async function unzipXlsx(buf){const view=new DataView(buf); let eocd=-1; for(let
 function parseXlsxGrid(files){const parser=new DOMParser(); let shared=[]; if(files.has("xl/sharedStrings.xml")){const ssText=new TextDecoder().decode(files.get("xl/sharedStrings.xml")); const ssDoc=parser.parseFromString(ssText,"application/xml"); const sis=ssDoc.getElementsByTagName("si"); for(let i=0;i<sis.length;i++){let txt=""; const ts=sis[i].getElementsByTagName("t"); for(let j=0;j<ts.length;j++) txt+=ts[j].textContent||""; shared.push(txt);}} const sheetNames=[...files.keys()].filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort(); let bestGrid=null, bestScore=-1; for(const sname of sheetNames){const sText=new TextDecoder().decode(files.get(sname)); const doc=parser.parseFromString(sText,"application/xml"); const grid={}; const cells=doc.getElementsByTagName("c"); for(let i=0;i<cells.length;i++){const c=cells[i]; const ref=c.getAttribute("r")||""; const pos=cellRefToPos(ref); if(!pos) continue; let val=""; const t=c.getAttribute("t"); const vEl=c.getElementsByTagName("v")[0]; const isEl=c.getElementsByTagName("is")[0]; if(t==="s"&&vEl){const idx=parseInt((vEl.textContent||"").trim(),10); val=shared[idx]||"";} else if(isEl){const ts=isEl.getElementsByTagName("t"); for(let j=0;j<ts.length;j++) val+=ts[j].textContent||"";} else if(vEl){val=vEl.textContent||"";} val=String(val).trim(); if(!val) continue; if(!grid[pos.row]) grid[pos.row]={}; grid[pos.row][pos.col]=val;} let score=0; for(const r in grid){for(const cc in grid[r]){if(groupKeyFromLabel(grid[r][cc])) score++;}} if(score>bestScore){bestScore=score; bestGrid=grid; if(score>=3) break;}} return bestGrid||{};}
 function parseCsvGrid(text){const grid={}; let row=1, col=1, cur="", inQ=false; const pushCell=()=>{const v=cur.trim(); if(v){if(!grid[row]) grid[row]={}; grid[row][col]=v;} cur=""; col++;}; const pushRow=()=>{pushCell(); row++; col=1;}; for(let i=0;i<text.length;i++){const ch=text[i]; if(inQ){if(ch==='"'){if(text[i+1]==='"'){cur+='"'; i++;} else inQ=false;} else cur+=ch;} else if(ch==='"'){inQ=true;} else if(ch===","){pushCell();} else if(ch==="\r"){if(text[i+1]==="\n") i++; pushRow();} else if(ch==="\n"){pushRow();} else cur+=ch;} if(cur.trim()||col>1) pushCell(); return grid;}
 function gridToGroups(grid){const headers={}; for(const rStr in grid){const r=parseInt(rStr,10); for(const cStr in grid[r]){const c=parseInt(cStr,10); const k=groupKeyFromLabel(grid[r][c]); if(k&&!headers[k]) headers[k]={row:r,col:c};}} const result={}; for(const key of GROUP_KEYS){const h=headers[key]; if(!h){result[key]=null; continue;} const candCols=[h.col-1,h.col,h.col+1,h.col+2].filter(cc=>cc>=1); let bestCol=h.col, bestCount=-1; for(const cc of candCols){let cnt=0; for(let rr=h.row+1;rr<=h.row+40;rr++){const v=gridGet(grid,rr,cc); if(!v) continue; if(isFloorText(v)) continue; if(groupKeyFromLabel(v)) continue; if(isIgnoreName(v)) continue; cnt++;} if(cnt>bestCount){bestCount=cnt; bestCol=cc;}} const nameCol=bestCol; let floorCol=null; for(let rr=h.row+1;rr<=h.row+40;rr++){const v=gridGet(grid,rr,nameCol-1); if(v&&isFloorText(v)){floorCol=nameCol-1; break;}} let curFloor=""; const collected=[]; for(let rr=h.row+1;rr<=h.row+60&&collected.length<40;rr++){const fRaw=floorCol?gridGet(grid,rr,floorCol):""; if(fRaw){const f=floorFromText(fRaw); if(f==="2"||f==="3") curFloor=f; else if(f==="same"){} else if(fRaw&&/^[２３23]階/.test(fRaw)) curFloor=f||curFloor;} let nRaw=gridGet(grid,rr,nameCol); if(!nRaw) continue; nRaw=nRaw.trim(); if(!nRaw) continue; if(isFloorText(nRaw)){const f=floorFromText(nRaw); if(f==="2"||f==="3") curFloor=f; continue;} if(groupKeyFromLabel(nRaw)) continue; if(isIgnoreName(nRaw)) continue; const m=/^([２３23]階)\s*(.+)$/.exec(nRaw); if(m){const f=floorFromText(m[1]); if(f==="2"||f==="3") curFloor=f; nRaw=m[2].trim(); if(!nRaw) continue;} if(isIgnoreName(nRaw)) continue; collected.push({id:uid(),name:nRaw,floor:curFloor});} result[key]=collected;} return {headers,result};}
-async function importExcelFile(file,sourcePage){
-  const source=sourcePage||"main";
-  const setMsg=(msg)=>{if(source==="diaper") diaperExportMessage=msg; else if(source==="general") generalExportMessage=msg; else dataMessage=msg;};
-  try{
-    const name=(file.name||"").toLowerCase(); let grids=null;
-    if(name.endsWith(".csv")){const text=await file.text(); grids=[parseCsvGrid(text)];}
-    else if(name.endsWith(".xlsx")){const buf=await file.arrayBuffer(); const files=await unzipXlsx(buf); grids=parseXlsxGrids(files);}
-    else{setMsg("エクセル（.xlsx）かCSVを選んでください。古い .xls のときは .xlsx か .csv で保存し直してください"); render(); return;}
-    if(!grids.length||!grids.some(g=>Object.keys(g).length)){setMsg("中身が空っぽでした。"); render(); return;}
-    let machineResult={}; let machineFound=[];
-    let diaperFound={}; let generalFound={};
-    let anyFound=false;
-    for(const grid of grids){
-      if(isDiaperGrid(grid)){
-        const d=gridToDiaper(grid,currentDiaperGroup);
-        if(d&&d.groupKey&&d.persons.length){diaperFound[d.groupKey]=d.persons; anyFound=true;}
-        continue;
-      }
-      if(isGeneralGrid(grid)){
-        const gg=gridToGeneral(grid);
-        if(gg&&gg.foundKeys.length){for(const k of gg.foundKeys){const lists=gg.groups[k]; if(lists.left.length||lists.right.length){generalFound[k]=lists; anyFound=true;}}}
-        continue;
-      }
-      const {headers,result}=gridToGroups(grid);
-      const foundKeys=GROUP_KEYS.filter(k=>headers[k]);
-      for(const k of foundKeys){if(result[k]&&result[k].length){machineResult[k]=result[k]; if(!machineFound.includes(k)) machineFound.push(k); anyFound=true;}}
-    }
-    if(!anyFound){setMsg("月・木・火・金・水・土の見出しが見つかりませんでした。見出しの下に名前がある表を選んでください"); render(); return;}
-    pushHistory("読み込み前の表");
-    let counts=[];
-    let nextGroups={...schedule.groups};
-    for(const key of GROUP_KEYS){
-      if(machineResult[key]){
-        const rows=machineResult[key].map(r=>({id:r.id,name:r.name,floor:r.floor}));
-        while(rows.length<16) rows.push({id:uid(),name:"",floor:""});
-        nextGroups={...nextGroups,[key]:{rows}};
-        counts.push(`機械浴 ${GROUP_META[key].title} ${machineResult[key].length}人`);
-      }
-    }
-    let nextDiapers={...(schedule.diapers||{})};
-    for(const key of Object.keys(diaperFound)){
-      const persons=diaperFound[key];
-      const existingRows=nextGroups[key]?nextGroups[key].rows:[];
-      const byName=new Map(); for(const r of existingRows){if(r.name.trim()&&!byName.has(r.name.trim())) byName.set(r.name.trim(),r);}
-      const usedIds=new Set(); const newNamedRows=[];
-      for(const pp of persons){
-        const ex=byName.get(pp.name);
-        if(ex&&!usedIds.has(ex.id)){usedIds.add(ex.id); newNamedRows.push({id:ex.id,name:pp.name,floor:ex.floor}); nextDiapers[ex.id]={size:pp.size,pad:pp.pad};}
-        else{const nid=uid(); newNamedRows.push({id:nid,name:pp.name,floor:""}); nextDiapers[nid]={size:pp.size,pad:pp.pad};}
-      }
-      const remaining=existingRows.filter(r=>r.name.trim()&&!usedIds.has(r.id));
-      const rows=[...newNamedRows,...remaining];
-      while(rows.length<16) rows.push({id:uid(),name:"",floor:""});
-      nextGroups={...nextGroups,[key]:{rows}};
-      counts.push(`オムツ表 ${GROUP_META[key].title} ${persons.length}人`);
-    }
-    let nextGeneral={...schedule.general};
-    for(const key of Object.keys(generalFound)){
-      const {left,right}=generalFound[key];
-      const maxLen=Math.max(left.length,right.length,12);
-      const rows=[];
-      for(let i=0;i<maxLen;i++){const a=left[i]||{name:"",floor:""}; const b=right[i]||{name:"",floor:""}; rows.push({id:uid(),leftName:a.name,leftFloor:a.floor,rightName:b.name,rightFloor:b.floor});}
-      nextGeneral={...nextGeneral,[key]:{rows}};
-      counts.push(`一般浴 ${GROUP_META[key].title} 左${left.length}人・右${right.length}人`);
-    }
-    schedule={...schedule,groups:nextGroups,diapers:nextDiapers,general:nextGeneral};
-    firstSave=false; scheduleSave();
-    setMsg(`エクセルから読み込みました（${counts.join("・")}）`);
-    render();
-  }catch(e){setMsg("エクセルから読み込めませんでした。エクセルで開いて .xlsx か .csv で保存し直して、もう一度選んでください"); render();}
-}
-
-function restoreHistory(id){const entry=history.find(h=>h.id===id); if(!entry) return; if(JSON.stringify(entry.schedule)===JSON.stringify(schedule)) return; pushHistory("戻す前の今の表"); schedule=JSON.parse(JSON.stringify(entry.schedule)); firstSave=false; scheduleSave(); dataMessage="履歴に戻しました"; render();}
+async function importExcelFile(file){try{const name=(file.name||"").toLowerCase(); let grid=null; if(name.endsWith(".csv")){const text=await file.text(); grid=parseCsvGrid(text);} else if(name.endsWith(".xlsx")){const buf=await file.arrayBuffer(); const files=await unzipXlsx(buf); grid=parseXlsxGrid(files);} else{dataMessage="エクセル（.xlsx）かCSVを選んでください。古い .xls のときは .xlsx か .csv で保存し直してください"; render(); return;} const {headers,result}=gridToGroups(grid); const foundKeys=GROUP_KEYS.filter(k=>headers[k]); if(!foundKeys.length){dataMessage="月・木・火・金・水・土の見出しが見つかりませんでした。見出しの下に名前がある表を選んでください"; render(); return;} pushHistory("読み込み前の状態"); const nextGroups={}; let counts=[]; for(const key of GROUP_KEYS){if(result[key]===null){nextGroups[key]=schedule.groups[key]; counts.push(`${GROUP_META[key].title}はそのまま`);} else{const rows=result[key].map(r=>({id:r.id,name:r.name,floor:r.floor})); while(rows.length<16) rows.push({id:uid(),name:"",floor:""}); nextGroups[key]={rows}; counts.push(`${GROUP_META[key].title} ${result[key].length}人`);}} schedule={...schedule,groups:nextGroups}; firstSave=false; scheduleSave(); dataMessage=`エクセルから読み込みました（${counts.join("・")}）`; render();}catch(e){dataMessage="エクセルから読み込めませんでした。エクセルで開いて .xlsx か .csv で保存し直して、もう一度選んでください"; render();}}
+function restoreHistory(id){const entry=history.find(h=>h.id===id); if(!entry) return; pushHistory("戻す前の状態"); schedule=JSON.parse(JSON.stringify(entry.schedule)); firstSave=false; scheduleSave(); dataMessage="履歴に戻しました"; render();}
 function deleteHistory(id){history=history.filter(h=>h.id!==id); saveHistoryToStorage(); dataMessage="履歴を消しました"; render();}
 function toggleHistory(){historyOpen=!historyOpen; render();}
 function exportExcel(){try{const bytes=buildXlsx(schedule); const blob=new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="機械浴_曜日別利用者表.xlsx"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); exportMessage="エクセルで出しました";}catch(e){exportMessage="エクセルで出せませんでした";} render();}
 function setPending(v){pending=v}
 
 // --- オムツ表 ---
-const DIAPER_SIZES=["","S","M","L","リハパン"];
-function getDiaper(id){const d=schedule.diapers&&schedule.diapers[id]; if(!d) return {size:"",pad:"",padFree:"",padSelect:""}; const sizeRaw=String(d.size||""); const size=(sizeRaw==="S"||sizeRaw==="M"||sizeRaw==="L"||sizeRaw==="リハパン")?sizeRaw:""; const padRaw=String(d.pad||""); const padFreeRaw=String(d.padFree||""); let padSelect; if(d.padSelect===undefined||d.padSelect===null){if(padRaw==="") padSelect=""; else if(DIAPER_PADS.includes(padRaw)) padSelect=padRaw; else padSelect=DIAPER_PAD_FREE;} else {padSelect=String(d.padSelect); if(padSelect!==DIAPER_PAD_FREE&&!DIAPER_PADS.includes(padSelect)){if(padRaw==="") padSelect=""; else if(DIAPER_PADS.includes(padRaw)) padSelect=padRaw; else padSelect=DIAPER_PAD_FREE;}} let padFree=padFreeRaw; if(!padFree&&padSelect===DIAPER_PAD_FREE&&padRaw&&!DIAPER_PADS.includes(padRaw)) padFree=padRaw; let pad=padRaw; if(padSelect===DIAPER_PAD_FREE) pad=padFree; else if(DIAPER_PADS.includes(padSelect)) pad=padSelect; else pad=""; return {size,pad,padFree,padSelect};}
-function setDiaper(id,field,value){if(!schedule.diapers) schedule.diapers={}; const cur=getDiaper(id); let next={...cur}; if(field==="padSelect"){const v=String(value||""); if(v===DIAPER_PAD_FREE){next.padSelect=DIAPER_PAD_FREE; next.pad=cur.padFree;} else {next.padSelect=v; next.pad=v;}} else if(field==="padFree"){const v=String(value||""); next.padFree=v; next.pad=v; next.padSelect=DIAPER_PAD_FREE;} else if(field==="pad"){const v=String(value||""); if(DIAPER_PADS.includes(v)){next.pad=v; next.padSelect=v;} else if(v===""){next.pad=""; next.padSelect="";} else {next.pad=v; next.padFree=v; next.padSelect=DIAPER_PAD_FREE;}} else {next[field]=value;} schedule.diapers[id]=next; scheduleSave();}
-function switchPage(page){resetForSwitch(); currentPage=page; render();}
-function switchDiaperGroup(g){resetForSwitch(); currentDiaperGroup=g; render();}
+const DIAPER_SIZES=["","S","M","L","リハパン"]; const DIAPER_PADS=["","白２回","白４回","ミドリ","グレー","青","特多","１０回","１２回","自由記入"]; function getDiaperPadText(id){const d=getDiaper(id); return d.pad==="自由記入"?String(d.padFree||""):String(d.pad||"");}
+function getDiaper(id){const d=schedule.diapers&&schedule.diapers[id]; if(!d) return {size:"",pad:"",padFree:""}; const size=String(d.size||""); const rawPad=String(d.pad||""); const padFreeRaw=String(d.padFree||""); if(rawPad==="自由記入") return {size:(size==="S"||size==="M"||size==="L"||size==="リハパン")?size:"",pad:"自由記入",padFree:padFreeRaw}; if(DIAPER_PADS.includes(rawPad)) return {size:(size==="S"||size==="M"||size==="L"||size==="リハパン")?size:"",pad:rawPad,padFree:padFreeRaw}; if(rawPad) return {size:(size==="S"||size==="M"||size==="L"||size==="リハパン")?size:"",pad:"自由記入",padFree:rawPad}; return {size:(size==="S"||size==="M"||size==="L"||size==="リハパン")?size:"",pad:"",padFree:padFreeRaw};}
+function setDiaper(id,field,value){if(!schedule.diapers) schedule.diapers={}; const cur=getDiaper(id); schedule.diapers[id]={...cur,[field]:value}; scheduleSave();}
+function switchPage(page){currentPage=page; render();}
+function switchDiaperGroup(g){currentDiaperGroup=g; render();}
 function renderDiaper(){
   const titleEl=document.getElementById("diaperSheetTitle"); const table=document.getElementById("diaperTable"); if(!titleEl||!table) return;
   const groupKey=currentDiaperGroup; const meta=GROUP_META[groupKey];
@@ -707,25 +520,22 @@ function renderDiaper(){
   table.appendChild(head);
   for(let i=0;i<rowCount;i++){
     const rowEl=document.createElement("div"); rowEl.className="diaper-row";
-    [left[i],right[i]].forEach((person,sideIdx)=>{
-      const diaperSizeCol=sideIdx===0?0:2; const diaperPadCol=sideIdx===0?1:3;
+    [left[i],right[i]].forEach(person=>{
       const nameCell=document.createElement("div"); nameCell.className="diaper-cell diaper-name-cell";
       const nameSpan=document.createElement("span"); nameSpan.className="diaper-name"; nameSpan.textContent=person?person.name:""; nameCell.appendChild(nameSpan); rowEl.appendChild(nameCell);
       const sizeCell=document.createElement("div"); sizeCell.className="diaper-cell";
       const sel=document.createElement("select"); sel.className="diaper-select"; sel.disabled=!person;
       DIAPER_SIZES.forEach(sz=>{const opt=document.createElement("option"); opt.value=sz; opt.textContent=sz===""?"—":sz; sel.appendChild(opt);});
-      if(person){sel.value=getDiaper(person.id).size; sel.onchange=e=>{setDiaper(person.id,"size",e.target.value);}; sel.onkeydown=e=>{if(!isArrowKey(e.key)) return; if(e.key==="ArrowUp"||e.key==="ArrowDown") return; e.preventDefault(); moveDiaperFocus(i,diaperSizeCol,arrowDir(e.key));};}
+      if(person){sel.value=getDiaper(person.id).size; sel.onchange=e=>{setDiaper(person.id,"size",e.target.value);};}
       sizeCell.appendChild(sel); rowEl.appendChild(sizeCell);
-      const padCell=document.createElement("div"); padCell.className="diaper-cell diaper-pad-cell";
-      const curPad=person?getDiaper(person.id):{pad:"",padFree:"",padSelect:""};
-      const padSel=document.createElement("select"); padSel.className="diaper-select diaper-pad-select"; padSel.disabled=!person;
-      DIAPER_PADS.forEach(pv=>{const opt=document.createElement("option"); opt.value=pv; opt.textContent=pv===""?"—":pv; padSel.appendChild(opt);});
-      const freeOpt=document.createElement("option"); freeOpt.value=DIAPER_PAD_FREE; freeOpt.textContent=DIAPER_PAD_FREE; padSel.appendChild(freeOpt);
-      const makeFreeInput=()=>{const inp=document.createElement("input"); inp.className="diaper-input diaper-pad-free-input"; inp.type="text"; inp.placeholder="自由に書く"; inp.value=getDiaper(person.id).padFree; inp.oninput=e=>{setDiaper(person.id,"padFree",e.target.value);}; inp.onchange=e=>{setDiaper(person.id,"padFree",e.target.value);}; inp.onkeydown=e=>{if(!isArrowKey(e.key)) return; if(e.isComposing||e.keyCode===229) return; if(e.key==="ArrowLeft"&&!caretAtStart(e.target)) return; if(e.key==="ArrowRight"&&!caretAtEnd(e.target)) return; e.preventDefault(); moveDiaperFocus(i,diaperPadCol,arrowDir(e.key));}; return inp;};
-      if(person){padSel.value=curPad.padSelect; padSel.onchange=e=>{const v=e.target.value; setDiaper(person.id,"padSelect",v); const ex=padCell.querySelector(".diaper-pad-free-input"); if(v===DIAPER_PAD_FREE){padCell.classList.add("diaper-pad-free"); if(!ex){const inp=makeFreeInput(); padCell.appendChild(inp); setTimeout(()=>inp.focus(),0);}} else {padCell.classList.remove("diaper-pad-free"); if(ex) ex.remove();}}; padSel.onkeydown=e=>{if(!isArrowKey(e.key)) return; if(e.isComposing||e.keyCode===229) return; if(e.key==="ArrowLeft"&&!caretAtStart(e.target)) return; if(e.key==="ArrowRight"&&!caretAtEnd(e.target)) return; e.preventDefault(); moveDiaperFocus(i,diaperPadCol,arrowDir(e.key));};}
-      padCell.appendChild(padSel);
-      if(person&&curPad.padSelect===DIAPER_PAD_FREE){padCell.classList.add("diaper-pad-free"); padCell.appendChild(makeFreeInput());}
-      rowEl.appendChild(padCell);
+      const padCell=document.createElement("div"); padCell.className="diaper-cell"; padCell.style.flexDirection="column"; padCell.style.gap="2px";
+      const selPad=document.createElement("select"); selPad.className="diaper-select"+(person&&getDiaper(person.id).pad==="自由記入"?" diaper-pad-select--free":""); selPad.disabled=!person;
+      DIAPER_PADS.forEach(v=>{const o=document.createElement("option"); o.value=v; o.textContent=v===""?"—":v; selPad.appendChild(o);});
+      if(person){selPad.value=getDiaper(person.id).pad; selPad.onchange=e=>{setDiaper(person.id,"pad",e.target.value); render();};}
+      padCell.appendChild(selPad);
+      const inp=document.createElement("input"); inp.className="diaper-input"; inp.type="text"; inp.placeholder=person?"自由記入":""; inp.disabled=!person; inp.style.display=(person&&getDiaper(person.id).pad==="自由記入")?"":"none";
+      if(person){inp.value=getDiaper(person.id).padFree||""; inp.oninput=e=>{setDiaper(person.id,"padFree",e.target.value);};}
+      padCell.appendChild(inp); rowEl.appendChild(padCell);
     });
     table.appendChild(rowEl);
   }
@@ -736,16 +546,16 @@ function buildDiaperXlsx(groupKey){
   const persons=schedule.groups[groupKey].rows.filter(r=>r.name.trim()).slice(0,18);
   const rowCount=Math.ceil(persons.length/2); const left=persons.slice(0,rowCount); const right=persons.slice(rowCount);
   const rowsXml=[];
-  let titleCells=""; for(let c=0;c<8;c++) titleCells+=inlineCell(`${colLetter(c)}1`,c===0?1:0,c===0?title:""); rowsXml.push(`<row r="1" ht="42">${titleCells}</row>`); let diaperBlank=""; for(let c=0;c<8;c++) diaperBlank+=inlineCell(`${colLetter(c)}2`,0,""); rowsXml.push(`<row r="2" ht="28">${diaperBlank}</row>`);
-  const headers=["","名前","サイズ","パットの種類","名前","サイズ","パットの種類",""];
-  let headCells=""; for(let c=0;c<8;c++) headCells+=inlineCell(`${colLetter(c)}3`,(c===0||c===7)?0:2,headers[c]); rowsXml.push(`<row r="3" ht="24">${headCells}</row>`);
+  let titleCells=""; for(let c=0;c<6;c++) titleCells+=inlineCell(`${colLetter(c)}1`,c===0?1:0,c===0?title:""); rowsXml.push(`<row r="1" ht="32">${titleCells}</row>`);
+  const headers=["名前","サイズ","パットの種類","名前","サイズ","パットの種類"];
+  let headCells=""; for(let c=0;c<6;c++) headCells+=inlineCell(`${colLetter(c)}2`,2,headers[c]); rowsXml.push(`<row r="2" ht="24">${headCells}</row>`);
   for(let i=0;i<rowCount;i++){
-    let cells=""; const vals=["",left[i]?left[i].name:"",left[i]?getDiaper(left[i].id).size:"",left[i]?getDiaper(left[i].id).pad:"",right[i]?right[i].name:"",right[i]?getDiaper(right[i].id).size:"",right[i]?getDiaper(right[i].id).pad:"",""];
-    for(let c=0;c<8;c++) cells+=inlineCell(`${colLetter(c)}${4+i}`,(c===0||c===7)?0:3,vals[c]);
-    rowsXml.push(`<row r="${4+i}" ht="28">${cells}</row>`);
+    let cells=""; const vals=[left[i]?left[i].name:"",left[i]?getDiaper(left[i].id).size:"",left[i]?getDiaperPadText(left[i].id):"",right[i]?right[i].name:"",right[i]?getDiaper(right[i].id).size:"",right[i]?getDiaperPadText(right[i].id):""];
+    for(let c=0;c<6;c++) cells+=inlineCell(`${colLetter(c)}${2+i}`,3,vals[c]);
+    rowsXml.push(`<row r="${2+i}" ht="28">${cells}</row>`);
   }
-  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="0"/><fonts count="4"><font><sz val="14"/><name val="Yu Gothic"/></font><font><b/><sz val="23"/><name val="Yu Gothic"/></font><font><b/><sz val="12"/><name val="Yu Gothic"/></font><font><sz val="14"/><name val="Yu Gothic"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDBE4EC"/><bgColor rgb="FFDBE4EC"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
-  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:H${3+rowCount}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="1" width="3" customWidth="1"/><col min="2" max="2" width="11" customWidth="1"/><col min="3" max="3" width="11" customWidth="1"/><col min="4" max="4" width="26" customWidth="1"/><col min="5" max="5" width="11" customWidth="1"/><col min="6" max="6" width="11" customWidth="1"/><col min="7" max="7" width="26" customWidth="1"/><col min="8" max="8" width="3" customWidth="1"/></cols><sheetData>${rowsXml.join("")}</sheetData><mergeCells count="1"><mergeCell ref="A1:H1"/></mergeCells><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="1"/></worksheet>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="0"/><fonts count="4"><font><sz val="14"/><name val="Yu Gothic"/></font><font><b/><sz val="18"/><name val="Yu Gothic"/></font><font><b/><sz val="12"/><name val="Yu Gothic"/></font><font><sz val="14"/><name val="Yu Gothic"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDBE4EC"/><bgColor rgb="FFDBE4EC"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:F${2+rowCount}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="1" width="14" customWidth="1"/><col min="2" max="2" width="11" customWidth="1"/><col min="3" max="3" width="26" customWidth="1"/><col min="4" max="4" width="14" customWidth="1"/><col min="5" max="5" width="11" customWidth="1"/><col min="6" max="6" width="26" customWidth="1"/></cols><sheetData>${rowsXml.join("")}</sheetData><mergeCells count="1"><mergeCell ref="A1:F1"/></mergeCells><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="1"/></worksheet>`;
   const workbook=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="オムツ表" sheetId="1" r:id="rId1"/></sheets></workbook>`;
   const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
   const workbookRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
@@ -779,6 +589,91 @@ function generalMove(sheetKey,column,index,dir){
   const to=index+dir; if(to<0||to>=list.length) return;
   const tmp=list[index]; list[index]=list[to]; list[to]=tmp;
   generalSetColumnList(sheetKey,column,list);
+}
+function generalMoveCountFor(sheetKey,column){return generalGetColumnList(sheetKey,column).filter(r=>r.name.trim()).length;}
+function toggleGeneralMove(){if(generalMoveState){cancelGeneralMove();return;} if(generalInsertMode||generalPending) return; generalMoveSnapshot=JSON.stringify(schedule); generalMoveError=null; generalMoveState={phase:"selectPerson"}; render();}
+function cancelGeneralMove(){if(generalMoveSnapshot && JSON.stringify(schedule)!==generalMoveSnapshot){schedule=JSON.parse(generalMoveSnapshot); firstSave=false; scheduleSave();} generalMoveSnapshot=null; generalMoveState=null; generalMoveError=null; render();}
+function reselectGeneralPerson(){generalMoveError=null; generalMoveState={phase:"selectPerson"}; render();}
+function handleGeneralMoveClick(sheetKey,column,rowIndex,name,floor){
+  if(!generalMoveState) return false;
+  if(generalMoveState.phase==="selectPerson"){if(!name.trim()) return true; generalMoveError=null; generalMoveState={phase:"selectDest",personSheet:sheetKey,personColumn:column,personRow:rowIndex,personName:name.trim(),personFloor:floor||""}; render(); return true;}
+  if(generalMoveState.phase==="selectDest"){
+    if(sheetKey===generalMoveState.personSheet&&column===generalMoveState.personColumn&&rowIndex===generalMoveState.personRow) return true;
+    const isSameCol=(sheetKey===generalMoveState.personSheet&&column===generalMoveState.personColumn);
+    if(!isSameCol){
+      const destListFull=generalGetColumnList(sheetKey,column);
+      const hasBlank=destListFull.some(r=>!r.name.trim());
+      if(!hasBlank){generalMoveError=`${GROUP_META[sheetKey].title} ${column==="left"?"左":"右"}はいっぱいです`; render(); return true;}
+    }
+    const destList=generalGetColumnList(sheetKey,column);
+    const destEntry=destList[rowIndex]||{name:"",floor:""};
+    const destWasFilled=!!destEntry.name.trim();
+    generalMoveError=null; generalMoveState={phase:"confirm",personSheet:generalMoveState.personSheet,personColumn:generalMoveState.personColumn,personRow:generalMoveState.personRow,personName:generalMoveState.personName,personFloor:generalMoveState.personFloor,destSheet:sheetKey,destColumn:column,destIndex:rowIndex,destBottom:false,destWasFilled,destName:destEntry.name.trim()}; render(); return true;
+  }
+  return true;
+}
+function handleGeneralMoveToBottom(sheetKey,column){
+  if(!generalMoveState||generalMoveState.phase!=="selectDest") return;
+  const isSameCol=(sheetKey===generalMoveState.personSheet&&column===generalMoveState.personColumn);
+  if(!isSameCol){
+    const destListFull=generalGetColumnList(sheetKey,column);
+    if(!destListFull.some(r=>!r.name.trim())){generalMoveError=`${GROUP_META[sheetKey].title} ${column==="left"?"左":"右"}はいっぱいです`; render(); return;}
+  }
+  generalMoveError=null; generalMoveState={phase:"confirm",personSheet:generalMoveState.personSheet,personColumn:generalMoveState.personColumn,personRow:generalMoveState.personRow,personName:generalMoveState.personName,personFloor:generalMoveState.personFloor,destSheet:sheetKey,destColumn:column,destIndex:-1,destBottom:true,destWasFilled:false,destName:""}; render();
+}
+function generalSetColumnListNoRender(sheetKey,column,list){
+  const g=schedule.general[sheetKey]; if(!g) return;
+  const other=column==="left"?"right":"left";
+  const otherList=generalGetColumnList(sheetKey,other);
+  const newLen=Math.max(list.length,otherList.length);
+  const newRows=[];
+  for(let i=0;i<newLen;i++){
+    const old=g.rows[i]||{id:uid(),leftName:"",leftFloor:"",rightName:"",rightFloor:""};
+    const a=column==="left"?list[i]:otherList[i];
+    const b=column==="left"?otherList[i]:list[i];
+    newRows.push({id:old.id,leftName:a?a.name:"",leftFloor:a?a.floor:"",rightName:b?b.name:"",rightFloor:b?b.floor:""});
+  }
+  g.rows=newRows;
+}
+function confirmGeneralMove(){
+  if(!generalMoveState||generalMoveState.phase!=="confirm") return;
+  const {personSheet,personColumn,personRow,destSheet,destColumn,destIndex,destBottom,destWasFilled}=generalMoveState;
+  const sameColumn=(personSheet===destSheet&&personColumn===destColumn);
+  if(sameColumn){
+    const list=generalGetColumnList(personSheet,personColumn);
+    if(!destBottom&&destIndex===personRow){generalMoveState=null; generalMoveSnapshot=null; render(); return;}
+    const [person]=list.splice(personRow,1);
+    let insertAt;
+    if(destBottom){const lastFilled=list.map((r,i)=>r.name.trim()?i:-1).reduce((a,b)=>Math.max(a,b),-1); insertAt=lastFilled+1;}
+    else if(destWasFilled){insertAt=destIndex;}
+    else {insertAt=destIndex>personRow?destIndex-1:destIndex;}
+    insertAt=Math.max(0,Math.min(insertAt,list.length));
+    list.splice(insertAt,0,person);
+    generalSetColumnListNoRender(personSheet,personColumn,list);
+  } else {
+    const sourceList=generalGetColumnList(personSheet,personColumn);
+    const [person]=sourceList.splice(personRow,1);
+    sourceList.push({name:"",floor:""});
+    const destList=generalGetColumnList(destSheet,destColumn);
+    let insertAt;
+    if(destBottom){const lastFilled=destList.map((r,i)=>r.name.trim()?i:-1).reduce((a,b)=>Math.max(a,b),-1); insertAt=lastFilled+1;}
+    else insertAt=destIndex;
+    insertAt=Math.max(0,Math.min(insertAt,destList.length));
+    destList.splice(insertAt,0,person);
+    let emptyIdx=-1; for(let i=destList.length-1;i>=0;i--){if(destList[i]!==person&&!destList[i].name.trim()){emptyIdx=i;break;}}
+    if(emptyIdx!==-1) destList.splice(emptyIdx,1);
+    if(personSheet===destSheet){
+      // Same sheet, different columns: update source first, then dest (dest reads updated source as other)
+      generalSetColumnListNoRender(personSheet,personColumn,sourceList);
+      // Re-read dest list after source update? destList already has person, but generalSetColumnListNoRender for dest needs the updated source as other, which it will read from schedule (already updated). So we can set dest directly:
+      generalSetColumnListNoRender(destSheet,destColumn,destList);
+    } else {
+      generalSetColumnListNoRender(personSheet,personColumn,sourceList);
+      generalSetColumnListNoRender(destSheet,destColumn,destList);
+    }
+  }
+  firstSave=false; scheduleSave();
+  generalMoveSnapshot=null; generalMoveState=null; generalMoveError=null; render();
 }
 function generalStartInsert(sheetKey){
   if(generalPending||generalMoveState) return;
@@ -830,7 +725,7 @@ function generalInsertAtBottom(sheetKey,column){
   generalSetColumnList(sheetKey,column,list);
   setTimeout(()=>{const el=document.querySelector(`[data-general-pending="${sheetKey}-${column}-${at}"] input`); if(el) el.focus();},50);
 }
-function generalConfirmPending(){if(!generalPending) return; const {sheet,column,index}=generalPending; const list=generalGetColumnList(sheet,column); const cell=list[index]; generalPending=null; if(cell&&!String(cell.name||"").trim()){list.splice(index,1); generalSetColumnList(sheet,column,list); return;} render();}
+function generalConfirmPending(){generalPending=null; render();}
 function generalCancelPending(){
   if(!generalPending) return;
   const {sheet,column,index}=generalPending;
@@ -875,8 +770,8 @@ function renderGeneralGroup(groupKey,titleElId,tableId,sheetId){
   const isPendingSheet=generalPending&&generalPending.sheet===groupKey;
   if(isPendingSheet){
     const banner=document.createElement("div"); banner.className="general-insert-banner";
-    const guideSpan=document.createElement("span"); guideSpan.textContent="名前を打ったら「確定」"; banner.appendChild(guideSpan); const nameBtn=document.createElement("button"); nameBtn.type="button"; nameBtn.textContent="確定"; nameBtn.onclick=()=>generalConfirmPending(); banner.appendChild(nameBtn);
-    const cancelBtn=document.createElement("button"); cancelBtn.type="button"; cancelBtn.className="cancel"; cancelBtn.textContent="やめて消す"; cancelBtn.onclick=()=>generalCancelPending(); banner.appendChild(cancelBtn);
+    const nameBtn=document.createElement("button"); nameBtn.type="button"; nameBtn.textContent="名前入力"; nameBtn.onclick=()=>generalConfirmPending(); banner.appendChild(nameBtn);
+    const cancelBtn=document.createElement("button"); cancelBtn.type="button"; cancelBtn.className="cancel"; cancelBtn.textContent="キャンセル"; cancelBtn.onclick=()=>generalCancelPending(); banner.appendChild(cancelBtn);
     table.appendChild(banner);
   }
   if(isInsertSheet){
@@ -904,9 +799,8 @@ function renderGeneralGroup(groupKey,titleElId,tableId,sheetId){
     const mkBlank=(cls)=>{const cell=document.createElement("div"); cell.className="general-cell "+cls; rowEl.appendChild(cell);};
     const mkFloor=(field,value,label)=>{
       const cell=document.createElement("div"); cell.className="general-cell general-floor-cell"+(label?"":" general-floor-cell--empty");
-      const btn=document.createElement("button"); btn.className="general-floor-btn"; btn.type="button"; btn.textContent=label||"—"; if(generalMoveState) btn.disabled=true;
-      btn.onclick=()=>cycleGeneralFloor(groupKey,rowIndex,field);
-      btn.onkeydown=e=>{if(!isArrowKey(e.key)) return; e.preventDefault(); const dir=arrowDir(e.key); if(generalPending){moveGeneralPending(dir); return;} if(generalInsertMode) return; moveGeneralFocus(groupKey,rowIndex,field==="leftFloor"?0:2,dir);};
+      const btn=document.createElement("button"); btn.className="general-floor-btn"; btn.type="button"; btn.textContent=label||"—"; btn.disabled=!!generalMoveState;
+      btn.onclick=()=>{if(generalMoveState) return; cycleGeneralFloor(groupKey,rowIndex,field);};
       cell.appendChild(btn); rowEl.appendChild(cell);
     };
     const mkName=(field,value,cls,column)=>{
@@ -917,40 +811,32 @@ function renderGeneralGroup(groupKey,titleElId,tableId,sheetId){
       const isReselect=isPendingSheet&&!isPending;
       const isOtherSheetActive=(generalPending&&generalPending.sheet!==groupKey)||(generalInsertMode&&generalInsertMode.sheet!==groupKey);
       const isGeneralMoveActive=!!generalMoveState;
-      const isGeneralMoveSource=generalMoveState&&generalMoveState.phase!=="selectPerson"&&generalMoveState.personSheet===groupKey&&generalMoveState.personColumn===column&&generalMoveState.personIndex===rowIndex;
-      const isGeneralMoveDest=generalMoveState&&generalMoveState.phase==="confirm"&&generalMoveState.destSheet===groupKey&&generalMoveState.destColumn===column&&!generalMoveState.destBottom&&generalMoveState.destIndex===rowIndex;
-      const isGeneralMovePickable=generalMoveState&&(generalMoveState.phase==="selectPerson"||generalMoveState.phase==="selectDest");
+      const isGeneralMovePerson=(generalMoveState&&(generalMoveState.phase==="selectDest"||generalMoveState.phase==="confirm"))&&generalMoveState.personSheet===groupKey&&generalMoveState.personColumn===column&&generalMoveState.personRow===rowIndex;
+      const isGeneralMovePickable=generalMoveState&&((generalMoveState.phase==="selectPerson"&&value&&value.trim())||(generalMoveState.phase==="selectDest"&&!isGeneralMovePerson));
+      const isGeneralMoveDest=generalMoveState&&generalMoveState.phase==="confirm"&&!generalMoveState.destBottom&&generalMoveState.destSheet===groupKey&&generalMoveState.destColumn===column&&generalMoveState.destIndex===rowIndex;
+      // 一番下へ移す場合：移し先の列で最後に入っている名前の次の行を移し先として印をつける（行が足りない場合は最後の行）
+      let isGeneralMoveDestBottom=false;
+      if(generalMoveState&&generalMoveState.phase==="confirm"&&generalMoveState.destBottom&&generalMoveState.destSheet===groupKey&&generalMoveState.destColumn===column){
+        const colList=g.rows.map(r=>column==="left"?r.leftName:r.rightName);
+        let lastFilled=-1; colList.forEach((n,idx)=>{if(n&&n.trim()) lastFilled=idx;});
+        let destBottomIdx=lastFilled+1; if(destBottomIdx>=g.rows.length) destBottomIdx=g.rows.length-1; if(destBottomIdx<0) destBottomIdx=0;
+        isGeneralMoveDestBottom=(rowIndex===destBottomIdx);
+      }
       if(isPending) cell.classList.add("pending-cell");
       if(isPickable) cell.classList.add("insert-pickable");
       if(isPickable){cell.onclick=()=>generalPickInsert(groupKey,rowIndex,column);}
       if(isReselect){cell.classList.add("insert-pickable"); cell.onclick=()=>generalReselectPending(groupKey,column,rowIndex);}
       if(isOtherSheetActive){cell.style.cursor="pointer"; cell.onclick=()=>{if(generalPending&&generalPending.sheet!==groupKey) generalCancelPending(); else generalCancelInsert();};}
-      if(isGeneralMoveSource) cell.classList.add("move-selected");
-      if(isGeneralMoveDest) cell.classList.add("move-dest");
-      if(isGeneralMovePickable){const canPick=generalMoveState.phase==="selectDest"||(generalMoveState.phase==="selectPerson"&&value&&value.trim()); if(canPick&&!isGeneralMoveSource){cell.classList.add("move-pickable"); cell.onclick=()=>handleGeneralMoveCellClick(groupKey,column,rowIndex);} else if(isGeneralMoveSource){cell.onclick=()=>{};}}
+      if(isGeneralMovePerson){cell.classList.add("general-move-selected");}
+      if(isGeneralMoveDest){cell.classList.add("general-move-dest");}
+      if(isGeneralMoveDestBottom){cell.classList.add("general-move-dest","general-move-dest-bottom");}
+      if(isGeneralMovePickable){cell.classList.add("general-move-pickable"); cell.onclick=()=>handleGeneralMoveClick(groupKey,column,rowIndex,value,row[column==="left"?"leftFloor":"rightFloor"]);}
       const wrap=document.createElement("div"); wrap.className="general-name-wrap";
       if(isPending) wrap.setAttribute("data-general-pending",`${groupKey}-${column}-${rowIndex}`);
       const inp=document.createElement("input"); inp.className="general-name-input"; inp.type="text"; inp.placeholder="名前入力"; inp.value=value;
       if(isPickable||isReselect||isOtherSheetActive||isGeneralMoveActive) inp.readOnly=true;
 
       inp.onkeydown=e=>{
-        if(generalMoveState){if(isArrowKey(e.key)) e.preventDefault(); return;}
-        if(isArrowKey(e.key)){
-          if(e.isComposing||e.keyCode===229) return;
-          if(generalPending){
-            if(isPending){
-              if(e.key==="ArrowLeft"&&!caretAtStart(e.target)) return;
-              if(e.key==="ArrowRight"&&!caretAtEnd(e.target)) return;
-            }
-            e.preventDefault(); moveGeneralPending(arrowDir(e.key)); return;
-          }
-          if(generalInsertMode) return;
-          if(e.key==="ArrowLeft"&&!caretAtStart(e.target)) return;
-          if(e.key==="ArrowRight"&&!caretAtEnd(e.target)) return;
-          e.preventDefault();
-          moveGeneralFocus(groupKey,rowIndex,column==="left"?1:3,arrowDir(e.key));
-          return;
-        }
         if(e.key!=="Enter") return;
         if(e.isComposing||e.keyCode===229) return;
         e.preventDefault();
@@ -986,10 +872,7 @@ function renderGeneralGroup(groupKey,titleElId,tableId,sheetId){
       inp.onchange=e=>{setGeneralCell(groupKey,rowIndex,field,e.target.value);};
       wrap.appendChild(inp);
       if(isPending){
-        // 確定・×は表示しない。上の帯の 確定 / やめて消す だけを使う
-      } else if(!isPickable&&!isReselect&&!isOtherSheetActive&&!isGeneralMoveActive&&value&&value.trim()){
-        const up=document.createElement("button"); up.type="button"; up.className="general-move-btn"; up.textContent="↑"; up.disabled=rowIndex===0; up.onclick=e=>{e.stopPropagation(); generalMove(groupKey,column,rowIndex,-1);}; wrap.appendChild(up);
-        const down=document.createElement("button"); down.type="button"; down.className="general-move-btn"; down.textContent="↓"; down.disabled=rowIndex>=g.rows.length-1; down.onclick=e=>{e.stopPropagation(); generalMove(groupKey,column,rowIndex,1);}; wrap.appendChild(down);
+        // 確定・×は表示しない。上の帯の 名前入力 / キャンセル だけを使う
       }
       cell.appendChild(wrap); rowEl.appendChild(cell);
     };
@@ -1002,17 +885,54 @@ function renderGeneralGroup(groupKey,titleElId,tableId,sheetId){
     mkBlank("general-right-blank-cell");
     table.appendChild(rowEl);
   });
-  if(generalMoveState&&(generalMoveState.phase==="selectDest"||(generalMoveState.phase==="confirm"&&generalMoveState.destBottom&&generalMoveState.destSheet===groupKey))){const bottomDiv=document.createElement("div"); bottomDiv.className="general-move-bottom"; const leftBtn=document.createElement("button"); leftBtn.type="button"; leftBtn.textContent=`${generalDayLabel(groupKey,"left")}の一番下に移す`; if(generalMoveState.phase==="confirm"&&generalMoveState.destBottom&&generalMoveState.destSheet===groupKey&&generalMoveState.destColumn==="left") leftBtn.classList.add("move-dest"); leftBtn.onclick=()=>{if(generalMoveState?.phase==="confirm") return; handleGeneralMoveToBottom(groupKey,"left");}; const rightBtn=document.createElement("button"); rightBtn.type="button"; rightBtn.textContent=`${generalDayLabel(groupKey,"right")}の一番下に移す`; if(generalMoveState.phase==="confirm"&&generalMoveState.destBottom&&generalMoveState.destSheet===groupKey&&generalMoveState.destColumn==="right") rightBtn.classList.add("move-dest"); rightBtn.onclick=()=>{if(generalMoveState?.phase==="confirm") return; handleGeneralMoveToBottom(groupKey,"right");}; bottomDiv.appendChild(leftBtn); bottomDiv.appendChild(rightBtn); table.appendChild(bottomDiv);}
+}
+function renderGeneralMoveBanner(){
+  const b=document.getElementById("generalMoveBanner"); if(!b) return;
+  const btn=document.getElementById("generalMoveBtn"); if(btn){btn.className="action-btn"+(generalMoveState?" move-btn--active":""); btn.textContent=generalMoveState?"移すのをやめる":"⇄ 移す"; btn.disabled=!!generalInsertMode||!!generalPending;}
+  ["generalAddPersonMonThu","generalAddPersonTueFri"].forEach(id=>{const b=document.getElementById(id); if(b) b.disabled=!!generalMoveState;});
+  if(!generalMoveState){b.style.display="none"; b.innerHTML=""; return;}
+  b.style.display="flex"; b.className="move-banner";
+  const sheetLabel=s=>GROUP_META[s].title;
+  const colLabel=c=>c==="left"?"左":"右";
+  if(generalMoveState.phase==="selectPerson"){b.innerHTML=`<span>移す人を選んでください。移す人の名前をおしてください</span>`;}
+  else if(generalMoveState.phase==="selectDest"){b.innerHTML=`<span>${generalMoveState.personName}さんをどこに移しますか？ 移す先の行をおしてください。同じ列では空いた枠は上へ詰まります</span>`;}
+  else if(generalMoveState.phase==="confirm"){
+    const from=`${sheetLabel(generalMoveState.personSheet)} ${colLabel(generalMoveState.personColumn)}`;
+    const to=generalMoveState.destBottom?`${sheetLabel(generalMoveState.destSheet)} ${colLabel(generalMoveState.destColumn)}の一番下`:`${sheetLabel(generalMoveState.destSheet)} ${colLabel(generalMoveState.destColumn)}`;
+    const extra=(generalMoveState.destSheet===generalMoveState.personSheet&&generalMoveState.destColumn===generalMoveState.personColumn)?"（同じ列では空いた枠は上へ詰まります）":generalMoveState.destWasFilled?`（${generalMoveState.destName}さんの枠に入って、${generalMoveState.destName}さんは下に下がります）`:"";
+    b.innerHTML=`<span>${generalMoveState.personName}さんを ${from} から ${to} へ移しますか？${extra}</span>`;
+  }
+  b.innerHTML+=`<span class="move-banner-actions"></span>`;
+  const actions=b.querySelector(".move-banner-actions");
+  const mkBtn=(txt,fn,cls)=>{const el=document.createElement("button"); el.type="button"; el.textContent=txt; el.className="move-banner-btn"+(cls?" "+cls:""); el.onclick=fn; actions.appendChild(el); return el;};
+  if(generalMoveState.phase==="selectDest"){
+    ["monThu","tueFri"].forEach(sh=>{
+      ["left","right"].forEach(col=>{
+        mkBtn(`${sheetLabel(sh)} ${colLabel(col)}の一番下`,()=>handleGeneralMoveToBottom(sh,col));
+      });
+    });
+    mkBtn("選び直す",()=>reselectGeneralPerson());
+    mkBtn("やめる",()=>cancelGeneralMove(),"cancel");
+  } else if(generalMoveState.phase==="confirm"){
+    mkBtn("確定",()=>confirmGeneralMove(),"primary");
+    mkBtn("選び直す",()=>reselectGeneralPerson());
+    mkBtn("やめる",()=>cancelGeneralMove(),"cancel");
+    if(generalMoveState.destBottom){
+      const destBtn=mkBtn(`▼ ${sheetLabel(generalMoveState.destSheet)} ${colLabel(generalMoveState.destColumn)}の一番下`,()=>{},"move-dest-bottom");
+      destBtn.disabled=true;
+    }
+  } else {
+    mkBtn("やめる",()=>cancelGeneralMove(),"cancel");
+  }
+  if(generalMoveError){const e=document.createElement("span"); e.style.color="#9b3a3a"; e.textContent=generalMoveError; b.appendChild(e);}
 }
 function renderGeneral(){
+  renderGeneralMoveBanner();
   const mon=schedule.general.monThu, tue=schedule.general.tueFri; if(!mon||!tue) return;
   const filledMon=mon.rows.reduce((n,r)=>n+(r.leftName.trim()?1:0)+(r.rightName.trim()?1:0),0);
   const filledTue=tue.rows.reduce((n,r)=>n+(r.leftName.trim()?1:0)+(r.rightName.trim()?1:0),0);
   const sub=document.getElementById("generalToolbarSub"); if(sub) sub.textContent=`月・木 ${mon.rows.length}行・${filledMon}人 ／ 火・金 ${tue.rows.length}行・${filledTue}人 ・ A4横1枚 ・ 左右に並べて`;
   const em=document.getElementById("generalExportMsg"); if(em) em.textContent=generalExportMessage||"";
-  const gMoveBtn=document.getElementById("generalMoveBtn"); if(gMoveBtn){gMoveBtn.className="action-btn move-btn move-btn--hero"+(generalMoveState?" move-btn--active":""); gMoveBtn.disabled=!!generalInsertMode||!!generalPending;}
-  const gmb=document.getElementById("generalMoveBanner"); if(gmb){if(generalMoveState){gmb.style.display="flex"; if(generalMoveState.phase==="selectPerson") gmb.innerHTML=`<span>移す人を選んでください</span><button class="move-banner-btn cancel" id="gmbCancel">やめる</button>`; else if(generalMoveState.phase==="selectDest") gmb.innerHTML=`<span>${generalMoveState.personName}さんをどこに移しますか？ 移す先の名前をおしてください</span><button class="move-banner-btn" id="gmbReselect">選び直す</button><button class="move-banner-btn cancel" id="gmbCancel">やめる</button>`; else gmb.innerHTML=`<span>${generalMoveState.personName}さんを ${generalDayLabel(generalMoveState.personSheet,generalMoveState.personColumn)} から ${generalDayLabel(generalMoveState.destSheet,generalMoveState.destColumn)} へ移しますか？</span><button class="move-banner-btn primary" id="gmbConfirm">確定</button><button class="move-banner-btn" id="gmbReselect">選び直す</button><button class="move-banner-btn cancel" id="gmbCancel">やめる</button>`; const gc=document.getElementById("gmbCancel"); if(gc) gc.onclick=cancelGeneralMove; const gr=document.getElementById("gmbReselect"); if(gr) gr.onclick=reselectGeneralPerson; const gf=document.getElementById("gmbConfirm"); if(gf) gf.onclick=confirmGeneralMove;} else gmb.style.display="none";}
-  const addMon=document.getElementById("generalAddPersonMonThu"); if(addMon) addMon.disabled=!!generalMoveState; const addTue=document.getElementById("generalAddPersonTueFri"); if(addTue) addTue.disabled=!!generalMoveState;
   renderGeneralGroup("monThu","generalSheetTitleMonThu","generalTableMonThu","generalSheetMonThu");
   renderGeneralGroup("tueFri","generalSheetTitleTueFri","generalTableTueFri","generalSheetTueFri");
 }
@@ -1020,7 +940,7 @@ function buildGeneralXlsx(){
   const enc=new TextEncoder(); const colLetter=n=>String.fromCharCode(65+n);
   const mon=schedule.general.monThu.rows, tue=schedule.general.tueFri.rows; const rowCount=Math.max(mon.length,tue.length);
   const rowsXml=[];
-  let titleCells=""; for(let c=0;c<15;c++){let v=""; let s=0; if(c===0){v="一般浴（月・木）"; s=1;} else if(c===8){v="一般浴（火・金）"; s=1;} titleCells+=inlineCell(`${colLetter(c)}1`,s,v);} rowsXml.push(`<row r="1" ht="42">${titleCells}</row>`); let generalBlank=""; for(let c=0;c<15;c++) generalBlank+=inlineCell(`${colLetter(c)}2`,0,""); rowsXml.push(`<row r="2" ht="28">${generalBlank}</row>`);
+  let titleCells=""; for(let c=0;c<15;c++){let v=""; let s=0; if(c===0){v="一般浴（月・木）"; s=1;} else if(c===8){v="一般浴（火・金）"; s=1;} titleCells+=inlineCell(`${colLetter(c)}1`,s,v);} rowsXml.push(`<row r="1" ht="32">${titleCells}</row>`);
   const monLeftPos=generalPosMap(mon,"leftName","leftFloor"); const monRightPos=generalPosMap(mon,"rightName","rightFloor");
   const tueLeftPos=generalPosMap(tue,"leftName","leftFloor"); const tueRightPos=generalPosMap(tue,"rightName","rightFloor");
   const nameStyleFor=pos=>pos==="single"?4:pos==="top"?5:pos==="middle"?6:pos==="end"?7:3;
@@ -1033,11 +953,11 @@ function buildGeneralXlsx(){
       {v:"",s:0},
       {v:"",s:0},{v:bLeftLabel,s:3},{v:b.leftName||"",s:nameStyleFor(tueLeftPos[i]||"none")},{v:"",s:0},{v:bRightLabel,s:3},{v:b.rightName||"",s:nameStyleFor(tueRightPos[i]||"none")},{v:"",s:0}
     ];
-    let cells=""; for(let c=0;c<15;c++) cells+=inlineCell(`${colLetter(c)}${3+i}`,vals[c].s,vals[c].v);
-    rowsXml.push(`<row r="${3+i}" ht="28">${cells}</row>`);
+    let cells=""; for(let c=0;c<15;c++) cells+=inlineCell(`${colLetter(c)}${2+i}`,vals[c].s,vals[c].v);
+    rowsXml.push(`<row r="${2+i}" ht="28">${cells}</row>`);
   }
-  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="0"/><fonts count="4"><font><sz val="14"/><name val="Yu Gothic"/></font><font><b/><sz val="23"/><name val="Yu Gothic"/></font><font><b/><sz val="12"/><name val="Yu Gothic"/></font><font><sz val="14"/><name val="Yu Gothic"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFFFFF"/><bgColor rgb="FFFFFFFF"/></patternFill></fill></fills><borders count="6"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border><border><left style="medium"><color rgb="FF000000"/></left><right style="medium"><color rgb="FF000000"/></right><top style="medium"><color rgb="FF000000"/></top><bottom style="medium"><color rgb="FF000000"/></bottom><diagonal/></border><border><left style="medium"><color rgb="FF000000"/></left><right style="medium"><color rgb="FF000000"/></right><top style="medium"><color rgb="FF000000"/></top><bottom/><diagonal/></border><border><left style="medium"><color rgb="FF000000"/></left><right style="medium"><color rgb="FF000000"/></right><top/><bottom/><diagonal/></border><border><left style="medium"><color rgb="FF000000"/></left><right style="medium"><color rgb="FF000000"/></right><top/><bottom style="medium"><color rgb="FF000000"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellStyleXfs><cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="2" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="3" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="4" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="5" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
-  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:O${2+rowCount}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="1" width="5" customWidth="1"/><col min="2" max="2" width="7" customWidth="1"/><col min="3" max="3" width="10" customWidth="1"/><col min="4" max="4" width="5" customWidth="1"/><col min="5" max="5" width="7" customWidth="1"/><col min="6" max="6" width="10" customWidth="1"/><col min="7" max="7" width="5" customWidth="1"/><col min="8" max="8" width="8" customWidth="1"/><col min="9" max="9" width="5" customWidth="1"/><col min="10" max="10" width="7" customWidth="1"/><col min="11" max="11" width="10" customWidth="1"/><col min="12" max="12" width="5" customWidth="1"/><col min="13" max="13" width="7" customWidth="1"/><col min="14" max="14" width="10" customWidth="1"/><col min="15" max="15" width="5" customWidth="1"/></cols><sheetData>${rowsXml.join("")}</sheetData><mergeCells count="2"><mergeCell ref="A1:G1"/><mergeCell ref="I1:O1"/></mergeCells><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="1"/></worksheet>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="0"/><fonts count="4"><font><sz val="14"/><name val="Yu Gothic"/></font><font><b/><sz val="18"/><name val="Yu Gothic"/></font><font><b/><sz val="12"/><name val="Yu Gothic"/></font><font><sz val="14"/><name val="Yu Gothic"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFFFFF"/><bgColor rgb="FFFFFFFF"/></patternFill></fill></fills><borders count="6"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border><border><left style="medium"><color rgb="FF000000"/></left><right style="medium"><color rgb="FF000000"/></right><top style="medium"><color rgb="FF000000"/></top><bottom style="medium"><color rgb="FF000000"/></bottom><diagonal/></border><border><left style="medium"><color rgb="FF000000"/></left><right style="medium"><color rgb="FF000000"/></right><top style="medium"><color rgb="FF000000"/></top><bottom/><diagonal/></border><border><left style="medium"><color rgb="FF000000"/></left><right style="medium"><color rgb="FF000000"/></right><top/><bottom/><diagonal/></border><border><left style="medium"><color rgb="FF000000"/></left><right style="medium"><color rgb="FF000000"/></right><top/><bottom style="medium"><color rgb="FF000000"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellStyleXfs><cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="2" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="3" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="4" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="5" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:O${1+rowCount}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="1" width="5" customWidth="1"/><col min="2" max="2" width="7" customWidth="1"/><col min="3" max="3" width="10" customWidth="1"/><col min="4" max="4" width="5" customWidth="1"/><col min="5" max="5" width="7" customWidth="1"/><col min="6" max="6" width="10" customWidth="1"/><col min="7" max="7" width="5" customWidth="1"/><col min="8" max="8" width="8" customWidth="1"/><col min="9" max="9" width="5" customWidth="1"/><col min="10" max="10" width="7" customWidth="1"/><col min="11" max="11" width="10" customWidth="1"/><col min="12" max="12" width="5" customWidth="1"/><col min="13" max="13" width="7" customWidth="1"/><col min="14" max="14" width="10" customWidth="1"/><col min="15" max="15" width="5" customWidth="1"/></cols><sheetData>${rowsXml.join("")}</sheetData><mergeCells count="2"><mergeCell ref="A1:G1"/><mergeCell ref="I1:O1"/></mergeCells><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="1"/></worksheet>`;
   const workbook=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="一般浴" sheetId="1" r:id="rId1"/></sheets></workbook>`;
   const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
   const workbookRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
@@ -1045,239 +965,6 @@ function buildGeneralXlsx(){
   return buildZip([{name:"[Content_Types].xml",data:enc.encode(contentTypes)},{name:"_rels/.rels",data:enc.encode(rels)},{name:"xl/workbook.xml",data:enc.encode(workbook)},{name:"xl/_rels/workbook.xml.rels",data:enc.encode(workbookRels)},{name:"xl/worksheets/sheet1.xml",data:enc.encode(sheet)},{name:"xl/styles.xml",data:enc.encode(styles)}]);
 }
 function exportGeneralExcel(){try{const bytes=buildGeneralXlsx(); const blob=new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=`一般浴.xlsx`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); generalExportMessage="エクセルで出しました";}catch(e){generalExportMessage="エクセルで出せませんでした";} render();}
-
-
-// --- 方向キー：枠の移動 ---
-function isArrowKey(k){return k==="ArrowUp"||k==="ArrowDown"||k==="ArrowLeft"||k==="ArrowRight";}
-function arrowDir(k){return k==="ArrowUp"?"up":k==="ArrowDown"?"down":k==="ArrowLeft"?"left":"right";}
-function caretAtStart(el){try{return el.selectionStart===0;}catch(e){return true;}}
-function caretAtEnd(el){try{return el.selectionStart===(el.value||"").length;}catch(e){return true;}}
-function focusEl(el){if(!el||el.disabled) return false; el.focus(); if(el.tagName==="INPUT"&&el.type==="text"){try{const len=(el.value||"").length; el.setSelectionRange(len,len);}catch(e){}} return true;}
-function focusMachineCell(groupKey,rowIndex,col){
-  const rows=schedule.groups[groupKey]&&schedule.groups[groupKey].rows; if(!rows||rowIndex<0||rowIndex>=rows.length) return false;
-  const row=rows[rowIndex];
-  if(col===1){const el=nameInputs[row.id]; if(!el||el.readOnly) return false; return focusEl(el);}
-  const nameEl=nameInputs[row.id]; if(!nameEl) return false;
-  const rowEl=nameEl.closest(".row"); if(!rowEl) return false;
-  const btn=rowEl.querySelector(".floor-cell"); if(!btn||btn.disabled) return false; btn.focus(); return true;
-}
-function machineArrowTarget(groupKey,rowIndex,col,dir){
-  const order=["monThu","tueFri","wedSat"]; const gi=order.indexOf(groupKey); if(gi<0) return null;
-  if(dir==="up") return rowIndex>0?{g:groupKey,i:rowIndex-1,c:col}:null;
-  if(dir==="down"){const rows=schedule.groups[groupKey].rows; return rowIndex+1<rows.length?{g:groupKey,i:rowIndex+1,c:col}:null;}
-  if(dir==="left"){if(col===1) return {g:groupKey,i:rowIndex,c:0}; if(gi>0){const tg=order[gi-1]; const ti=Math.min(rowIndex,schedule.groups[tg].rows.length-1); return {g:tg,i:ti,c:1};} return null;}
-  if(dir==="right"){if(col===0) return {g:groupKey,i:rowIndex,c:1}; if(gi<order.length-1){const tg=order[gi+1]; const ti=Math.min(rowIndex,schedule.groups[tg].rows.length-1); return {g:tg,i:ti,c:0};} return null;}
-  return null;
-}
-function moveMachineFocus(groupKey,rowIndex,col,dir){const tg=machineArrowTarget(groupKey,rowIndex,col,dir); if(!tg) return false; return focusMachineCell(tg.g,tg.i,tg.c);}
-function moveMachinePending(dir){
-  if(!pending) return false;
-  const gk=pending.group, rows=schedule.groups[gk].rows; const idx=rows.findIndex(r=>r.id===pending.placeholderId); if(idx<0) return false;
-  if(dir==="up"||dir==="down"){
-    const ni=dir==="up"?idx-1:idx+1; if(ni<0||ni>=rows.length) return false;
-    const newRows=[...rows]; const tmp=newRows[idx]; newRows[idx]=newRows[ni]; newRows[ni]=tmp;
-    const ph=newRows[ni]; const prev=newRows[ni-1], next=newRows[ni+1];
-    const newFloor=(prev&&next&&prev.floor&&prev.floor===next.floor)?prev.floor:"";
-    newRows[ni]={...ph,floor:newFloor};
-    focusId=pending.placeholderId;
-    setSchedule(s=>({...s,groups:{...s.groups,[gk]:{...s.groups[gk],rows:newRows}}}));
-    return true;
-  }
-  const order=["monThu","tueFri","wedSat"]; const gi=order.indexOf(gk); const tgi=dir==="left"?gi-1:gi+1; if(tgi<0||tgi>=order.length) return false;
-  const tg=order[tgi]; const tRows=schedule.groups[tg].rows; const ti=Math.min(idx,tRows.length);
-  const ph=rows[idx]; const newRows=[...rows]; newRows.splice(idx,1);
-  const newTRows=[...tRows]; const prev=newTRows[ti-1], next=newTRows[ti];
-  const newFloor=(prev&&next&&prev.floor&&prev.floor===next.floor)?prev.floor:"";
-  newTRows.splice(ti,0,{...ph,floor:newFloor});
-  pending={group:tg,placeholderId:ph.id}; focusId=ph.id;
-  setSchedule(s=>({...s,groups:{...s.groups,[gk]:{...s.groups[gk],rows:newRows},[tg]:{...s.groups[tg],rows:newTRows}}}));
-  return true;
-}
-function moveMachineInsertPlaceholder(dir){
-  if(!insertMode||!insertMode.placeholderId) return false;
-  const gk=insertMode.group, rows=schedule.groups[gk].rows; const idx=rows.findIndex(r=>r.id===insertMode.placeholderId); if(idx<0) return false;
-  if(dir==="up"||dir==="down"){
-    const ni=dir==="up"?idx-1:idx+1; if(ni<0||ni>=rows.length) return false;
-    const newRows=[...rows]; const tmp=newRows[idx]; newRows[idx]=newRows[ni]; newRows[ni]=tmp;
-    focusId=insertMode.placeholderId;
-    setSchedule(s=>({...s,groups:{...s.groups,[gk]:{...s.groups[gk],rows:newRows}}}));
-    return true;
-  }
-  const order=["monThu","tueFri","wedSat"]; const gi=order.indexOf(gk); const tgi=dir==="left"?gi-1:gi+1; if(tgi<0||tgi>=order.length) return false;
-  const tg=order[tgi]; const tRows=schedule.groups[tg].rows; const ti=Math.min(idx,tRows.length);
-  const ph=rows[idx]; const newRows=[...rows]; newRows.splice(idx,1);
-  const newTRows=[...tRows]; newTRows.splice(ti,0,ph);
-  insertMode={group:tg,placeholderId:ph.id}; focusId=ph.id;
-  setSchedule(s=>({...s,groups:{...s.groups,[gk]:{...s.groups[gk],rows:newRows},[tg]:{...s.groups[tg],rows:newTRows}}}));
-  return true;
-}
-function focusGeneralCell(sheetKey,rowIndex,col){
-  const tableId=sheetKey==="monThu"?"generalTableMonThu":"generalTableTueFri";
-  const table=document.getElementById(tableId); if(!table) return false;
-  const rows=table.querySelectorAll(".general-row"); if(rowIndex<0||rowIndex>=rows.length) return false;
-  const cells=rows[rowIndex].querySelectorAll(".general-cell");
-  const cellIndex=col===0?1:col===1?2:col===2?4:5;
-  const cell=cells[cellIndex]; if(!cell) return false;
-  const el=(col===1||col===3)?cell.querySelector(".general-name-input"):cell.querySelector(".general-floor-btn");
-  if(!el||el.disabled) return false;
-  if(el.tagName==="INPUT"&&el.readOnly) return false;
-  return focusEl(el);
-}
-function generalArrowTarget(sheetKey,rowIndex,col,dir){
-  const sheets=["monThu","tueFri"]; const si=sheets.indexOf(sheetKey); if(si<0) return null;
-  if(dir==="up") return rowIndex>0?{s:sheetKey,i:rowIndex-1,c:col}:null;
-  if(dir==="down"){const rows=schedule.general[sheetKey].rows; return rowIndex+1<rows.length?{s:sheetKey,i:rowIndex+1,c:col}:null;}
-  if(dir==="left"){if(col>0) return {s:sheetKey,i:rowIndex,c:col-1}; if(si>0){const ts=sheets[si-1]; const ti=Math.min(rowIndex,schedule.general[ts].rows.length-1); return {s:ts,i:ti,c:3};} return null;}
-  if(dir==="right"){if(col<3) return {s:sheetKey,i:rowIndex,c:col+1}; if(si<sheets.length-1){const ts=sheets[si+1]; const ti=Math.min(rowIndex,schedule.general[ts].rows.length-1); return {s:ts,i:ti,c:0};} return null;}
-  return null;
-}
-function moveGeneralFocus(sheetKey,rowIndex,col,dir){const tg=generalArrowTarget(sheetKey,rowIndex,col,dir); if(!tg) return false; return focusGeneralCell(tg.s,tg.i,tg.c);}
-function rebuildGeneralSheetFromLists(sheetKey,leftList,rightList){
-  const g=schedule.general[sheetKey]; if(!g) return;
-  const newLen=Math.max(leftList.length,rightList.length);
-  const newRows=[];
-  for(let i=0;i<newLen;i++){
-    const old=g.rows[i]||{id:uid()};
-    const a=leftList[i]||{name:"",floor:""};
-    const b=rightList[i]||{name:"",floor:""};
-    newRows.push({id:old.id,leftName:a.name,leftFloor:a.floor,rightName:b.name,rightFloor:b.floor});
-  }
-  g.rows=newRows;
-}
-function moveGeneralPending(dir){
-  if(!generalPending) return false;
-  const {sheet,column,index}=generalPending;
-  const order=[["monThu","left"],["monThu","right"],["tueFri","left"],["tueFri","right"]];
-  const oi=order.findIndex(pair=>pair[0]===sheet&&pair[1]===column); if(oi<0) return false;
-  if(dir==="up"||dir==="down"){
-    const list=generalGetColumnList(sheet,column);
-    const ni=dir==="up"?index-1:index+1; if(ni<0||ni>=list.length) return false;
-    const newList=[...list]; const tmp=newList[index]; newList[index]=newList[ni]; newList[ni]=tmp;
-    const otherCol=column==="left"?"right":"left"; const otherList=generalGetColumnList(sheet,otherCol);
-    const leftList=column==="left"?newList:otherList; const rightList=column==="left"?otherList:newList;
-    rebuildGeneralSheetFromLists(sheet,leftList,rightList);
-    generalPending={sheet,column,index:ni}; scheduleSave(); render();
-    setTimeout(()=>{const el=document.querySelector(`[data-general-pending="${sheet}-${column}-${ni}"] input`); if(el) el.focus();},50);
-    return true;
-  }
-  const ti=dir==="left"?oi-1:oi+1; if(ti<0||ti>=order.length) return false;
-  const ts=order[ti][0], tc=order[ti][1];
-  const oldList=generalGetColumnList(sheet,column);
-  const ph=oldList[index]; if(!ph) return false;
-  const newOldList=[...oldList]; newOldList.splice(index,1);
-  if(ts===sheet){
-    const newColList=generalGetColumnList(sheet,tc);
-    const ni=Math.min(index,newColList.length);
-    const newNewList=[...newColList]; newNewList.splice(ni,0,ph);
-    const leftList=tc==="left"?newNewList:newOldList; const rightList=tc==="left"?newOldList:newNewList;
-    rebuildGeneralSheetFromLists(sheet,leftList,rightList);
-    generalPending={sheet:ts,column:tc,index:ni}; scheduleSave(); render();
-    setTimeout(()=>{const el=document.querySelector(`[data-general-pending="${ts}-${tc}-${ni}"] input`); if(el) el.focus();},50);
-    return true;
-  }
-  const newColList=generalGetColumnList(ts,tc);
-  const ni=Math.min(index,newColList.length);
-  const newNewList=[...newColList]; newNewList.splice(ni,0,ph);
-  const oldOtherCol=column==="left"?"right":"left"; const oldOtherList=generalGetColumnList(sheet,oldOtherCol);
-  const oldLeft=column==="left"?newOldList:oldOtherList; const oldRight=column==="left"?oldOtherList:newOldList;
-  rebuildGeneralSheetFromLists(sheet,oldLeft,oldRight);
-  const newOtherCol=tc==="left"?"right":"left"; const newOtherList=generalGetColumnList(ts,newOtherCol);
-  const newLeft=tc==="left"?newNewList:newOtherList; const newRight=tc==="left"?newOtherList:newNewList;
-  rebuildGeneralSheetFromLists(ts,newLeft,newRight);
-  generalPending={sheet:ts,column:tc,index:ni}; scheduleSave(); render();
-  setTimeout(()=>{const el=document.querySelector(`[data-general-pending="${ts}-${tc}-${ni}"] input`); if(el) el.focus();},50);
-  return true;
-}
-function focusDiaperCell(rowIndex,col){
-  const table=document.getElementById("diaperTable"); if(!table) return false;
-  const rows=table.querySelectorAll(".diaper-row"); if(rowIndex<0||rowIndex>=rows.length) return false;
-  const cells=rows[rowIndex].querySelectorAll(".diaper-cell");
-  const cellIndex=col===0?1:col===1?2:col===2?4:5;
-  const cell=cells[cellIndex]; if(!cell) return false;
-  const el=cell.querySelector("select,input"); if(!el||el.disabled) return false;
-  return focusEl(el);
-}
-function moveDiaperFocus(rowIndex,col,dir){
-  if(dir==="up"){if(rowIndex===0) return false; return focusDiaperCell(rowIndex-1,col);}
-  if(dir==="down"){const table=document.getElementById("diaperTable"); const rows=table?table.querySelectorAll(".diaper-row"):[]; if(rowIndex+1>=rows.length) return false; return focusDiaperCell(rowIndex+1,col);}
-  if(dir==="left"){if(col===0) return false; return focusDiaperCell(rowIndex,col-1);}
-  if(dir==="right"){if(col===3) return false; return focusDiaperCell(rowIndex,col+1);}
-  return false;
-}
-
-// --- エクセル読み込み：オムツ表・一般浴 ---
-function isDiaperGrid(grid){for(const r in grid){for(const c in grid[r]){const v=String(grid[r][c]||""); if(v.includes("オムツ")||v.includes("パット")||v.includes("パッド")) return true;}} return false;}
-function isGeneralGrid(grid){for(const r in grid){for(const c in grid[r]){if(String(grid[r][c]||"").includes("一般浴")) return true;}} return false;}
-function normalizeDiaperSize(v){const s=String(v||"").trim(); if(s==="S"||s==="M"||s==="L"||s==="リハパン") return s; return "";}
-function gridToDiaper(grid,fallbackGroup){
-  let headerRow=-1, headerCols=[];
-  for(const rStr in grid){
-    const r=parseInt(rStr,10); const row=grid[r]; if(!row) continue;
-    let hasPad=false; for(const cStr in row){const v=String(row[cStr]||""); if(v.includes("パット")||v.includes("パッド")) hasPad=true;}
-    if(!hasPad) continue;
-    const nameCols=[]; for(const cStr in row){const v=String(row[cStr]||"").trim(); if(v==="名前"||v.includes("名前")) nameCols.push(parseInt(cStr,10));}
-    if(!nameCols.length) continue;
-    headerRow=r; headerCols=nameCols.map(nc=>({nameCol:nc,sizeCol:nc+1,padCol:nc+2})); break;
-  }
-  if(headerRow<0){
-    let titleRow=-1, gk=null;
-    for(const rStr in grid){const r=parseInt(rStr,10); for(const cStr in grid[r]){const v=String(grid[r][cStr]||""); if(v.includes("オムツ")){titleRow=r; const k=groupKeyFromLabel(v); if(k) gk=k;}}}
-    if(titleRow<0) return null;
-    if(!gk) gk=fallbackGroup||currentDiaperGroup; if(!gk) return null;
-    headerCols=[{nameCol:1,sizeCol:2,padCol:3},{nameCol:4,sizeCol:5,padCol:6}]; headerRow=titleRow;
-    const sets=headerCols.map(hc=>{const list=[]; for(let rr=headerRow+1;rr<=headerRow+60;rr++){const nRaw=gridGet(grid,rr,hc.nameCol); if(!nRaw) continue; const n=nRaw.trim(); if(!n||isIgnoreName(n)) continue; list.push({name:n,size:normalizeDiaperSize(gridGet(grid,rr,hc.sizeCol)),pad:(gridGet(grid,rr,hc.padCol)||"").trim()});} return list;});
-    return {groupKey:gk,persons:[].concat(...sets)};
-  }
-  let groupKey=null;
-  for(let r=1;r<=headerRow;r++){const row=grid[r]; if(!row) continue; for(const cStr in row){const v=String(row[cStr]||""); if(v.includes("オムツ")||v.includes("月")||v.includes("火")||v.includes("水")){const k=groupKeyFromLabel(v); if(k){groupKey=k; break;}}} if(groupKey) break;}
-  if(!groupKey) groupKey=fallbackGroup||currentDiaperGroup; if(!groupKey) return null;
-  const sets=headerCols.map(hc=>{const list=[]; for(let rr=headerRow+1;rr<=headerRow+60;rr++){const nRaw=gridGet(grid,rr,hc.nameCol); if(!nRaw) continue; const n=nRaw.trim(); if(!n||isIgnoreName(n)) continue; list.push({name:n,size:normalizeDiaperSize(gridGet(grid,rr,hc.sizeCol)),pad:(gridGet(grid,rr,hc.padCol)||"").trim()});} return list;});
-  return {groupKey,persons:[].concat(...sets)};
-}
-function gridToGeneral(grid){
-  const titles=[];
-  for(const rStr in grid){const r=parseInt(rStr,10); for(const cStr in grid[r]){const v=String(grid[r][cStr]||""); if(!v.includes("一般浴")) continue; const k=groupKeyFromLabel(v); if(k) titles.push({groupKey:k,row:r,col:parseInt(cStr,10)});}}
-  if(!titles.length) return null;
-  const result={}; const found=[];
-  for(const tt of titles){
-    if(result[tt.groupKey]) continue;
-    const collectFor=(nameCol)=>{
-      const fc=nameCol-1; let curFloor=""; const list=[];
-      for(let rr=tt.row+1;rr<=tt.row+60&&list.length<40;rr++){
-        const fRaw=gridGet(grid,rr,fc);
-        if(fRaw){const f=floorFromText(fRaw); if(f==="2"||f==="3") curFloor=f;}
-        let nRaw=gridGet(grid,rr,nameCol); if(!nRaw) continue; nRaw=nRaw.trim(); if(!nRaw) continue;
-        if(isFloorText(nRaw)){const f=floorFromText(nRaw); if(f==="2"||f==="3") curFloor=f; continue;}
-        if(groupKeyFromLabel(nRaw)) continue; if(isIgnoreName(nRaw)) continue;
-        const m=/^([２３23]階)\s*(.+)$/.exec(nRaw); if(m){const f=floorFromText(m[1]); if(f==="2"||f==="3") curFloor=f; nRaw=m[2].trim(); if(!nRaw) continue;}
-        if(isIgnoreName(nRaw)) continue;
-        list.push({name:nRaw,floor:curFloor});
-      }
-      return list;
-    };
-    let left=collectFor(tt.col+2), right=collectFor(tt.col+5);
-    if(left.length+right.length===0){
-      const scored=[];
-      for(let cc=tt.col;cc<=tt.col+8;cc++){let cnt=0; for(let rr=tt.row+1;rr<=tt.row+40;rr++){const v=gridGet(grid,rr,cc); if(!v) continue; if(isFloorText(v)) continue; if(groupKeyFromLabel(v)) continue; if(isIgnoreName(v)) continue; cnt++;} scored.push({col:cc,cnt});}
-      scored.sort((a,b)=>b.cnt-a.cnt); const top2=scored.slice(0,2).sort((a,b)=>a.col-b.col);
-      if(top2[0]&&top2[0].cnt>0){left=collectFor(top2[0].col); right=collectFor(top2[1].col);}
-    }
-    result[tt.groupKey]={left,right}; found.push(tt.groupKey);
-  }
-  return {groups:result,foundKeys:found};
-}
-function parseXlsxGrids(files){
-  const parser=new DOMParser(); let shared=[];
-  if(files.has("xl/sharedStrings.xml")){const ssText=new TextDecoder().decode(files.get("xl/sharedStrings.xml")); const ssDoc=parser.parseFromString(ssText,"application/xml"); const sis=ssDoc.getElementsByTagName("si"); for(let i=0;i<sis.length;i++){let txt=""; const ts=sis[i].getElementsByTagName("t"); for(let j=0;j<ts.length;j++) txt+=ts[j].textContent||""; shared.push(txt);}}
-  const sheetNames=[...files.keys()].filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort();
-  const grids=[];
-  for(const sname of sheetNames){
-    const sText=new TextDecoder().decode(files.get(sname)); const doc=parser.parseFromString(sText,"application/xml"); const grid={}; const cells=doc.getElementsByTagName("c");
-    for(let i=0;i<cells.length;i++){const c=cells[i]; const ref=c.getAttribute("r")||""; const pos=cellRefToPos(ref); if(!pos) continue; let val=""; const tt=c.getAttribute("t"); const vEl=c.getElementsByTagName("v")[0]; const isEl=c.getElementsByTagName("is")[0]; if(tt==="s"&&vEl){const idx=parseInt((vEl.textContent||"").trim(),10); val=shared[idx]||"";} else if(isEl){const ts=isEl.getElementsByTagName("t"); for(let j=0;j<ts.length;j++) val+=ts[j].textContent||"";} else if(vEl){val=vEl.textContent||"";} val=String(val).trim(); if(!val) continue; if(!grid[pos.row]) grid[pos.row]={}; grid[pos.row][pos.col]=val;}
-    grids.push(grid);
-  }
-  return grids;
-}
 
 // --- render ---
 function render(){
@@ -1304,9 +991,9 @@ function render(){
     if(!historyOpen||!settingsOpen){hb.style.display="none";}
     else{
       hb.style.display="block";
-      if(!history.length){hb.innerHTML=`<div>まだ履歴がありません。「今を履歴に残す」をおすと、ここに残ります。</div><div class="history-note">全部消す・はじめに戻す・データを読み込む前にも、自動で残ります。最大10件まで残ります。同じ表は2回残りません。</div>`;}
+      if(!history.length){hb.innerHTML=`<div>まだ履歴がありません。「今を履歴に残す」をおすと、ここに残ります。</div><div class="history-note">全部消す・はじめに戻す・データを読み込む前にも、自動で残ります。最大10件まで残ります。</div>`;}
       else{
-        hb.innerHTML=`<div style="font-weight:800;margin-bottom:4px">前の表に戻したいときは「この表に戻す」をおしてください。今の表は、戻す前に自動で残ります。</div><div class="history-current"><div style="font-weight:800">今の表</div><div class="history-summary">${historySummary(schedule)}</div></div>`+history.map(h=>{const same=JSON.stringify(h.schedule)===JSON.stringify(schedule); return `<div class="history-item"><div><span class="history-meta">${formatHistoryDate(h.savedAt)}${h.label?` ・ ${h.label}`:""}</span>${same?`<span class="history-same">今の表と同じ</span>`:""}</div><div class="history-summary">${historySummary(h.schedule)}</div><div class="history-item-row"><button class="primary" data-restore="${h.id}" ${same?"disabled":""}>この表に戻す</button><button class="danger" data-del="${h.id}">この履歴を消す</button></div></div>`;}).join("")+`<div class="history-note">最大10件まで残ります。同じ表は2回残りません。古いものから自動で消えます。</div>`;
+        hb.innerHTML=`<div style="font-weight:800;margin-bottom:4px">前の表に戻すときは「この状態に戻す」をおしてください。今の表は、戻す前に自動で履歴に残ります。</div>`+history.map(h=>`<div class="history-item"><span class="history-meta">${formatHistoryDate(h.savedAt)}${h.label?` ・ ${h.label}`:""}</span><span class="history-note">${historyCountFor(h.schedule)}人</span><button class="primary" data-restore="${h.id}">この状態に戻す</button><button class="danger" data-del="${h.id}">消す</button></div>`).join("")+`<div class="history-note">最大10件まで残ります。古いものから自動で消えます。</div>`;
         hb.querySelectorAll("[data-restore]").forEach(b=>{b.onclick=()=>restoreHistory(b.getAttribute("data-restore"));});
         hb.querySelectorAll("[data-del]").forEach(b=>{b.onclick=()=>deleteHistory(b.getAttribute("data-del"));});
       }
@@ -1316,13 +1003,11 @@ function render(){
   const moveBtn=document.getElementById("moveBtn"); moveBtn.className="action-btn move-btn move-btn--hero"+(moveState?" move-btn--active":""); moveBtn.disabled=!!insertMode||!!pending;
   document.getElementById("clearBtn").disabled=!!moveState; document.getElementById("resetBtn").disabled=!!moveState;
   // help
-  document.getElementById("helpBox").style.display=helpOpen?"block":"none"; document.getElementById("helpToggle").textContent=`機械浴の画面のつかいかた ${helpOpen?"▲":"▼"}`;
+  document.getElementById("helpBox").style.display=helpOpen?"block":"none"; document.getElementById("helpToggle").textContent=`つかいかた ${helpOpen?"▲":"▼"}`;
   // confirm bar
   const cb=document.getElementById("confirmBar"); if(confirm){cb.style.display="flex"; cb.innerHTML=`<span>${confirm==="clear"?"名前を全部消します。文字の大きさはそのままです。":"表と文字の大きさを、はじめの状態に戻します。"}</span><button class="action-btn danger" id="confirmYes">${confirm==="clear"?"全部消す":"はじめに戻す"}</button><button class="action-btn" id="confirmNo">やめる</button>`; document.getElementById("confirmYes").onclick=()=>{confirm==="clear"?clearAll():resetAll()}; document.getElementById("confirmNo").onclick=()=>{confirm=null; render();};} else cb.style.display="none";
-  // undo bar (2: ×で消した直後に戻す)
-  const ub=document.getElementById("undoBar"); if(ub){if(lastDeleted){ub.style.display="flex"; ub.innerHTML=`<span>「${lastDeleted.row.name}」を消しました</span><button class="undo-bar-btn primary" id="undoRestore">戻す</button><button class="undo-bar-btn" id="undoDismiss">閉じる</button>`; document.getElementById("undoRestore").onclick=()=>undoDelete(); document.getElementById("undoDismiss").onclick=()=>{lastDeleted=null; render();};} else ub.style.display="none";}
   // move banner
-  const mb=document.getElementById("moveBanner"); if(moveState){mb.style.display="flex"; if(moveState.phase==="selectPerson") mb.innerHTML=`<span>移す人を選んでください</span><button class="move-banner-btn cancel" id="mbCancel">やめる</button>`; else if(moveState.phase==="selectDest") mb.innerHTML=`<span>${moveState.personName}さんをどこに移しますか？ 移す先の行をおしてください</span>${moveFullError?`<span class="move-banner-error">${moveFullError}</span>`:""}<button class="move-banner-btn" id="mbReselect">選び直す</button><button class="move-banner-btn cancel" id="mbCancel">やめる</button>`; else mb.innerHTML=`<span>${moveState.personName}さんを ${GROUP_META[moveState.personGroup].title} から ${GROUP_META[moveState.destGroup].title} へ移しますか？</span><button class="move-banner-btn primary" id="mbConfirm">確定</button><button class="move-banner-btn" id="mbReselect">選び直す</button><button class="move-banner-btn cancel" id="mbCancel">やめる</button>`; const c=document.getElementById("mbCancel"); if(c) c.onclick=cancelMove; const r=document.getElementById("mbReselect"); if(r) r.onclick=reselectPerson; const cf=document.getElementById("mbConfirm"); if(cf) cf.onclick=confirmMove; } else mb.style.display="none";
+  const mb=document.getElementById("moveBanner"); if(moveState){mb.style.display="flex"; if(moveState.phase==="selectPerson") mb.innerHTML=`<span>移す人を選んでください</span><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`; else if(moveState.phase==="selectDest") mb.innerHTML=`<span>${moveState.personName}さんをどこに移しますか？ 移す先の行をおしてください。同じ列では空いた枠は上へ詰まります</span>${moveFullError?`<span class="move-banner-error">${moveFullError}</span>`:""}<button class="move-banner-btn" id="mbReselect">選び直す</button><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`; else mb.innerHTML=`<span>${moveState.personName}さんを ${GROUP_META[moveState.personGroup].title} から ${GROUP_META[moveState.destGroup].title} へ移しますか？${moveState.destGroup===moveState.personGroup?"（同じ列では空いた枠は上へ詰まります）":moveState.destWasFilled?`（${moveState.destName}さんの枠に入って、${moveState.destName}さんは下に下がります）`:""}</span><button class="move-banner-btn primary" id="mbConfirm">確定</button><button class="move-banner-btn" id="mbReselect">選び直す</button><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`; const c=document.getElementById("mbCancel"); if(c) c.onclick=cancelMove; const r=document.getElementById("mbReselect"); if(r) r.onclick=reselectPerson; const cf=document.getElementById("mbConfirm"); if(cf) cf.onclick=confirmMove; } else mb.style.display="none";
   // groups
   const left=document.getElementById("leftTables"); const right=document.getElementById("rightTable"); left.innerHTML=""; right.innerHTML="";
   GROUP_KEYS.forEach(key=>{
@@ -1342,8 +1027,8 @@ function render(){
     if(isInsertGroup||isPendingGroup){
       const b=document.createElement("div"); b.className=`insert-banner ${isInsertGroup?"insert-banner--select":"insert-banner--pending"}`;
       if(isPendingGroup) b.style.setProperty("--pending-index",Math.max(0,pendingIndex));
-      if(isInsertGroup){b.innerHTML=`<span>どこに入れますか？ 入れたい位置の行をおしてください</span><button class="insert-banner-btn" id="ibBottom">一番下に入れる</button><button class="insert-banner-btn cancel" id="ibCancel">やめる</button>`; b.querySelector("#ibBottom").onclick=()=>confirmInsertAtBottom(key); b.querySelector("#ibCancel").onclick=cancelInsert;}
-      else {b.innerHTML=`<span>名前を打ったら「確定」</span><button class="insert-banner-btn" id="ibName">確定</button><button class="insert-banner-btn cancel" id="ibCancel">やめて消す</button>`; b.querySelector("#ibName").onclick=()=>confirmPending(); b.querySelector("#ibCancel").onclick=cancelPending;}
+      if(isInsertGroup){b.innerHTML=`<span>どこに入れますか？ 入れたい位置をおしてください</span><button class="insert-banner-btn" id="ibBottom">一番下に入れる</button><button class="insert-banner-btn cancel" id="ibCancel">やめる</button>`; b.querySelector("#ibBottom").onclick=()=>confirmInsertAtBottom(key); b.querySelector("#ibCancel").onclick=cancelInsert;}
+      else {b.innerHTML=`<button class="insert-banner-btn" id="ibName">名前入力</button><button class="insert-banner-btn cancel" id="ibCancel">キャンセル</button>`; b.querySelector("#ibName").onclick=()=>confirmPending(); b.querySelector("#ibCancel").onclick=cancelPending;}
       sec.appendChild(b);
     }
     const rowsDiv=document.createElement("div"); rowsDiv.className="rows";
@@ -1351,15 +1036,15 @@ function render(){
       const isPlaceholder=row.id===placeholderId, isPendingRow=row.id===pendingId, isYellow=isPlaceholder||isPendingRow;
       const showGuide=((isInsertGroup&&!isPlaceholder)||(isPendingGroup&&!isPendingRow))&&insertHover===i;
       const isMovePerson=row.id===movePersonId;
-      const isMoveDest=moveState?.phase==="confirm"&&key===moveState.destGroup&&!moveState.destBottom&&i===moveState.destIndex;
       const isMovePickable=!!moveState&&(moveState.phase==="selectPerson"?!!row.name.trim():moveState.phase==="selectDest"?row.id!==movePersonId:false);
       const isReselectCandidate=moveState?.phase==="selectDest"&&!!row.name.trim()&&key===moveState.personGroup&&row.id!==movePersonId;
+      const isMoveDest=moveState?.phase==="confirm"&&!moveState.destBottom&&moveState.destGroup===key&&moveState.destIndex===i;
       const showMoveGuide=isMoveDestPhase&&!isReselectCandidate&&moveHover?.group===key&&moveHover.index===i&&row.id!==movePersonId;
       const p=pos[i]||"none"; const prevPos=i>0?pos[i-1]||"none":"none"; const groupClass=p==="none"?"":`group-${p}${prevPos!=="none"&&(p==="top"||p==="single")?" group-after":""}`;
       const floorLabel=!row.floor?"":p==="top"||p==="single"?`${row.floor}階`:"";
       const floorClass=!row.floor?"floor-cell--empty":"";
       const floorDisabled=!!insertMode||!!pending||!!moveState;
-      const rowEl=document.createElement("div"); rowEl.className=`row ${drag?.group===key&&drag.index===i?"dragging":""} ${dropIndex===i&&drag?.group===key?"drop-target":""} ${isYellow?"pending-edit insert-placeholder":""} ${showGuide?"insert-guide":""} ${((isInsertGroup&&!isPlaceholder)||(isPendingGroup&&!isPendingRow))?"insert-pickable":""} ${isMovePerson?"move-selected":""} ${isMoveDest?"move-dest":""} ${isMovePickable?"move-pickable":""} ${showMoveGuide?"move-guide":""} ${groupClass}`;
+      const rowEl=document.createElement("div"); rowEl.className=`row ${drag?.group===key&&drag.index===i?"dragging":""} ${dropIndex===i&&drag?.group===key?"drop-target":""} ${isYellow?"pending-edit insert-placeholder":""} ${showGuide?"insert-guide":""} ${((isInsertGroup&&!isPlaceholder)||(isPendingGroup&&!isPendingRow))?"insert-pickable":""} ${isMovePerson?"move-selected":""} ${isMovePickable?"move-pickable":""} ${showMoveGuide?"move-guide":""} ${isMoveDest?"move-dest":""} ${groupClass}`;
       rowEl.draggable=!isInsertGroup&&!pending&&!moveState;
       rowEl.onmousedown=(e)=>{if(isPendingGroup&&!isPendingRow) e.preventDefault(); else if(isPendingRow) pendingBlurGuard=true;};
       rowEl.onclick=(e)=>{if(handleMoveRowClick(key,i,row)) return; if(pending&&pending.group!==key){cancelPending(); return;} if(insertMode&&insertMode.group!==key){cancelInsert(); return;} if(isInsertGroup&&!isPlaceholder) confirmInsertAt(key,i); else if(isPendingGroup&&!isPendingRow) movePendingAt(key,i); else if(isPendingRow&&!(e.target instanceof HTMLInputElement)&&!(e.target instanceof HTMLButtonElement)) nameInputs[row.id]?.focus(); pendingBlurGuard=false;};
@@ -1370,34 +1055,10 @@ function render(){
       rowEl.ondrop=(e)=>{e.preventDefault(); if(drag&&drag.group===key&&drag.index!==i){const rows=[...group.rows]; const [item]=rows.splice(drag.index,1); rows.splice(i,0,item); setSchedule(s=>({...s,groups:{...s.groups,[key]:{...s.groups[key],rows}}}));} drag=null; dropIndex=null; render();};
       rowEl.ondragend=()=>{drag=null; dropIndex=null; render();};
       const floorBtn=document.createElement("button"); floorBtn.className=`floor-cell ${floorClass}`; floorBtn.type="button"; floorBtn.disabled=floorDisabled; floorBtn.textContent=floorLabel||"—"; floorBtn.onmousedown=e=>e.stopPropagation(); floorBtn.onclick=e=>{e.stopPropagation(); if(floorDisabled) return; updateRow(key,i,"floor",row.floor===""?"2":row.floor==="2"?"3":"");};
-      floorBtn.onkeydown=e=>{if(!isArrowKey(e.key)) return; if(moveState) return; e.preventDefault(); const dir=arrowDir(e.key); if(pending){moveMachinePending(dir); return;} if(insertMode){moveMachineInsertPlaceholder(dir); return;} moveMachineFocus(key,i,0,dir);};
       const inner=document.createElement("div"); inner.className="row-inner";
       const nameCell=document.createElement("div"); nameCell.className=`cell name-cell ${groupClass}`;
       const inp=document.createElement("input"); inp.placeholder="名前入力"; inp.value=row.name; inp.readOnly=!!moveState||(isInsertGroup&&!isPlaceholder)||(isPendingGroup&&!isPendingRow)||(pending&&pending.group!==key)||(insertMode&&insertMode.group!==key); nameInputs[row.id]=inp;
       inp.onkeydown=e=>{
-        if(isArrowKey(e.key)){
-          if(e.isComposing||e.keyCode===229) return;
-          if(moveState) return;
-          if(pending){
-            if(isPendingRow){
-              if(e.key==="ArrowLeft"&&!caretAtStart(e.target)) return;
-              if(e.key==="ArrowRight"&&!caretAtEnd(e.target)) return;
-            }
-            e.preventDefault(); moveMachinePending(arrowDir(e.key)); return;
-          }
-          if(insertMode){
-            if(isPlaceholder){
-              if(e.key==="ArrowLeft"&&!caretAtStart(e.target)) return;
-              if(e.key==="ArrowRight"&&!caretAtEnd(e.target)) return;
-            }
-            e.preventDefault(); moveMachineInsertPlaceholder(arrowDir(e.key)); return;
-          }
-          if(e.key==="ArrowLeft"&&!caretAtStart(e.target)) return;
-          if(e.key==="ArrowRight"&&!caretAtEnd(e.target)) return;
-          e.preventDefault();
-          moveMachineFocus(key,i,1,arrowDir(e.key));
-          return;
-        }
         if(e.key==="Enter"){
           if(e.isComposing||e.keyCode===229) return;
           e.preventDefault();
@@ -1426,20 +1087,19 @@ function render(){
       inp.oninput=e=>{row.name=e.target.value; schedule.groups[key].rows[i].name=e.target.value; scheduleSave(); const p2=groupPosFor(schedule.groups[key]); const nc=inp.parentElement; nc.className=`cell name-cell ${p2[i]!=="none"?`group-${p2[i]}${i>0&&p2[i-1]!=="none"&&(p2[i]==="top"||p2[i]==="single")?" group-after":""}`:""}`;};
       nameCell.appendChild(inp);
       const controls=document.createElement("div"); controls.className="controls-cell"; controls.onclick=e=>e.stopPropagation();
-      if(isPendingRow){controls.innerHTML=``;}
-      else {controls.innerHTML=`<span class="row-controls"><button class="mini-btn" type="button">↑</button><button class="mini-btn" type="button">↓</button><button class="mini-btn delete" type="button">×</button></span>`; const btns=controls.querySelectorAll("button"); btns[0].disabled=isInsertGroup||!!pending||!!moveState; btns[0].onclick=()=>moveRow(key,i,-1); btns[1].disabled=isInsertGroup||!!pending||!!moveState; btns[1].onclick=()=>moveRow(key,i,1); btns[2].disabled=isInsertGroup||!!pending||!!moveState; btns[2].onclick=()=>removeRow(key,i);}
+      controls.innerHTML=``; controls.style.display="none";
       inner.appendChild(nameCell); inner.appendChild(controls);
       rowEl.appendChild(floorBtn); rowEl.appendChild(inner);
       rowsDiv.appendChild(rowEl);
     });
     sec.appendChild(rowsDiv);
-    if(isMoveDestPhase||(moveState?.phase==="confirm"&&moveState.destBottom&&moveState.destGroup===key)){const b=document.createElement("button"); b.className="move-bottom-btn"+((moveState?.phase==="confirm"&&moveState.destBottom&&moveState.destGroup===key)?" move-dest":""); b.type="button"; b.textContent="この曜日の一番下に移す"; b.onclick=()=>{if(moveState?.phase==="confirm") return; handleMoveToBottom(key);}; sec.appendChild(b);}
+    const isMoveDestBottom=moveState?.phase==="confirm"&&moveState.destBottom&&moveState.destGroup===key;
+    if(isMoveDestPhase||isMoveDestBottom){const b=document.createElement("button"); b.className="move-bottom-btn"+(isMoveDestBottom?" move-dest-bottom":""); b.type="button"; b.textContent=isMoveDestBottom?"▼ ここ（一番下）に移す":"この曜日の一番下に移す"; b.onclick=()=>{if(isMoveDestBottom) return; handleMoveToBottom(key);}; sec.appendChild(b);}
     if(key==="wedSat") right.appendChild(sec); else left.appendChild(sec);
   });
   if(focusId){setTimeout(()=>{const el=nameInputs[focusId]; if(el) el.focus(); focusId=null;},0);}
   renderDiaper();
   renderGeneral();
-  updatePreviewButtons();
 }
 // toolbar events
 document.getElementById("font-size-all").onchange=e=>{setSchedule(s=>({...s,fontSize:Number(e.target.value)}));};
@@ -1454,13 +1114,9 @@ document.getElementById("excelBtn").onclick=exportExcel;
 document.getElementById("exportDataBtn").onclick=exportData;
 document.getElementById("importDataBtn").onclick=()=>{document.getElementById("importDataFile").click();};
 document.getElementById("importExcelBtn").onclick=()=>{document.getElementById("importExcelFile").click();};
-document.getElementById("importExcelFile").onchange=(e)=>{const f=e.target.files&&e.target.files[0]; if(!f) return; importExcelFile(f,"main"); e.target.value="";};
-document.getElementById("diaperImportExcelBtn").onclick=()=>{document.getElementById("diaperImportExcelFile").click();};
-document.getElementById("diaperImportExcelFile").onchange=(e)=>{const f=e.target.files&&e.target.files[0]; if(!f) return; importExcelFile(f,"diaper"); e.target.value="";};
-document.getElementById("generalImportExcelBtn").onclick=()=>{document.getElementById("generalImportExcelFile").click();};
-document.getElementById("generalImportExcelFile").onchange=(e)=>{const f=e.target.files&&e.target.files[0]; if(!f) return; importExcelFile(f,"general"); e.target.value="";};
+document.getElementById("importExcelFile").onchange=(e)=>{const f=e.target.files&&e.target.files[0]; if(!f) return; importExcelFile(f); e.target.value="";};
 document.getElementById("importDataFile").onchange=(e)=>{const f=e.target.files&&e.target.files[0]; if(!f) return; const reader=new FileReader(); reader.onload=()=>{importDataFromText(String(reader.result||""));}; reader.readAsText(f); e.target.value="";};
-document.getElementById("saveHistoryBtn").onclick=()=>{pushHistory("手動で保存"); dataMessage="履歴に残しました"; render();};
+document.getElementById("saveHistoryBtn").onclick=()=>{pushHistory("手動で残した状態"); dataMessage="履歴に残しました"; render();};
 document.getElementById("historyToggleBtn").onclick=toggleHistory;
 document.getElementById("settingsToggle").onclick=toggleSettings;
 document.getElementById("moveBtn").onclick=toggleMove;
@@ -1468,60 +1124,10 @@ document.getElementById("helpToggle").onclick=()=>{helpOpen=!helpOpen; render();
 document.getElementById("tabMainBtn").onclick=()=>switchPage("main");
 document.getElementById("tabDiaperBtn").onclick=()=>switchPage("diaper");
 document.getElementById("tabGeneralBtn").onclick=()=>switchPage("general");
-let printCleanupTimer=null;
-function doPrint(size){
-  const isA5=size==="a5";
-  const pageStyle=document.getElementById("printPageStyle");
-  document.documentElement.classList.remove("print-a4","print-a5");
-  document.documentElement.classList.add(isA5?"print-a5":"print-a4");
-  if(pageStyle) pageStyle.textContent=`@page{size:${isA5?"A5":"A4"} landscape;margin:6mm}`;
-  const cleanup=()=>{document.documentElement.classList.remove("print-a4","print-a5"); if(pageStyle) pageStyle.textContent="@page{size:A4 landscape;margin:6mm}";};
-  window.addEventListener("afterprint",cleanup,{once:true});
-  clearTimeout(printCleanupTimer);
-  printCleanupTimer=setTimeout(cleanup,8000);
-  window.print();
-}
-function toggleMore(panelId,btnId){const p=document.getElementById(panelId); const b=document.getElementById(btnId); if(!p||!b) return; const open=p.classList.toggle("open"); b.textContent=open?"その他・説明 △":"その他・説明 ▽"; b.setAttribute("aria-expanded",open?"true":"false");}
-document.getElementById("generalPrintBtn").onclick=()=>doPrint("a4");
-document.getElementById("generalPrintA5Btn").onclick=()=>doPrint("a5");
-document.getElementById("generalMoreBtn").onclick=()=>toggleMore("generalMorePanel","generalMoreBtn");
-document.getElementById("machinePrintA4Btn").onclick=()=>doPrint("a4");
-function updatePreviewButtons(){const map={machine:["a4","a5"],diaper:["a4"],general:["a4","a5"]}; for(const page in map){for(const sz of map[page]){const btn=document.getElementById(page+"Preview"+(sz==="a4"?"A4":"A5")+"Btn"); const st=document.getElementById(page+"Preview"+(sz==="a4"?"A4":"A5")+"State"); const on=previewState[page]===sz; if(btn) btn.classList.toggle("preview-on",on); if(st){st.textContent=on?"オン":"オフ"; st.classList.toggle("on",on); st.classList.toggle("off",!on);}}}} 
-function togglePrintPreview(page,size){if(previewState[page]===size){closePrintPreview(page);}else{buildPrintPreview(page,size);}}
-function closeAllPreviews(){["machine","diaper","general"].forEach(p=>{const box=document.getElementById(p+"PreviewBox"); if(box) box.classList.remove("open"); const paper=document.getElementById(p+"PreviewPaper"); if(paper) paper.innerHTML=""; previewState[p]=null;}); updatePreviewButtons();}
-function closeAllCollapsibles(){[["machineMorePanel","machineMoreBtn"],["diaperMorePanel","diaperMoreBtn"],["generalMorePanel","generalMoreBtn"]].forEach(([pid,bid])=>{const p=document.getElementById(pid); const b=document.getElementById(bid); if(p) p.classList.remove("open"); if(b){b.textContent="その他・説明 ▽"; b.setAttribute("aria-expanded","false");}});}
-function resetForSwitch(){helpOpen=false; closeAllPreviews(); closeAllCollapsibles(); if(insertMode){const {group,placeholderId}=insertMode; insertMode=null; insertHover=null; const g=schedule.groups[group]; if(g&&placeholderId){const row=g.rows.find(r=>r.id===placeholderId); if(!row||!row.name.trim()) g.rows=g.rows.filter(r=>r.id!==placeholderId);}} if(pending){pendingBlurGuard=false; const {group,placeholderId}=pending; pending=null; const g=schedule.groups[group]; if(g){const row=g.rows.find(r=>r.id===placeholderId); if(!row||!row.name.trim()) g.rows=g.rows.filter(r=>r.id!==placeholderId);}} if(generalInsertMode){generalInsertMode=null;} if(generalPending){const {sheet,column,index}=generalPending; generalPending=null; const list=generalGetColumnList(sheet,column); if(index>=0&&index<list.length){const cell=list[index]; if(!cell||!String(cell.name||"").trim()){list.splice(index,1); generalSetColumnList(sheet,column,list);}}} focusId=null; moveState=null; moveHover=null; generalMoveState=null; scheduleSave();}
-function buildPrintPreview(page,size){
-  const srcId=page==="machine"?"sheet":page==="diaper"?"diaperSheet":"generalDouble";
-  const src=document.getElementById(srcId); if(!src) return;
-  const box=document.getElementById(page+"PreviewBox"); const paper=document.getElementById(page+"PreviewPaper"); const label=document.getElementById(page+"PreviewLabel");
-  if(!box||!paper||!label) return;
-  const isA5=size==="a5";
-  const clone=src.cloneNode(true); clone.removeAttribute("id"); clone.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
-  clone.querySelectorAll("input").forEach(el=>{const sp=document.createElement("span"); sp.className="preview-text"; const v=(el.value||"").trim(); sp.textContent=v==="—"?"":v; if(el.classList.contains("general-name-input")||el.closest(".name-cell")) sp.style.fontWeight="800"; el.replaceWith(sp);});
-  clone.querySelectorAll("select").forEach(el=>{const sp=document.createElement("span"); sp.className="preview-text"; const opt=el.options[el.selectedIndex]; const v=opt?opt.textContent:""; sp.textContent=v==="—"?"":v; el.replaceWith(sp);});
-  clone.querySelectorAll("button.floor-cell,button.general-floor-btn").forEach(el=>{const sp=document.createElement("span"); sp.className="preview-text"; const v=(el.textContent||"").trim(); sp.textContent=v==="—"?"":v; sp.style.fontWeight="900"; el.replaceWith(sp);});
-  clone.querySelectorAll("button").forEach(el=>el.remove());
-  clone.querySelectorAll(".row-controls,.add-row,.controls-cell,.insert-banner,.move-bottom-btn,.general-move-btn,.general-insert-banner,.general-pending-actions,.fold").forEach(el=>el.remove());
-  clone.querySelectorAll("[data-general-pending]").forEach(el=>el.removeAttribute("data-general-pending"));
-  paper.innerHTML=""; paper.appendChild(clone);
-  if(isA5){clone.style.zoom="0.685"; label.textContent="A5横（210×148mm）のイメージです。A4の表を0.685倍に縮めて1枚に収めています。";} else {clone.style.zoom="1"; label.textContent=page==="diaper"?"A4横（297×210mm）のイメージです。":"A4横（297×210mm）のイメージです。";}
-  previewState[page]=size; box.classList.add("open"); updatePreviewButtons(); box.scrollIntoView({behavior:"smooth",block:"nearest"});
-}
-function closePrintPreview(page){const box=document.getElementById(page+"PreviewBox"); if(box) box.classList.remove("open"); const paper=document.getElementById(page+"PreviewPaper"); if(paper) paper.innerHTML=""; previewState[page]=null; updatePreviewButtons();}
-document.getElementById("machinePreviewA4Btn").onclick=()=>togglePrintPreview("machine","a4");
-document.getElementById("machinePreviewA5Btn").onclick=()=>togglePrintPreview("machine","a5");
-
-document.getElementById("diaperPreviewA4Btn").onclick=()=>togglePrintPreview("diaper","a4");
-
-document.getElementById("generalPreviewA4Btn").onclick=()=>togglePrintPreview("general","a4");
-document.getElementById("generalPreviewA5Btn").onclick=()=>togglePrintPreview("general","a5");
-
-document.getElementById("machinePrintA5Btn").onclick=()=>doPrint("a5");
-document.getElementById("machineMoreBtn").onclick=()=>toggleMore("machineMorePanel","machineMoreBtn");
+document.getElementById("generalMoveBtn").onclick=toggleGeneralMove;
+  document.getElementById("generalPrintBtn").onclick=()=>{window.print();};
 document.getElementById("generalExcelBtn").onclick=exportGeneralExcel;
-document.getElementById("generalMoveBtn").onclick=()=>toggleGeneralMove();
-  document.getElementById("generalAddPersonMonThu").onclick=()=>generalStartInsert("monThu");
+document.getElementById("generalAddPersonMonThu").onclick=()=>generalStartInsert("monThu");
 document.getElementById("generalAddPersonTueFri").onclick=()=>generalStartInsert("tueFri");
 document.getElementById("generalBulkExportBtn").onclick=()=>exportData();
 document.getElementById("generalBulkImportBtn").onclick=()=>document.getElementById("generalBulkImportFile").click();
@@ -1530,11 +1136,9 @@ document.getElementById("diaperBulkExportBtn").onclick=()=>exportData();
 document.getElementById("diaperBulkImportBtn").onclick=()=>document.getElementById("diaperBulkImportFile").click();
 document.getElementById("diaperBulkImportFile").onchange=e=>{const f=e.target.files&&e.target.files[0]; if(f){const rd=new FileReader(); rd.onload=()=>importDataFromText(rd.result); rd.readAsText(f);} e.target.value="";};
 document.querySelectorAll(".diaper-week-tab").forEach(b=>{b.onclick=()=>switchDiaperGroup(b.getAttribute("data-diaper-group"));});
-document.getElementById("diaperPrintBtn").onclick=()=>doPrint("a4");
-document.getElementById("diaperMoreBtn").onclick=()=>toggleMore("diaperMorePanel","diaperMoreBtn");
+document.getElementById("diaperPrintBtn").onclick=()=>{window.print();};
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
-<div class="version-label">v2026-12-02 最新版（履歴を整理）</div>
 </body>
 </html>
