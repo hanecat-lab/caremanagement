@@ -1,4 +1,4 @@
-<!-- VERSION: v2026-12-02 最新版（パット選択＋自由記入） -->
+<!-- VERSION: v2026-12-02 最新版（履歴を整理） -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -99,7 +99,7 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .help-box{margin-top:10px;padding:12px 14px;border-radius:8px;background:var(--accent-soft);color:#24394e;font-size:15px;line-height:1.8}
 .help-box strong{color:var(--accent)}
 .history-box{margin-top:10px;padding:12px 14px;border-radius:8px;background:#fff8e6;color:#24394e;font-size:14px;line-height:1.7;border:1px solid #ecd9a8}
-.history-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0;border-bottom:1px dashed #e3d3a3}
+.history-item{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-bottom:1px dashed #e3d3a3}.history-current{margin:6px 0 2px;padding:8px 10px;background:#fff;border:1px solid #ecd9a8;border-radius:6px}.history-summary{color:#24394e;font-size:13px;line-height:1.6}.history-same{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#e3f2e7;color:#2e7d4f;font-size:12px;font-weight:800}.history-item-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.history-item button:disabled{opacity:.45}
 .history-item:last-child{border-bottom:0}
 .history-meta{font-weight:700}
 .history-note{color:var(--muted);font-size:13px}
@@ -479,6 +479,8 @@ const blankRows=()=>Array.from({length:16},()=>({id:uid(),name:"",floor:""}));
 const GENERAL_KEYS=["monThu","tueFri"];
 const blankGeneralRows=()=>Array.from({length:12},()=>({id:uid(),leftName:"",leftFloor:"",rightName:"",rightFloor:""}));
 const normalizeGeneralFloor=v=>{const s=String(v||"").trim(); if(s==="2階"||s==="2") return "2"; if(s==="3階"||s==="3") return "3"; return "";};
+const DIAPER_PADS=["","白２回","白４回","ミドリ","グレー","青","特多","１０回","１２回"];
+const DIAPER_PAD_FREE="自由記入";
 function defaultSchedule(){return {fontSize:17,nameFontSize:17,diapers:{},general:{monThu:{rows:blankGeneralRows()},tueFri:{rows:blankGeneralRows()}},groups:{monThu:{rows:blankRows()},tueFri:{rows:blankRows()},wedSat:{rows:blankRows()}}}}
 function normalize(v){const base=defaultSchedule(); if(!v||typeof v!=="object") return base; const s=v; const groups={...base.groups}; GROUP_KEYS.forEach(k=>{const g=s.groups?.[k]; if(g){groups[k]={rows:Array.isArray(g.rows)&&g.rows.length?g.rows.map(r=>{const raw=String(r?.floor||""); const floor=raw==="2階"||raw==="2"?"2":raw==="3階"||raw==="3"?"3":""; return {id:String(r?.id||uid()),name:String(r?.name||""),floor}}):blankRows()}}}); const diapers={}; if(s.diapers&&typeof s.diapers==="object"){Object.keys(s.diapers).forEach(id=>{const d=s.diapers[id]||{}; const sizeRaw=String(d.size||""); const size=(sizeRaw==="S"||sizeRaw==="M"||sizeRaw==="L"||sizeRaw==="リハパン")?sizeRaw:""; const padRaw=String(d.pad||""); const padFreeRaw=String(d.padFree||""); let padSelect; if(d.padSelect===undefined||d.padSelect===null){if(padRaw==="") padSelect=""; else if(DIAPER_PADS.includes(padRaw)) padSelect=padRaw; else padSelect=DIAPER_PAD_FREE;} else {padSelect=String(d.padSelect); if(padSelect!==DIAPER_PAD_FREE&&!DIAPER_PADS.includes(padSelect)){if(padRaw==="") padSelect=""; else if(DIAPER_PADS.includes(padRaw)) padSelect=padRaw; else padSelect=DIAPER_PAD_FREE;}} let padFree=padFreeRaw; if(!padFree&&padSelect===DIAPER_PAD_FREE&&padRaw&&!DIAPER_PADS.includes(padRaw)) padFree=padRaw; let pad=padRaw; if(padSelect===DIAPER_PAD_FREE) pad=padFree; else if(DIAPER_PADS.includes(padSelect)) pad=padSelect; else pad=""; diapers[String(id)]={size,pad,padFree,padSelect};});} const general={}; GENERAL_KEYS.forEach(k=>{const g=s.general&&s.general[k]; if(g&&Array.isArray(g.rows)&&g.rows.length){general[k]={rows:g.rows.map(r=>({id:String(r?.id||uid()),leftName:String(r?.leftName||""),leftFloor:normalizeGeneralFloor(r?.leftFloor),rightName:String(r?.rightName||""),rightFloor:normalizeGeneralFloor(r?.rightFloor)}))};} else {general[k]={rows:blankGeneralRows()};}}); return {fontSize:typeof s.fontSize==="number"&&s.fontSize>=12&&s.fontSize<=24?s.fontSize:17,nameFontSize:typeof s.nameFontSize==="number"&&s.nameFontSize>=12&&s.nameFontSize<=35?s.nameFontSize:17,diapers,general,groups};}
 // --- XLSX builder (same as Ui 16) ---
@@ -522,10 +524,11 @@ try{const raw=localStorage.getItem("kikaiboku-schedule-v1"); if(raw) schedule=no
 let saveState="saved", confirm=null, helpOpen=false, drag=null, dropIndex=null, insertMode=null, pending=null, insertHover=null, focusId=null, moveState=null, moveHover=null, moveFullError=null, exportMessage=null, lastDeleted=null;
 let history=[], historyOpen=false, dataMessage=null, settingsOpen=false;
 function toggleSettings(){settingsOpen=!settingsOpen; render();}
-try{const rawH=localStorage.getItem("kikaiboku-history-v1"); if(rawH){const parsedH=JSON.parse(rawH); if(Array.isArray(parsedH)) history=parsedH.filter(h=>h&&h.id&&h.savedAt&&h.schedule).map(h=>({id:String(h.id),savedAt:String(h.savedAt),label:String(h.label||""),schedule:normalize(h.schedule)}));}}catch(e){history=[];}
+try{const rawH=localStorage.getItem("kikaiboku-history-v1"); if(rawH){const parsedH=JSON.parse(rawH); if(Array.isArray(parsedH)) {const loaded=parsedH.filter(h=>h&&h.id&&h.savedAt&&h.schedule).map(h=>({id:String(h.id),savedAt:String(h.savedAt),label:String(h.label||"").replace("前の状態","前の表").replace("戻す前の状態","戻す前の今の表").replace("手動で残した状態","手動で保存"),schedule:normalize(h.schedule)})); history=[]; loaded.forEach(h=>{if(!history.length || JSON.stringify(history[history.length-1].schedule)!==JSON.stringify(h.schedule)) history.push(h);}); history=history.slice(0,10);}}}catch(e){history=[];}
 function historyCountFor(sched){try{return GROUP_KEYS.reduce((n,k)=>n+sched.groups[k].rows.filter(r=>r.name.trim()).length,0)}catch(e){return 0}}
 function saveHistoryToStorage(){try{localStorage.setItem("kikaiboku-history-v1",JSON.stringify(history))}catch(e){}}
-function pushHistory(label){const entry={id:uid(),savedAt:new Date().toISOString(),label:label||"",schedule:JSON.parse(JSON.stringify(schedule))}; history.unshift(entry); history=history.slice(0,10); saveHistoryToStorage(); return entry;}
+function historySummary(sched){try{const parts=GROUP_KEYS.map(k=>{const rows=(sched.groups[k].rows||[]).filter(r=>r.name.trim()); const names=rows.slice(0,2).map(r=>r.name).join("、"); const more=rows.length>2?` ほか${rows.length-2}人`:""; return `${GROUP_META[k].title} ${rows.length}人${names?`（${names}${more}）`:""}`;}); const gParts=GENERAL_KEYS.map(k=>{const rows=sched.general&&sched.general[k] ? sched.general[k].rows||[] : []; const n=rows.filter(r=>(r.leftName||"").trim()||(r.rightName||"").trim()).length; return `一般浴 ${GROUP_META[k].title} ${n}人`;}); return parts.join(" ・ ")+" ・ "+gParts.join(" ・ ");}catch(e){return "";}}
+function pushHistory(label){const snap=JSON.parse(JSON.stringify(schedule)); const snapStr=JSON.stringify(snap); if(history.length && JSON.stringify(history[0].schedule)===snapStr) return history[0]; const entry={id:uid(),savedAt:new Date().toISOString(),label:label||"",schedule:snap}; history.unshift(entry); history=history.slice(0,10); saveHistoryToStorage(); return entry;}
 function formatHistoryDate(iso){try{const d=new Date(iso); return `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`}catch(e){return "";}}
 let pendingBlurGuard=false, saveTimer=null, firstSave=true;
 const nameInputs={};
@@ -587,10 +590,10 @@ function reselectGeneralPerson(){generalMoveState={phase:"selectPerson"}; render
 function handleGeneralMoveCellClick(sheet,column,index){if(!generalMoveState) return false; const g=schedule.general[sheet]; if(!g||!g.rows[index]) return true; const row=g.rows[index]; const name=column==="left"?row.leftName:row.rightName; const floor=column==="left"?row.leftFloor:row.rightFloor; if(generalMoveState.phase==="selectPerson"){if(!String(name||"").trim()) return true; generalMoveState={phase:"selectDest",personSheet:sheet,personColumn:column,personIndex:index,personName:String(name).trim(),personFloor:floor||""}; render(); return true;} if(generalMoveState.phase==="selectDest"){if(sheet===generalMoveState.personSheet&&column===generalMoveState.personColumn&&index===generalMoveState.personIndex) return true; if(sheet===generalMoveState.personSheet&&column===generalMoveState.personColumn&&String(name||"").trim()){generalMoveState={phase:"selectDest",personSheet:sheet,personColumn:column,personIndex:index,personName:String(name).trim(),personFloor:floor||""}; render(); return true;} generalMoveState={phase:"confirm",personSheet:generalMoveState.personSheet,personColumn:generalMoveState.personColumn,personIndex:generalMoveState.personIndex,personName:generalMoveState.personName,personFloor:generalMoveState.personFloor,destSheet:sheet,destColumn:column,destIndex:index,destBottom:false}; render(); return true;} return true;}
 function handleGeneralMoveToBottom(sheet,column){if(!generalMoveState||generalMoveState.phase!=="selectDest") return; generalMoveState={phase:"confirm",personSheet:generalMoveState.personSheet,personColumn:generalMoveState.personColumn,personIndex:generalMoveState.personIndex,personName:generalMoveState.personName,personFloor:generalMoveState.personFloor,destSheet:sheet,destColumn:column,destIndex:-1,destBottom:true}; render();}
 function confirmGeneralMove(){if(!generalMoveState||generalMoveState.phase!=="confirm") return; const {personSheet,personColumn,personIndex,destSheet,destColumn,destIndex,destBottom}=generalMoveState; const savedState={...generalMoveState}; generalMoveState=null; if(personSheet===destSheet&&personColumn===destColumn){const list=generalGetColumnList(personSheet,personColumn); if(personIndex<0||personIndex>=list.length){render(); return;} const [person]=list.splice(personIndex,1); let insertAt; if(destBottom){let last=-1; list.forEach((c,i)=>{if(c.name.trim()) last=i;}); insertAt=last+1;} else {if(destIndex===personIndex||destIndex===personIndex+1){render(); return;} insertAt=destIndex>personIndex?destIndex-1:destIndex;} insertAt=Math.max(0,Math.min(insertAt,list.length)); list.splice(insertAt,0,person); generalSetColumnList(personSheet,personColumn,list); return;} const srcList=generalGetColumnList(personSheet,personColumn); const dstList=generalGetColumnList(destSheet,destColumn); if(personIndex<0||personIndex>=srcList.length){render(); return;} const [person]=srcList.splice(personIndex,1); let insertAt; if(destBottom){let last=-1; dstList.forEach((c,i)=>{if(c.name.trim()) last=i;}); insertAt=last+1;} else insertAt=destIndex; insertAt=Math.max(0,Math.min(insertAt,dstList.length)); dstList.splice(insertAt,0,person); generalSetColumnListSilent(personSheet,personColumn,srcList); generalSetColumnListSilent(destSheet,destColumn,dstList); scheduleSave(); render();}
-function clearAll(){pushHistory("全部消す前の状態"); lastDeleted=null; generalMoveState=null; insertMode=null; pending=null; insertHover=null; setSchedule(s=>({...s,diapers:{},groups:Object.fromEntries(GROUP_KEYS.map(k=>[k,{rows:s.groups[k].rows.map(r=>({...r,name:"",floor:""}))}]))})); confirm=null; render();}
-function resetAll(){pushHistory("はじめに戻す前の状態"); lastDeleted=null; generalMoveState=null; insertMode=null; pending=null; insertHover=null; schedule=defaultSchedule(); firstSave=false; scheduleSave(); confirm=null; render();}
+function clearAll(){pushHistory("全部消す前の表"); lastDeleted=null; generalMoveState=null; insertMode=null; pending=null; insertHover=null; setSchedule(s=>({...s,diapers:{},groups:Object.fromEntries(GROUP_KEYS.map(k=>[k,{rows:s.groups[k].rows.map(r=>({...r,name:"",floor:""}))}]))})); confirm=null; render();}
+function resetAll(){pushHistory("はじめに戻す前の表"); lastDeleted=null; generalMoveState=null; insertMode=null; pending=null; insertHover=null; schedule=defaultSchedule(); firstSave=false; scheduleSave(); confirm=null; render();}
 function exportData(){try{const payload={app:"kikaiboku",version:1,savedAt:new Date().toISOString(),schedule:JSON.parse(JSON.stringify(schedule))}; const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="機械浴_曜日別利用者表_データ.json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); dataMessage="データを出しました";}catch(e){dataMessage="データを出せませんでした";} render();}
-function importDataFromText(text){try{const parsed=JSON.parse(text); const rawSched=parsed&&parsed.schedule?parsed.schedule:parsed; if(!rawSched||typeof rawSched!=="object"||!rawSched.groups) throw new Error("bad"); const next=normalize(rawSched); pushHistory("読み込み前の状態"); schedule=next; firstSave=false; scheduleSave(); dataMessage="データを読み込みました";}catch(e){dataMessage="読み込めませんでした。データを出したときのファイルを選んでください";} render();}
+function importDataFromText(text){try{const parsed=JSON.parse(text); const rawSched=parsed&&parsed.schedule?parsed.schedule:parsed; if(!rawSched||typeof rawSched!=="object"||!rawSched.groups) throw new Error("bad"); const next=normalize(rawSched); pushHistory("読み込み前の表"); schedule=next; firstSave=false; scheduleSave(); dataMessage="データを読み込みました";}catch(e){dataMessage="読み込めませんでした。データを出したときのファイルを選んでください";} render();}
 
 function colLettersToNum(letters){let n=0; for(let i=0;i<letters.length;i++){n=n*26+(letters.charCodeAt(i)-64);} return n;}
 function cellRefToPos(ref){const m=/^([A-Z]+)(\d+)$/.exec(ref||""); if(!m) return null; return {col:colLettersToNum(m[1]), row:parseInt(m[2],10)};}
@@ -631,7 +634,7 @@ async function importExcelFile(file,sourcePage){
       for(const k of foundKeys){if(result[k]&&result[k].length){machineResult[k]=result[k]; if(!machineFound.includes(k)) machineFound.push(k); anyFound=true;}}
     }
     if(!anyFound){setMsg("月・木・火・金・水・土の見出しが見つかりませんでした。見出しの下に名前がある表を選んでください"); render(); return;}
-    pushHistory("読み込み前の状態");
+    pushHistory("読み込み前の表");
     let counts=[];
     let nextGroups={...schedule.groups};
     for(const key of GROUP_KEYS){
@@ -675,7 +678,7 @@ async function importExcelFile(file,sourcePage){
   }catch(e){setMsg("エクセルから読み込めませんでした。エクセルで開いて .xlsx か .csv で保存し直して、もう一度選んでください"); render();}
 }
 
-function restoreHistory(id){const entry=history.find(h=>h.id===id); if(!entry) return; pushHistory("戻す前の状態"); schedule=JSON.parse(JSON.stringify(entry.schedule)); firstSave=false; scheduleSave(); dataMessage="履歴に戻しました"; render();}
+function restoreHistory(id){const entry=history.find(h=>h.id===id); if(!entry) return; if(JSON.stringify(entry.schedule)===JSON.stringify(schedule)) return; pushHistory("戻す前の今の表"); schedule=JSON.parse(JSON.stringify(entry.schedule)); firstSave=false; scheduleSave(); dataMessage="履歴に戻しました"; render();}
 function deleteHistory(id){history=history.filter(h=>h.id!==id); saveHistoryToStorage(); dataMessage="履歴を消しました"; render();}
 function toggleHistory(){historyOpen=!historyOpen; render();}
 function exportExcel(){try{const bytes=buildXlsx(schedule); const blob=new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="機械浴_曜日別利用者表.xlsx"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); exportMessage="エクセルで出しました";}catch(e){exportMessage="エクセルで出せませんでした";} render();}
@@ -683,8 +686,6 @@ function setPending(v){pending=v}
 
 // --- オムツ表 ---
 const DIAPER_SIZES=["","S","M","L","リハパン"];
-const DIAPER_PADS=["","白２回","白４回","ミドリ","グレー","青","特多","１０回","１２回"];
-const DIAPER_PAD_FREE="自由記入";
 function getDiaper(id){const d=schedule.diapers&&schedule.diapers[id]; if(!d) return {size:"",pad:"",padFree:"",padSelect:""}; const sizeRaw=String(d.size||""); const size=(sizeRaw==="S"||sizeRaw==="M"||sizeRaw==="L"||sizeRaw==="リハパン")?sizeRaw:""; const padRaw=String(d.pad||""); const padFreeRaw=String(d.padFree||""); let padSelect; if(d.padSelect===undefined||d.padSelect===null){if(padRaw==="") padSelect=""; else if(DIAPER_PADS.includes(padRaw)) padSelect=padRaw; else padSelect=DIAPER_PAD_FREE;} else {padSelect=String(d.padSelect); if(padSelect!==DIAPER_PAD_FREE&&!DIAPER_PADS.includes(padSelect)){if(padRaw==="") padSelect=""; else if(DIAPER_PADS.includes(padRaw)) padSelect=padRaw; else padSelect=DIAPER_PAD_FREE;}} let padFree=padFreeRaw; if(!padFree&&padSelect===DIAPER_PAD_FREE&&padRaw&&!DIAPER_PADS.includes(padRaw)) padFree=padRaw; let pad=padRaw; if(padSelect===DIAPER_PAD_FREE) pad=padFree; else if(DIAPER_PADS.includes(padSelect)) pad=padSelect; else pad=""; return {size,pad,padFree,padSelect};}
 function setDiaper(id,field,value){if(!schedule.diapers) schedule.diapers={}; const cur=getDiaper(id); let next={...cur}; if(field==="padSelect"){const v=String(value||""); if(v===DIAPER_PAD_FREE){next.padSelect=DIAPER_PAD_FREE; next.pad=cur.padFree;} else {next.padSelect=v; next.pad=v;}} else if(field==="padFree"){const v=String(value||""); next.padFree=v; next.pad=v; next.padSelect=DIAPER_PAD_FREE;} else if(field==="pad"){const v=String(value||""); if(DIAPER_PADS.includes(v)){next.pad=v; next.padSelect=v;} else if(v===""){next.pad=""; next.padSelect="";} else {next.pad=v; next.padFree=v; next.padSelect=DIAPER_PAD_FREE;}} else {next[field]=value;} schedule.diapers[id]=next; scheduleSave();}
 function switchPage(page){resetForSwitch(); currentPage=page; render();}
@@ -1303,9 +1304,9 @@ function render(){
     if(!historyOpen||!settingsOpen){hb.style.display="none";}
     else{
       hb.style.display="block";
-      if(!history.length){hb.innerHTML=`<div>まだ履歴がありません。「今を履歴に残す」をおすと、ここに残ります。</div><div class="history-note">全部消す・はじめに戻す・データを読み込む前にも、自動で残ります。最大10件まで残ります。</div>`;}
+      if(!history.length){hb.innerHTML=`<div>まだ履歴がありません。「今を履歴に残す」をおすと、ここに残ります。</div><div class="history-note">全部消す・はじめに戻す・データを読み込む前にも、自動で残ります。最大10件まで残ります。同じ表は2回残りません。</div>`;}
       else{
-        hb.innerHTML=`<div style="font-weight:800;margin-bottom:4px">前の表に戻すときは「この状態に戻す」をおしてください。今の表は、戻す前に自動で履歴に残ります。</div>`+history.map(h=>`<div class="history-item"><span class="history-meta">${formatHistoryDate(h.savedAt)}${h.label?` ・ ${h.label}`:""}</span><span class="history-note">${historyCountFor(h.schedule)}人</span><button class="primary" data-restore="${h.id}">この状態に戻す</button><button class="danger" data-del="${h.id}">消す</button></div>`).join("")+`<div class="history-note">最大10件まで残ります。古いものから自動で消えます。</div>`;
+        hb.innerHTML=`<div style="font-weight:800;margin-bottom:4px">前の表に戻したいときは「この表に戻す」をおしてください。今の表は、戻す前に自動で残ります。</div><div class="history-current"><div style="font-weight:800">今の表</div><div class="history-summary">${historySummary(schedule)}</div></div>`+history.map(h=>{const same=JSON.stringify(h.schedule)===JSON.stringify(schedule); return `<div class="history-item"><div><span class="history-meta">${formatHistoryDate(h.savedAt)}${h.label?` ・ ${h.label}`:""}</span>${same?`<span class="history-same">今の表と同じ</span>`:""}</div><div class="history-summary">${historySummary(h.schedule)}</div><div class="history-item-row"><button class="primary" data-restore="${h.id}" ${same?"disabled":""}>この表に戻す</button><button class="danger" data-del="${h.id}">この履歴を消す</button></div></div>`;}).join("")+`<div class="history-note">最大10件まで残ります。同じ表は2回残りません。古いものから自動で消えます。</div>`;
         hb.querySelectorAll("[data-restore]").forEach(b=>{b.onclick=()=>restoreHistory(b.getAttribute("data-restore"));});
         hb.querySelectorAll("[data-del]").forEach(b=>{b.onclick=()=>deleteHistory(b.getAttribute("data-del"));});
       }
@@ -1459,7 +1460,7 @@ document.getElementById("diaperImportExcelFile").onchange=(e)=>{const f=e.target
 document.getElementById("generalImportExcelBtn").onclick=()=>{document.getElementById("generalImportExcelFile").click();};
 document.getElementById("generalImportExcelFile").onchange=(e)=>{const f=e.target.files&&e.target.files[0]; if(!f) return; importExcelFile(f,"general"); e.target.value="";};
 document.getElementById("importDataFile").onchange=(e)=>{const f=e.target.files&&e.target.files[0]; if(!f) return; const reader=new FileReader(); reader.onload=()=>{importDataFromText(String(reader.result||""));}; reader.readAsText(f); e.target.value="";};
-document.getElementById("saveHistoryBtn").onclick=()=>{pushHistory("手動で残した状態"); dataMessage="履歴に残しました"; render();};
+document.getElementById("saveHistoryBtn").onclick=()=>{pushHistory("手動で保存"); dataMessage="履歴に残しました"; render();};
 document.getElementById("historyToggleBtn").onclick=toggleHistory;
 document.getElementById("settingsToggle").onclick=toggleSettings;
 document.getElementById("moveBtn").onclick=toggleMove;
@@ -1534,6 +1535,6 @@ document.getElementById("diaperMoreBtn").onclick=()=>toggleMore("diaperMorePanel
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
-<div class="version-label">v2026-12-02 最新版（パット選択＋自由記入）</div>
+<div class="version-label">v2026-12-02 最新版（履歴を整理）</div>
 </body>
 </html>
