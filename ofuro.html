@@ -22,7 +22,7 @@
 </style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>機械浴 曜日別 名前の表・オムツ表・一般浴 v2026.12.02-10</title>
+<title>機械浴 曜日別 名前の表・オムツ表・一般浴 v2026.12.02-11</title>
 <style>
 :root{--surface:#eef2f5;--paper:#fff;--ink:#17233a;--muted:#607083;--line:#9aaabb;--accent:#27689f;--accent-soft:#e7f0f7;--header:#dbe4ec;--danger:#a53f3f}
 *{box-sizing:border-box}
@@ -337,6 +337,21 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 
 /* --- A4プレビュー --- */
 .a4-preview-overlay{position:fixed;inset:0;background:rgba(10,20,35,.55);z-index:200;display:none;align-items:center;justify-content:center;padding:12px}
+  /* --- エクセル読み込み 確認 --- */
+  .import-preview-overlay{position:fixed;inset:0;background:rgba(10,20,35,.55);z-index:300;display:none;align-items:center;justify-content:center;padding:12px}
+  .import-preview-overlay.open{display:flex}
+  .import-preview-panel{background:#fff;width:min(760px,100%);max-height:94vh;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.35)}
+  .import-preview-header{padding:14px 16px;border-bottom:1px solid #d0d8e0;font-weight:900;font-size:16px}
+  .import-preview-note{padding:10px 16px;font-size:13px;font-weight:700;color:#33465c;background:#fff8d6}
+  .import-preview-scroll{overflow:auto;padding:14px 16px;flex:1;min-height:0}
+  .import-preview-actions{display:flex;justify-content:flex-end;gap:10px;padding:12px 16px;border-top:1px solid #d0d8e0;background:#f7f9fb}
+  .import-preview-section{margin-bottom:14px}
+  .import-preview-section h3{margin:0 0 6px;font-size:14px}
+  .import-preview-item{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14px;cursor:pointer}
+  .import-preview-item input{margin-top:3px;transform:scale(1.25)}
+  .import-preview-unmatched{margin-top:8px;padding:8px 10px;background:#fff1f1;border:1px solid #f0c0c0;border-radius:8px;font-size:13px}
+  .import-preview-skip{font-size:13px;color:#5a6b7d;margin:4px 0 4px 26px}
+
 .a4-preview-overlay.open{display:flex}
 .a4-preview-panel{background:#e8edf2;width:min(1180px,100%);max-height:94vh;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.35)}
 .a4-preview-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-bottom:1px solid #d0d8e0;flex-wrap:wrap}
@@ -424,7 +439,7 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 <div id="mainPage" style="display: block;">
 <header class="toolbar"><div class="toolbar-card">
 <div class="toolbar-row">
-<div><div class="toolbar-title">機械浴 曜日別 名前の表 <span class="version-label-inline">v2026.12.02-10</span></div><div class="toolbar-sub" id="toolbarSub">名前が入っているのは 0人です ・ A4横1枚 ・ 真ん中で折って使います（左に月・木と火・金、右に水・土）</div></div>
+<div><div class="toolbar-title">機械浴 曜日別 名前の表 <span class="version-label-inline">v2026.12.02-11</span></div><div class="toolbar-sub" id="toolbarSub">名前が入っているのは 0人です ・ A4横1枚 ・ 真ん中で折って使います（左に月・木と火・金、右に水・土）</div></div>
 <div class="save-status" id="saveStatus"><span class="dot" id="saveDot"></span><span id="saveText">保存できました</span></div>
 </div>
 <div class="status-line"><span class="export-note" id="exportMsg"></span><span class="export-note" id="dataMsg"></span></div>
@@ -441,12 +456,12 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 <div class="font-group"><label for="font-size-all">全体の文字</label><button class="font-btn" id="fontAllMinus">小さく</button><input id="font-size-all" type="range" min="12" max="24" step="1"><button class="font-btn" id="fontAllPlus">大きく</button><span class="font-value" id="fontAllVal">17px</span></div>
 <div class="font-group"><label for="font-size-name">名前だけの文字</label><button class="font-btn" id="fontNameMinus">小さく</button><input id="font-size-name" type="range" min="12" max="35" step="1"><button class="font-btn" id="fontNamePlus">大きく</button><span class="font-value" id="fontNameVal">17px</span></div>
 </div></div>
-<div class="settings-group"><div class="settings-label">データ（一括：機械浴・オムツ表・一般浴）</div><div class="toolbar-row"><button class="action-btn" id="exportDataBtn">データを出す</button><button class="action-btn" id="importDataBtn">データを読み込む</button><input type="file" id="importDataFile" accept=".json,application/json" style="display:none"></div><div class="toolbar-row" style="margin-top:8px"><button class="action-btn primary" id="importExcelBtn">エクセルから読み込む</button><input type="file" id="importExcelFile" accept=".xlsx,.csv" style="display:none"><span class="danger-note">今あるエクセル（月・木などが書いてある表）を選ぶと、この表に入ります。読み込む前に今の表は履歴に残ります。</span></div></div>
+<div class="settings-group"><div class="settings-label">データ（一括：機械浴・オムツ表・一般浴）</div><div class="toolbar-row"><button class="action-btn" id="exportDataBtn">データを出す</button><button class="action-btn" id="importDataBtn">データを読み込む</button><input type="file" id="importDataFile" accept=".json,application/json" style="display:none"></div><div class="toolbar-row" style="margin-top:8px"><button class="action-btn primary" id="importExcelBtn">エクセルから読み込む（複数シート）</button><input type="file" id="importExcelFile" accept=".xlsx,.csv" style="display:none"><span class="danger-note">一般浴／機械浴／オムツ／オムツの4シートを選ぶと、確認画面が出てから入ります。読み込む前に今の表は履歴に残ります。</span></div><div class="toolbar-row" style="margin-top:8px"><button class="action-btn" id="exportCombinedExcelBtn">エクセルで出す（4シートまとめ）</button><span class="danger-note">一般浴／機械浴／オムツ（月・木）／オムツ（火・金）を1ファイルで出します。</span></div></div>
 <div class="settings-group"><div class="settings-label">履歴</div><div class="toolbar-row"><button class="action-btn" id="saveHistoryBtn">今を履歴に残す</button><button class="action-btn" id="historyToggleBtn">履歴を見る ▼（0件）</button></div><div class="history-box" id="historyBox" style="display:none"></div></div>
 <div class="settings-group danger-group"><div class="settings-label">あぶない操作（おすと確認が出ます）</div><div class="toolbar-row"><button class="action-btn danger" id="clearBtn">全部消す</button><button class="action-btn" id="resetBtn">はじめに戻す</button><span class="danger-note">間違えておしても、履歴から戻せます</span></div></div>
 </div>
 <button class="help-toggle" id="helpToggle" style="margin-top:12px">つかいかた ▼</button>
-<div class="help-box" id="helpBox" style="display:none"><ol class="help-list"><li><strong>名前を入れる：</strong>表の上の「＋ 新しく名前を入れる」をおしてください。入れたい位置の行をおしてください。その上に黄色い空きができます。名前を打って「確定」をおしてください。名前の入力中にEnterをおすと、次の行に移ります。</li><li><strong>順番を変える：</strong>上の「⇄ 移す」か、行をつまんで動かしてください。</li><li><strong>名前を消す：</strong>消したい名前を全部消してください。空欄になります。</li><li><strong>移す：</strong>上の大きな「⇄ 移す」をおして、移す人を選んでください。次に移す先の行をおして、「確定」をおしてください。同じ列では空いた枠は上へ詰まります。キャンセルすると元に戻ります。選び直すときは「選び直す」をおしてください。</li><li><strong>データを出す・読み込む：</strong>「データ・履歴・設定」を開いて「データを出す」をおすと、今の表がファイル（.json）で出ます。別の日や別の機械で「データを読み込む」をおして、そのファイルを選ぶと、表がそのときの状態に戻ります。</li><li><strong>エクセルから読み込む：</strong>「データ・履歴・設定」を開いて「エクセルから読み込む」をおして、今あるエクセル（.xlsx）かCSVを選んでください。「月・木」「火・金」「水・土」の見出しの下にある名前と、その左の「2階」「3階」を読み込みます。見出しが見つからなかった曜日はそのまま残ります。読み込む前に今の表は履歴に残るので、間違えても「履歴を見る」から戻せます。古い .xls のときは、エクセルで開いて「名前を付けて保存」で .xlsx か .csv にしてから選んでください。</li><li><strong>履歴：</strong>「データ・履歴・設定」を開いて「今を履歴に残す」をおすと、今の表がこのアプリの中に残ります。「履歴を見る」で前の表に戻せます。全部消す・はじめに戻す・データを読み込む前にも、自動で履歴に残ります。</li><li><strong>フロア：</strong>名前の左の細い列をおすたびに、空欄 →「2階」→「3階」→ 空欄と変わります。同じフロアが続く所は名前のセルだけが1つの太い黒枠で囲まれます。まとまりの一番上の行に「2階」・「3階」が出ます。同じフロアの間に入れた新しい名前は、上の行と同じフロアになります。</li></ol><p class="help-note">紙にするときは、ブラウザの印刷でA4横・余白6mmにしてください。</p></div>
+<div class="help-box" id="helpBox" style="display:none"><ol class="help-list"><li><strong>名前を入れる：</strong>表の上の「＋ 新しく名前を入れる」をおしてください。入れたい位置の行をおしてください。その上に黄色い空きができます。名前を打って「確定」をおしてください。名前の入力中にEnterをおすと、次の行に移ります。</li><li><strong>順番を変える：</strong>上の「⇄ 移す」か、行をつまんで動かしてください。</li><li><strong>名前を消す：</strong>消したい名前を全部消してください。空欄になります。</li><li><strong>移す：</strong>上の大きな「⇄ 移す」をおして、移す人を選んでください。次に移す先の行をおして、「確定」をおしてください。同じ列では空いた枠は上へ詰まります。キャンセルすると元に戻ります。選び直すときは「選び直す」をおしてください。</li><li><strong>データを出す・読み込む：</strong>「データ・履歴・設定」を開いて「データを出す」をおすと、今の表がファイル（.json）で出ます。別の日や別の機械で「データを読み込む」をおして、そのファイルを選ぶと、表がそのときの状態に戻ります。</li><li><strong>エクセルから読み込む：</strong>「データ・履歴・設定」を開いて「エクセルから読み込む（複数シート）」をおして、今あるエクセル（.xlsx）かCSVを選んでください。一般浴→機械浴→オムツ→オムツの順でも、名前で分かる場合でも、シートごとに分けます。オムツは表題の「月・木」「火・金」を優先して曜日を決めます。確認画面でチェックを外したものは入りません。水・土は読み込みません。オムツは機械浴の名前と合った人だけ入ります。名前が少し違うだけ（湯川→湯川た、堀田ち→堀田など）は同じ人として扱います。読み込む前に今の表は履歴に残るので、間違えても「履歴を見る」から戻せます。古い .xls のときは、エクセルで開いて「名前を付けて保存」で .xlsx か .csv にしてから選んでください。</li><li><strong>履歴：</strong>「データ・履歴・設定」を開いて「今を履歴に残す」をおすと、今の表がこのアプリの中に残ります。「履歴を見る」で前の表に戻せます。全部消す・はじめに戻す・データを読み込む前にも、自動で履歴に残ります。</li><li><strong>フロア：</strong>名前の左の細い列をおすたびに、空欄 →「2階」→「3階」→ 空欄と変わります。同じフロアが続く所は名前のセルだけが1つの太い黒枠で囲まれます。まとまりの一番上の行に「2階」・「3階」が出ます。同じフロアの間に入れた新しい名前は、上の行と同じフロアになります。</li></ol><p class="help-note">紙にするときは、ブラウザの印刷でA4横・余白6mmにしてください。</p></div>
 <div class="move-banner" id="moveBanner" style="display:none"></div>
 <div class="confirm-bar" id="confirmBar" style="display:none"></div>
 <div class="error-note" id="loadNote" style="display:none">保存したものを読んでいます…</div>
@@ -474,6 +489,7 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 <button class="action-btn" id="diaperBulkImportBtn" type="button">データを読み込む（一括）</button><input type="file" id="diaperBulkImportFile" accept=".json,application/json" style="display:none">
 <span class="export-note" id="diaperExportMsg"></span>
 </div>
+<div class="toolbar-row" style="margin-top:8px"><button class="action-btn" id="diaperImportExcelBtn" type="button">エクセルから読み込む（複数シート）</button><button class="action-btn" id="diaperExportCombinedBtn" type="button">エクセルで出す（4シートまとめ）</button></div>
 <div class="diaper-note">名前と順番は「機械浴」の表と同じです。名前の変更・並び替えは機械浴の表で行ってください。サイズは S・M・L・リハパンから選びます。パットの種類は選んでください。自由記入を選ぶと自由に打てます。表はA4横・人数に合わせて行数が変わります（最大9行・最大18人）です。左の列を上から下まで埋めてから、右の列に続きます。奇数のときは右下が空欄になります。</div>
 </div>
 <div class="diaper-warning" id="diaperOverNote" style="display:none"></div>
@@ -498,6 +514,7 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 <button class="action-btn" id="generalBulkImportBtn" type="button">データを読み込む（一括）</button><input type="file" id="generalBulkImportFile" accept=".json,application/json" style="display:none">
 <span class="export-note" id="generalExportMsg"></span>
 </div>
+<div class="toolbar-row" style="margin-top:8px"><button class="action-btn" id="generalImportExcelBtn" type="button">エクセルから読み込む（複数シート）</button><button class="action-btn" id="generalExportCombinedBtn" type="button">エクセルで出す（4シートまとめ）</button></div>
 <div class="general-note">フロアはタップで 空欄 → 2階 → 3階 と変わります。並び替えは上の「⇄ 移す」で行います。新しく入れるは、各表の「＋ 新しく入れる」をおして、入れたい位置の名前をおしてください。機械浴と同じ入れ方です。名前の入力中にEnterをおすと、同じ列の次の行に移ります。</div>
 </div>
 <div class="move-banner" id="generalMoveBanner" style="display:none"></div></div></header>
@@ -518,6 +535,8 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
     <div class="a4-preview-scroll"><div class="a4-preview-paper"><div id="a4PreviewContent"></div></div></div>
   </div>
 </div>
+
+<div class="import-preview-overlay" id="importPreviewOverlay"><div class="import-preview-panel"><div class="import-preview-header">エクセルを確認してください</div><div class="import-preview-note">まだ入っていません。チェックを外したものは入りません。「読み込む」をおすと、1回だけ履歴に残ってから入ります。</div><div class="import-preview-scroll" id="importPreviewBody"></div><div class="import-preview-actions"><button class="action-btn" id="importPreviewCancelBtn" type="button">やめる</button><button class="action-btn primary" id="importPreviewConfirmBtn" type="button">読み込む</button></div></div></div>
 <script>
 const GROUP_META={monThu:{title:"月・木"},tueFri:{title:"火・金"},wedSat:{title:"水・土"}};
 const GROUP_KEYS=["monThu","tueFri","wedSat"];
@@ -568,6 +587,7 @@ let currentPage="main", currentDiaperGroup="monThu", diaperExportMessage=null, g
 try{const raw=localStorage.getItem("kikaiboku-schedule-v1"); if(raw){schedule=normalize(JSON.parse(raw)); firstSave=false;}}catch(e){}
 let saveState="saved", confirm=null, helpOpen=false, drag=null, dropIndex=null, insertMode=null, pending=null, insertHover=null, focusId=null, moveState=null, moveHover=null, moveFullError=null, exportMessage=null, moveSnapshot=null, generalMoveState=null, generalMoveSnapshot=null, generalMoveError=null;
 let history=[], historyOpen=false, dataMessage=null, settingsOpen=false;
+let pendingImport=null;
 function toggleSettings(){settingsOpen=!settingsOpen; render();}
 try{const rawH=localStorage.getItem("kikaiboku-history-v1"); if(rawH){const parsedH=JSON.parse(rawH); if(Array.isArray(parsedH)) history=parsedH.filter(h=>h&&h.id&&h.savedAt&&h.schedule).map(h=>({id:String(h.id),savedAt:String(h.savedAt),label:String(h.label||""),schedule:normalize(h.schedule)}));}}catch(e){history=[];}
 function historyCountFor(sched){try{return GROUP_KEYS.reduce((n,k)=>n+sched.groups[k].rows.filter(r=>r.name.trim()).length,0)}catch(e){return 0}}
@@ -635,19 +655,733 @@ function importDataFromText(text){try{const parsed=JSON.parse(text); const rawSc
 function colLettersToNum(letters){let n=0; for(let i=0;i<letters.length;i++){n=n*26+(letters.charCodeAt(i)-64);} return n;}
 function cellRefToPos(ref){const m=/^([A-Z]+)(\d+)$/.exec(ref||""); if(!m) return null; return {col:colLettersToNum(m[1]), row:parseInt(m[2],10)};}
 function gridGet(grid,row,col){return (grid[row]&&grid[row][col])||"";}
-function isFloorText(v){if(!v) return false; const s=String(v).trim(); if(s==="〃"||s==="″"||s==="同上"||s==="同"||s==="〃階") return true; if(/^[２３23]$/.test(s)) return true; if(/^[２３23]階$/.test(s)) return true; return false;}
+function isFloorText(v){if(!v) return false; const s=String(v).trim(); if(s==="〃"||s==="″"||s==="同上"||s==="同"||s==="〃階") return true; if(/^[２３23]$/.test(s)) return true; if(/^[２３23][階FＦf]$/.test(s)) return true; return false;}
 function floorFromText(v){if(!v) return null; const s=String(v).trim(); if(s==="〃"||s==="″"||s==="同上"||s==="同") return "same"; if(s.includes("2")||s.includes("２")) return "2"; if(s.includes("3")||s.includes("３")) return "3"; return null;}
-function isIgnoreName(v){if(!v) return true; const s=String(v).trim(); if(!s) return true; if(s==="機械浴"||s==="名前"||s==="氏名"||s==="フロア"||s==="階"||s==="月・木"||s==="火・金"||s==="水・土"||s==="水・木") return true; if(/^[A-Z]$/.test(s)) return true; if(/^[A-Za-z]\s*$/.test(s)) return true; if(/^(R\d+|H\d+|S\d+)?\/?\d{1,2}\/\d{1,2}(\/\d{1,2})?$/.test(s)) return true; if(/^\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}$/.test(s)) return true; if(s.length<=1&&/[A-Za-z]/.test(s)) return true; return false;}
+function isIgnoreName(v){if(!v) return true; const s=String(v).trim(); if(!s) return true; if(s==="機械浴"||s==="名前"||s==="氏名"||s==="フロア"||s==="階"||s==="月・木"||s==="火・金"||s==="水・土"||s==="水・木") return true; if(s.includes("男性")||s.includes("女性")) return true; if(s.includes("↓")||s.includes("↑")) return true; if(s==="アウター"||s==="パット"||s==="パッド"||s==="パットの種類"||s==="サイズ"||s==="AM"||s==="PM"||s==="(AM)"||s==="(PM)") return true; if(/^(R|H|S)\d+\s/.test(s)) return true; if(s==="一般浴"||s==="オムツ表") return true; if(/^[A-Z]$/.test(s)) return true; if(/^[A-Za-z]\s*$/.test(s)) return true; if(/^(R\d+|H\d+|S\d+)?\/?\d{1,2}\/\d{1,2}(\/\d{1,2})?$/.test(s)) return true; if(/^\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}$/.test(s)) return true; if(s.length<=1&&/[A-Za-z]/.test(s)) return true; return false;}
 function groupKeyFromLabel(v){if(!v) return null; const s=String(v); if(s.includes("月")&&s.includes("木")) return "monThu"; if(s.includes("火")&&s.includes("金")) return "tueFri"; if(s.includes("水")&&(s.includes("土")||s.includes("木"))) return "wedSat"; return null;}
 async function unzipXlsx(buf){const view=new DataView(buf); let eocd=-1; for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--){if(view.getUint32(i,true)===0x06054b50){eocd=i; break;}} if(eocd<0) throw new Error("zip"); const count=view.getUint16(eocd+10,true); let off=view.getUint32(eocd+16,true); const out=new Map(); for(let n=0;n<count;n++){if(view.getUint32(off,true)!==0x02014b50) break; const method=view.getUint16(off+10,true); const compSize=view.getUint32(off+20,true); const nameLen=view.getUint16(off+28,true); const extraLen=view.getUint16(off+30,true); const commentLen=view.getUint16(off+32,true); const localOff=view.getUint32(off+42,true); const name=new TextDecoder().decode(new Uint8Array(buf,off+46,nameLen)); const lNameLen=view.getUint16(localOff+26,true); const lExtraLen=view.getUint16(localOff+28,true); const dataStart=localOff+30+lNameLen+lExtraLen; const comp=new Uint8Array(buf,dataStart,compSize); let raw; if(method===0) raw=comp; else if(method===8){if(typeof DecompressionStream==="undefined") throw new Error("deflate"); const ds=new DecompressionStream("deflate-raw"); const stream=new Blob([comp]).stream().pipeThrough(ds); raw=new Uint8Array(await new Response(stream).arrayBuffer());} else throw new Error("method"); out.set(name,raw); off+=46+nameLen+extraLen+commentLen;} return out;}
-function parseXlsxGrid(files){const parser=new DOMParser(); let shared=[]; if(files.has("xl/sharedStrings.xml")){const ssText=new TextDecoder().decode(files.get("xl/sharedStrings.xml")); const ssDoc=parser.parseFromString(ssText,"application/xml"); const sis=ssDoc.getElementsByTagName("si"); for(let i=0;i<sis.length;i++){let txt=""; const ts=sis[i].getElementsByTagName("t"); for(let j=0;j<ts.length;j++) txt+=ts[j].textContent||""; shared.push(txt);}} const sheetNames=[...files.keys()].filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort(); let bestGrid=null, bestScore=-1; for(const sname of sheetNames){const sText=new TextDecoder().decode(files.get(sname)); const doc=parser.parseFromString(sText,"application/xml"); const grid={}; const cells=doc.getElementsByTagName("c"); for(let i=0;i<cells.length;i++){const c=cells[i]; const ref=c.getAttribute("r")||""; const pos=cellRefToPos(ref); if(!pos) continue; let val=""; const t=c.getAttribute("t"); const vEl=c.getElementsByTagName("v")[0]; const isEl=c.getElementsByTagName("is")[0]; if(t==="s"&&vEl){const idx=parseInt((vEl.textContent||"").trim(),10); val=shared[idx]||"";} else if(isEl){const ts=isEl.getElementsByTagName("t"); for(let j=0;j<ts.length;j++) val+=ts[j].textContent||"";} else if(vEl){val=vEl.textContent||"";} val=String(val).trim(); if(!val) continue; if(!grid[pos.row]) grid[pos.row]={}; grid[pos.row][pos.col]=val;} let score=0; for(const r in grid){for(const cc in grid[r]){if(groupKeyFromLabel(grid[r][cc])) score++;}} if(score>bestScore){bestScore=score; bestGrid=grid; if(score>=3) break;}} return bestGrid||{};}
+function parseXlsxGrid(files){const parser=new DOMParser(); let shared=[]; if(files.has("xl/sharedStrings.xml")){const ssText=new TextDecoder().decode(files.get("xl/sharedStrings.xml")); const ssDoc=parser.parseFromString(ssText,"application/xml"); const sis=ssDoc.getElementsByTagName("si"); for(let i=0;i<sis.length;i++){let txt=""; const kids=sis[i].childNodes; for(let j=0;j<kids.length;j++){const ch=kids[j]; if(!ch||ch.nodeType!==1) continue; const tag=ch.tagName||""; if(tag==="t"){txt+=ch.textContent||"";} else if(tag==="r"){const ts=ch.getElementsByTagName("t"); for(let k=0;k<ts.length;k++) txt+=ts[k].textContent||"";}} shared.push(txt);}} const sheetNames=[...files.keys()].filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort(); let bestGrid=null, bestScore=-1; for(const sname of sheetNames){const sText=new TextDecoder().decode(files.get(sname)); const doc=parser.parseFromString(sText,"application/xml"); const grid={}; const cells=doc.getElementsByTagName("c"); for(let i=0;i<cells.length;i++){const c=cells[i]; const ref=c.getAttribute("r")||""; const pos=cellRefToPos(ref); if(!pos) continue; let val=""; const t=c.getAttribute("t"); const vEl=c.getElementsByTagName("v")[0]; const isEl=c.getElementsByTagName("is")[0]; if(t==="s"&&vEl){const idx=parseInt((vEl.textContent||"").trim(),10); val=shared[idx]||"";} else if(isEl){const ts=isEl.getElementsByTagName("t"); for(let j=0;j<ts.length;j++) val+=ts[j].textContent||"";} else if(vEl){val=vEl.textContent||"";} val=String(val).trim(); if(!val) continue; if(!grid[pos.row]) grid[pos.row]={}; grid[pos.row][pos.col]=val;} let score=0; for(const r in grid){for(const cc in grid[r]){if(groupKeyFromLabel(grid[r][cc])) score++;}} if(score>bestScore){bestScore=score; bestGrid=grid; if(score>=3) break;}} return bestGrid||{};}
 function parseCsvGrid(text){const grid={}; let row=1, col=1, cur="", inQ=false; const pushCell=()=>{const v=cur.trim(); if(v){if(!grid[row]) grid[row]={}; grid[row][col]=v;} cur=""; col++;}; const pushRow=()=>{pushCell(); row++; col=1;}; for(let i=0;i<text.length;i++){const ch=text[i]; if(inQ){if(ch==='"'){if(text[i+1]==='"'){cur+='"'; i++;} else inQ=false;} else cur+=ch;} else if(ch==='"'){inQ=true;} else if(ch===","){pushCell();} else if(ch==="\r"){if(text[i+1]==="\n") i++; pushRow();} else if(ch==="\n"){pushRow();} else cur+=ch;} if(cur.trim()||col>1) pushCell(); return grid;}
+
+function parseXlsxSheets(files){
+  const parser=new DOMParser();
+  let shared=[];
+  if(files.has("xl/sharedStrings.xml")){
+    const ssText=new TextDecoder().decode(files.get("xl/sharedStrings.xml"));
+    const ssDoc=parser.parseFromString(ssText,"application/xml");
+    const sis=ssDoc.getElementsByTagName("si");
+    for(let i=0;i<sis.length;i++){
+      let txt="";
+      const kids=sis[i].childNodes;
+      for(let j=0;j<kids.length;j++){
+        const ch=kids[j]; if(!ch||ch.nodeType!==1) continue;
+        const tag=ch.tagName||"";
+        if(tag==="t"){txt+=ch.textContent||"";}
+        else if(tag==="r"){const ts=ch.getElementsByTagName("t"); for(let k=0;k<ts.length;k++) txt+=ts[k].textContent||"";}
+      }
+      shared.push(txt);
+    }
+  }
+  let ordered=[];
+  try{
+    if(files.has("xl/workbook.xml")){
+      const wbText=new TextDecoder().decode(files.get("xl/workbook.xml"));
+      const wbDoc=parser.parseFromString(wbText,"application/xml");
+      const sheetsEls=wbDoc.getElementsByTagName("sheet");
+      const relsMap={};
+      if(files.has("xl/_rels/workbook.xml.rels")){
+        const relsText=new TextDecoder().decode(files.get("xl/_rels/workbook.xml.rels"));
+        const relsDoc=parser.parseFromString(relsText,"application/xml");
+        const rels=relsDoc.getElementsByTagName("Relationship");
+        for(let i=0;i<rels.length;i++){
+          const id=rels[i].getAttribute("Id"); const target=rels[i].getAttribute("Target");
+          if(id&&target) relsMap[id]=target;
+        }
+      }
+      for(let i=0;i<sheetsEls.length;i++){
+        const el=sheetsEls[i];
+        const name=el.getAttribute("name")||"";
+        const rid=el.getAttribute("r:id")||el.getAttribute("id")||"";
+        let target=relsMap[rid]||"";
+        if(target){
+          if(target.startsWith("/")) target=target.slice(1);
+          if(!target.startsWith("xl/")) target="xl/"+target;
+          if(files.has(target)) ordered.push({name:name, file:target});
+        }
+      }
+    }
+  }catch(e){}
+  if(!ordered.length){
+    const sheetNames=[...files.keys()].filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort();
+    ordered=sheetNames.map(s=>({name:s, file:s}));
+  }
+  const out=[];
+  for(let idx=0; idx<ordered.length; idx++){
+    const entry=ordered[idx];
+    if(!files.has(entry.file)) continue;
+    const sText=new TextDecoder().decode(files.get(entry.file));
+    const doc=parser.parseFromString(sText,"application/xml");
+    const grid={};
+    const cells=doc.getElementsByTagName("c");
+    for(let i=0;i<cells.length;i++){
+      const c=cells[i]; const ref=c.getAttribute("r")||""; const pos=cellRefToPos(ref); if(!pos) continue;
+      let val=""; const tt=c.getAttribute("t"); const vEl=c.getElementsByTagName("v")[0]; const isEl=c.getElementsByTagName("is")[0];
+      if(tt==="s"&&vEl){const ix=parseInt((vEl.textContent||"").trim(),10); val=shared[ix]||"";}
+      else if(isEl){const ts=isEl.getElementsByTagName("t"); for(let j=0;j<ts.length;j++) val+=ts[j].textContent||"";}
+      else if(vEl){val=vEl.textContent||"";}
+      val=String(val).trim(); if(!val) continue;
+      if(!grid[pos.row]) grid[pos.row]={};
+      grid[pos.row][pos.col]=val;
+    }
+    out.push({name:entry.name, grid:grid, index:idx});
+  }
+  return out;
+}
+function kindBySheetName(name){
+  const s=String(name||"").replace(/\s/g,"");
+  if(s.includes("一般")) return "general";
+  if(s.includes("機械")&&s.includes("オムツ")) return "diaper";
+  if(s.includes("オムツ")||s.includes("おむつ")||s.includes("パット")||s.includes("パッド")) return "diaper";
+  if(s.includes("機械")) return "mech";
+  return "unknown";
+}
+function classifySheets(sheets){
+  if(!sheets||!sheets.length) return {general:null, mech:null, diapers:[], single:false};
+  if(sheets.length===1) return {general:null, mech:sheets[0], diapers:[], single:true};
+  const isDiaperContent=(grid)=>{
+    let hasSize=false, hasPad=false;
+    for(const r in grid){ for(const cc in grid[r]){ const v=grid[r][cc]; if(v==="サイズ") hasSize=true; if(String(v).includes("パット")||String(v).includes("パッド")) hasPad=true; } }
+    return hasSize&&hasPad;
+  };
+  const effKinds=sheets.map((sh,i)=>{
+    const k=kindBySheetName(sh.name);
+    if(k==="unknown"&&isDiaperContent(sh.grid)) return "diaper";
+    return k;
+  });
+  const count=(k)=>effKinds.filter(x=>x===k).length;
+  if(count("general")===1&&count("mech")===1&&count("diaper")>=1&&count("unknown")===0){
+    const general=sheets[effKinds.indexOf("general")];
+    const mech=sheets[effKinds.indexOf("mech")];
+    const diapers=sheets.filter((_,i)=>effKinds[i]==="diaper");
+    return {general:general, mech:mech, diapers:diapers, single:false};
+  }
+  if(sheets.length===2&&count("diaper")===1&&(count("general")===1||count("mech")===1)){
+    const diapers=sheets.filter((_,i)=>effKinds[i]==="diaper");
+    const otherIdx=effKinds.findIndex(k=>k!=="diaper");
+    const other=sheets[otherIdx];
+    if(effKinds[otherIdx]==="general") return {general:other, mech:null, diapers:diapers, single:false};
+    return {general:null, mech:other, diapers:diapers, single:false};
+  }
+  if(sheets.length>=3){
+    let mism=0;
+    if(effKinds[0]!=="general"&&effKinds[0]!=="unknown") mism++;
+    if(effKinds[1]!=="mech"&&effKinds[1]!=="unknown") mism++;
+    for(let i=2;i<effKinds.length;i++){ if(effKinds[i]!=="diaper"&&effKinds[i]!=="unknown") mism++; }
+    if(mism>=2){
+      const general=sheets.find((_,i)=>effKinds[i]==="general")||null;
+      const mech=sheets.find((_,i)=>effKinds[i]==="mech")||null;
+      const diapers=sheets.filter((_,i)=>effKinds[i]==="diaper");
+      const used=new Set();
+      if(general) used.add(sheets.indexOf(general));
+      if(mech) used.add(sheets.indexOf(mech));
+      diapers.forEach(d=>used.add(sheets.indexOf(d)));
+      const leftover=sheets.filter((_,i)=>!used.has(i));
+      let g=general, m=mech, ds=[].concat(diapers);
+      if(!g&&leftover.length){ g=leftover.shift(); }
+      if(!m&&leftover.length){ m=leftover.shift(); }
+      ds=ds.concat(leftover);
+      return {general:g, mech:m, diapers:ds, single:false};
+    }
+    return {general:sheets[0], mech:sheets[1], diapers:sheets.slice(2), single:false};
+  }
+  return {general:sheets[0], mech:sheets[1], diapers:[], single:false};
+}
+function backfillGeneralFloors(list){
+  if(!list||!list.length) return list;
+  let firstIdx=-1;
+  for(let i=0;i<list.length;i++){ if(list[i].floor==="2"||list[i].floor==="3"){ firstIdx=i; break; } }
+  if(firstIdx>0){
+    const firstFloor=list[firstIdx].floor;
+    const opp=firstFloor==="2"?"3":"2";
+    for(let i=0;i<firstIdx;i++) list[i].floor=opp;
+  }
+  return list;
+}
+function parseGeneralColumnList(grid, headerRow, nameCol){
+  let floorCol=null;
+  for(let rr=headerRow+1; rr<=headerRow+40; rr++){
+    const v=gridGet(grid,rr,nameCol-1);
+    if(v&&isFloorText(v)){ floorCol=nameCol-1; break; }
+  }
+  let curFloor="";
+  const collected=[];
+  for(let rr=headerRow+1; rr<=headerRow+60 && collected.length<40; rr++){
+    const fRaw=floorCol?gridGet(grid,rr,floorCol):"";
+    if(fRaw){
+      const f=floorFromText(fRaw);
+      if(f==="2"||f==="3") curFloor=f;
+    }
+    let nRaw=gridGet(grid,rr,nameCol);
+    if(!nRaw) continue;
+    nRaw=nRaw.trim();
+    if(!nRaw) continue;
+    if(isFloorText(nRaw)){
+      const f=floorFromText(nRaw);
+      if(f==="2"||f==="3") curFloor=f;
+      continue;
+    }
+    if(groupKeyFromLabel(nRaw)) continue;
+    if(isIgnoreName(nRaw)) continue;
+    const m=/^([２３23][階FＦf]?)\s*(.+)$/.exec(nRaw);
+    if(m&&isFloorText(m[1])){
+      const f=floorFromText(m[1]);
+      if(f==="2"||f==="3") curFloor=f;
+      nRaw=m[2].trim();
+      if(!nRaw) continue;
+      if(isIgnoreName(nRaw)) continue;
+    }
+    collected.push({name:nRaw, floor:curFloor});
+  }
+  return collected;
+}
+function gridToGeneralGroups(grid){
+  const headers={};
+  const allHeaders={monThu:[], tueFri:[], wedSat:[]};
+  for(const rStr in grid){
+    const r=parseInt(rStr,10);
+    for(const cStr in grid[r]){
+      const c=parseInt(cStr,10);
+      const k=groupKeyFromLabel(grid[r][c]);
+      if(k){ allHeaders[k].push({row:r, col:c}); if(!headers[k]) headers[k]={row:r,col:c}; }
+    }
+  }
+  const result={};
+  for(const key of GROUP_KEYS){
+    const list=allHeaders[key];
+    if(!list||!list.length){ result[key]=null; continue; }
+    const byCol=new Map();
+    list.forEach(h=>{ if(!byCol.has(h.col)||h.row<byCol.get(h.col).row) byCol.set(h.col,h); });
+    const uniq=[].concat(Array.from(byCol.values())).sort((a,b)=>a.col-b.col);
+    if(uniq.length>=2){
+      const lists=uniq.map(h=>{
+        const candCols=[h.col-1,h.col,h.col+1,h.col+2].filter(cc=>cc>=1);
+        let bestCol=h.col, bestCount=-1;
+        for(const cc of candCols){
+          let cnt=0;
+          for(let rr=h.row+1; rr<=h.row+40; rr++){
+            const v=gridGet(grid,rr,cc);
+            if(!v) continue;
+            if(isFloorText(v)) continue;
+            if(groupKeyFromLabel(v)) continue;
+            if(isIgnoreName(v)) continue;
+            cnt++;
+          }
+          if(cnt>bestCount){ bestCount=cnt; bestCol=cc; }
+        }
+        let lst=parseGeneralColumnList(grid, h.row, bestCol);
+        lst=backfillGeneralFloors(lst);
+        return lst;
+      });
+      const left=lists[0]||[];
+      let right=[];
+      for(let i=1;i<lists.length;i++) right=right.concat(lists[i]);
+      result[key]={left:left, right:right};
+    } else {
+      const h=uniq[0];
+      let blockEnd=h.col+10;
+      for(const k2 of GROUP_KEYS){
+        for(const hh of allHeaders[k2]){
+          if(hh.row===h.row&&hh.col>h.col&&hh.col<blockEnd) blockEnd=hh.col;
+        }
+      }
+      const candCols=[];
+      for(let cc=Math.max(1,h.col-1); cc<blockEnd; cc++) candCols.push(cc);
+      const nameCols=[];
+      for(const cc of candCols){
+        let cnt=0;
+        for(let rr=h.row+1; rr<=h.row+40; rr++){
+          const v=gridGet(grid,rr,cc);
+          if(!v) continue;
+          if(isFloorText(v)) continue;
+          if(groupKeyFromLabel(v)) continue;
+          if(isIgnoreName(v)) continue;
+          cnt++;
+        }
+        if(cnt>=1) nameCols.push({col:cc, count:cnt});
+      }
+      if(!nameCols.length){
+        const cand2=[h.col-1,h.col,h.col+1,h.col+2].filter(cc=>cc>=1);
+        let bestCol=h.col, bestCount=-1;
+        for(const cc of cand2){
+          let cnt=0;
+          for(let rr=h.row+1; rr<=h.row+40; rr++){
+            const v=gridGet(grid,rr,cc);
+            if(!v) continue;
+            if(isFloorText(v)) continue;
+            if(groupKeyFromLabel(v)) continue;
+            if(isIgnoreName(v)) continue;
+            cnt++;
+          }
+          if(cnt>bestCount){ bestCount=cnt; bestCol=cc; }
+        }
+        let lst=parseGeneralColumnList(grid, h.row, bestCol);
+        lst=backfillGeneralFloors(lst);
+        const half=Math.ceil(lst.length/2);
+        result[key]={left:lst.slice(0,half), right:lst.slice(half)};
+      } else if(nameCols.length===1){
+        let lst=parseGeneralColumnList(grid, h.row, nameCols[0].col);
+        lst=backfillGeneralFloors(lst);
+        const half=Math.ceil(lst.length/2);
+        result[key]={left:lst.slice(0,half), right:lst.slice(half)};
+      } else {
+        const leftList=parseGeneralColumnList(grid, h.row, nameCols[0].col);
+        let rightList=[];
+        for(let i=1;i<nameCols.length;i++) rightList=rightList.concat(parseGeneralColumnList(grid, h.row, nameCols[i].col));
+        result[key]={left:backfillGeneralFloors(leftList), right:backfillGeneralFloors(rightList)};
+      }
+    }
+  }
+  return {headers:headers, result:result};
+}
+function gridToDiaper(grid){
+  let weekday=null;
+  for(const r in grid){ for(const cc in grid[r]){ const k=groupKeyFromLabel(grid[r][cc]); if(k&&!weekday) weekday=k; } }
+  let headerRow=-1, triples=[];
+  for(const rStr in grid){
+    const r=parseInt(rStr,10);
+    const row=grid[r]||{};
+    let hasName=false, hasSize=false, hasPad=false;
+    for(const cc in row){ const v=row[cc]; if(v==="名前") hasName=true; if(v==="サイズ"||v==="アウター") hasSize=true; if(String(v).includes("パット")||String(v).includes("パッド")) hasPad=true; }
+    if((hasName||hasSize)&&(hasSize||hasPad)&&(hasSize&&hasPad)){ headerRow=r; break; }
+  }
+  if(headerRow<0) return {weekday:weekday, entries:[], headerRow:-1, triples:[]};
+  const row=grid[headerRow]||{};
+  const cols=Object.keys(row).map(x=>parseInt(x,10)).sort((a,b)=>a-b);
+  for(const c of cols){
+    if(row[c]!=="名前") continue;
+    let sizeCol=-1, padCol=-1;
+    for(let cc=c+1; cc<=c+4; cc++){
+      const v=gridGet(grid,headerRow,cc);
+      if(v==="サイズ"||v==="アウター"){ sizeCol=cc; break; }
+    }
+    if(sizeCol<0) continue;
+    for(let cc=sizeCol+1; cc<=sizeCol+4; cc++){
+      const v=gridGet(grid,headerRow,cc);
+      if(String(v).includes("パット")||String(v).includes("パッド")){ padCol=cc; break; }
+    }
+    if(padCol<0) continue;
+    triples.push({nameCol:c, sizeCol:sizeCol, padCol:padCol});
+  }
+  if(!triples.length){
+    for(let cc=1; cc<=20; cc++){
+      const v=gridGet(grid,headerRow,cc);
+      if(v==="サイズ"||v==="アウター"){
+        let padCol=-1;
+        for(let cc2=cc+1; cc2<=cc+4; cc2++){
+          const vv=gridGet(grid,headerRow,cc2);
+          if(String(vv).includes("パット")||String(vv).includes("パッド")){ padCol=cc2; break; }
+        }
+        if(padCol>0){
+          let nameCol=-1;
+          for(let cc0=cc-3; cc0<=cc-1; cc0++){
+            if(cc0>=1&&gridGet(grid,headerRow,cc0)==="名前"){ nameCol=cc0; break; }
+          }
+          if(nameCol<0) nameCol=Math.max(1,cc-2);
+          triples.push({nameCol:nameCol, sizeCol:cc, padCol:padCol});
+        }
+      }
+    }
+  }
+  const entries=[];
+  for(const tr of triples){
+    for(let rr=headerRow+1; rr<=headerRow+60; rr++){
+      let nRaw=gridGet(grid,rr,tr.nameCol);
+      if(!nRaw) continue;
+      nRaw=nRaw.trim();
+      if(!nRaw) continue;
+      if(isFloorText(nRaw)) continue;
+      if(groupKeyFromLabel(nRaw)) continue;
+      if(isIgnoreName(nRaw)) continue;
+      const m=/^([２３23][階FＦf]?)\s*(.+)$/.exec(nRaw);
+      if(m&&isFloorText(m[1])){ nRaw=m[2].trim(); if(!nRaw||isIgnoreName(nRaw)) continue; }
+      const sizeRaw=gridGet(grid,rr,tr.sizeCol)||"";
+      const padRaw=gridGet(grid,rr,tr.padCol)||"";
+      entries.push({name:nRaw, size:sizeRaw, pad:padRaw});
+    }
+  }
+  return {weekday:weekday, entries:entries, headerRow:headerRow, triples:triples};
+}
+function normalizeDiaperSize(raw){
+  let s=String(raw||"").trim().replace(/　/g,"");
+  s=s.replace(/[ＳＭＬ]/g, function(ch){ return {Ｓ:"S",Ｍ:"M",Ｌ:"L"}[ch]||ch; });
+  if(!s) return "";
+  if(s.includes("リハパン")) return "リハパン";
+  if(s==="S"||s==="M"||s==="L") return s;
+  const m=s.match(/[SML]/);
+  if(m) return m[0];
+  return "";
+}
+function normalizeDiaperPad(raw){
+  const orig=String(raw||"").trim().replace(/\r?\n/g," ").trim();
+  if(!orig) return {pad:"", padFree:""};
+  let s=orig.replace(/　/g," ").trim();
+  s=s.replace(/[0-9]/g, function(d){ return String.fromCharCode("０".charCodeAt(0)+parseInt(d,10)); });
+  if(DIAPER_PADS.includes(s)) return {pad:s, padFree:""};
+  return {pad:"自由記入", padFree:orig};
+}
+function findDiaperMatch(name, candidates){
+  const n=String(name||"").trim();
+  if(!n) return null;
+  for(let i=0;i<candidates.length;i++){ if(String(candidates[i].name||"").trim()===n) return {person:candidates[i], fuzzy:false}; }
+  const cands=[];
+  for(let i=0;i<candidates.length;i++){
+    const cn=String(candidates[i].name||"").trim();
+    if(!cn||cn===n) continue;
+    if(cn.indexOf(n)===0||n.indexOf(cn)===0){
+      const diff=Math.abs(cn.length-n.length);
+      if(diff>=1&&diff<=3) cands.push(candidates[i]);
+    }
+  }
+  if(cands.length===1) return {person:cands[0], fuzzy:true};
+  return null;
+}
+function buildPendingImport(sheets){
+  const cls=classifySheets(sheets);
+  let mechParsed=null, generalParsed=null;
+  if(cls.mech){
+    const g=gridToGroups(cls.mech.grid);
+    for(const k of GROUP_KEYS){
+      if(g.result[k]) g.result[k]=backfillGeneralFloors(g.result[k].map(function(r){ return {id:r.id, name:r.name, floor:r.floor}; }));
+    }
+    mechParsed={sheetName:cls.mech.name, headers:g.headers, result:g.result};
+  }
+  if(cls.general){
+    const gg=gridToGeneralGroups(cls.general.grid);
+    generalParsed={sheetName:cls.general.name, headers:gg.headers, result:gg.result};
+  }
+  const diaperParsed=[];
+  const usedWeekdays=new Set();
+  cls.diapers.forEach(function(sh, idx){
+    const d=gridToDiaper(sh.grid);
+    let wd=d.weekday;
+    if(wd&&usedWeekdays.has(wd)){
+      const order=["monThu","tueFri","wedSat"];
+      const found=order.find(function(k){ return !usedWeekdays.has(k); });
+      if(found) wd=found;
+    }
+    if(!wd){
+      const order=["monThu","tueFri","wedSat"];
+      wd=order[idx]||order.find(function(k){ return !usedWeekdays.has(k); })||"monThu";
+      if(mechParsed){
+        const counts={monThu:0, tueFri:0};
+        d.entries.forEach(function(e){
+          ["monThu","tueFri"].forEach(function(k){
+            const list=mechParsed.result[k]||[];
+            if(list.some(function(r){ return String(r.name||"").trim()===String(e.name||"").trim(); })) counts[k]++;
+          });
+        });
+        if(counts.tueFri>counts.monThu) wd="tueFri";
+        else if(counts.monThu>counts.tueFri) wd="monThu";
+      }
+    }
+    if(wd) usedWeekdays.add(wd);
+    diaperParsed.push({sheetName:sh.name, weekday:wd, entries:d.entries, triples:d.triples});
+  });
+  const unmatched=[];
+  const matchedCount={monThu:0, tueFri:0, wedSat:0};
+  diaperParsed.forEach(function(dp){
+    const wd=dp.weekday;
+    let mechList=[];
+    if(mechParsed&&mechParsed.result[wd]) mechList=mechParsed.result[wd];
+    else if(schedule.groups[wd]) mechList=schedule.groups[wd].rows.filter(function(r){ return String(r.name||"").trim(); }).map(function(r){ return {name:r.name}; });
+    const mechCandidates=mechList.map(function(r){ return {name:r.name}; });
+    dp.entries.forEach(function(e){
+      const m=findDiaperMatch(e.name, mechCandidates);
+      if(m) matchedCount[wd]=(matchedCount[wd]||0)+1;
+      else unmatched.push({weekday:wd, name:e.name, sheetName:dp.sheetName});
+    });
+  });
+  return {mech:mechParsed, general:generalParsed, diapers:diaperParsed, unmatched:unmatched, matchedCount:matchedCount, sheetsCount:sheets.length, isSingleMech:cls.single};
+}
+function showImportPreview(pending){
+  const body=document.getElementById("importPreviewBody");
+  if(!body) return;
+  let html="";
+  html+='<div class="import-preview-section"><div>見つかったシート：'+pending.sheetsCount+'枚</div>';
+  const names=[];
+  if(pending.general) names.push("一般浴（"+pending.general.sheetName+"）");
+  if(pending.mech) names.push("機械浴（"+pending.mech.sheetName+"）");
+  pending.diapers.forEach(function(d){ names.push("オムツ（"+d.sheetName+" → "+(GROUP_META[d.weekday]?GROUP_META[d.weekday].title:"?")+"）"); });
+  html+='<div style="font-size:13px;color:#33465c">'+names.join(" ／ ")+'</div></div>';
+  if(pending.mech){
+    const m=pending.mech.result;
+    const mon=m.monThu?m.monThu.length:0, tue=m.tueFri?m.tueFri.length:0, wed=m.wedSat?m.wedSat.length:0;
+    html+='<div class="import-preview-section"><h3>機械浴</h3><label class="import-preview-item"><input type="checkbox" id="importCheckMech" checked> <span>機械浴を入れる（月・木 '+mon+'人・火・金 '+tue+'人）</span></label>';
+    if(wed) html+='<div class="import-preview-skip">水・土 '+wed+'人は読み込みません（まだ始まっていないため）</div>';
+    html+='</div>';
+  }
+  if(pending.general){
+    const g=pending.general.result;
+    const monL=g.monThu?g.monThu.left.length:0, monR=g.monThu?g.monThu.right.length:0;
+    const tueL=g.tueFri?g.tueFri.left.length:0, tueR=g.tueFri?g.tueFri.right.length:0;
+    const wedL=g.wedSat?g.wedSat.left.length:0, wedR=g.wedSat?g.wedSat.right.length:0;
+    html+='<div class="import-preview-section"><h3>一般浴</h3><label class="import-preview-item"><input type="checkbox" id="importCheckGeneral" checked> <span>一般浴を入れる（月・木 '+(monL+monR)+'人（左'+monL+'・右'+monR+'）・火・金 '+(tueL+tueR)+'人（左'+tueL+'・右'+tueR+'））</span></label>';
+    if(wedL+wedR) html+='<div class="import-preview-skip">水・土 '+(wedL+wedR)+'人は読み込みません</div>';
+    html+='</div>';
+  }
+  if(pending.diapers.length){
+    html+='<div class="import-preview-section"><h3>オムツ</h3>';
+    pending.diapers.forEach(function(dp,i){
+      html+='<label class="import-preview-item"><input type="checkbox" id="importCheckDiaper'+i+'" checked> <span>オムツ（'+dp.sheetName+' → '+(GROUP_META[dp.weekday]?GROUP_META[dp.weekday].title:"?")+'）'+dp.entries.length+'人を入れる</span></label>';
+    });
+    if(pending.unmatched.length){
+      html+='<div class="import-preview-unmatched">機械浴に見つからなかった名前（オムツに入りません）：'+pending.unmatched.slice(0,10).map(function(u){ return GROUP_META[u.weekday].title+" "+u.name; }).join("、")+(pending.unmatched.length>10?" 他"+(pending.unmatched.length-10)+"人":"")+'</div><div style="font-size:12px;color:#5a6b7d;margin-top:4px">名前が少し違うだけ（例：湯川 → 湯川た、堀田ち → 堀田）は、同じ人として扱います。</div>';
+    } else {
+      html+='<div style="font-size:13px;color:#2a6b2a">オムツの名前は、すべて機械浴に見つかりました（少し違う名前は同じ人として扱います）。</div>';
+    }
+    html+='</div>';
+  }
+  html+='<div style="font-size:12px;color:#5a6b7d">水・土は読み込みません。オムツは、機械浴の名前と合った人だけ入ります。</div>';
+  body.innerHTML=html;
+  const ov=document.getElementById("importPreviewOverlay");
+  if(ov) ov.classList.add("open");
+}
+function hideImportPreview(){
+  const ov=document.getElementById("importPreviewOverlay");
+  if(ov) ov.classList.remove("open");
+  pendingImport=null;
+}
+function applyImportPreview(){
+  if(!pendingImport) return;
+  const mechEl=document.getElementById("importCheckMech");
+  const generalEl=document.getElementById("importCheckGeneral");
+  const mechChecked=mechEl?mechEl.checked:true;
+  const generalChecked=generalEl?generalEl.checked:true;
+  const diaperChecks=pendingImport.diapers.map(function(_,i){
+    const el=document.getElementById("importCheckDiaper"+i);
+    return el?el.checked:true;
+  });
+  if(!mechChecked&&!generalChecked&&!diaperChecks.some(function(v){ return v; })){
+    hideImportPreview();
+    dataMessage="チェックが外れているので、何も読み込みませんでした";
+    render(); return;
+  }
+  pushHistory("エクセル読み込み前の状態");
+  const counts=[];
+  const skippedDiaper=[];
+  if(mechChecked&&pendingImport.mech){
+    const nextGroups={};
+    for(const k of GROUP_KEYS) nextGroups[k]=schedule.groups[k];
+    for(const key of ["monThu","tueFri"]){
+      const list=pendingImport.mech.result[key];
+      if(list){
+        const rows=list.map(function(r){ return {id:uid(), name:r.name, floor:r.floor||""}; });
+        while(rows.length<16) rows.push({id:uid(), name:"", floor:""});
+        nextGroups[key]={rows};
+        counts.push("機械浴 "+GROUP_META[key].title+" "+list.length+"人");
+      }
+    }
+    schedule={...schedule, groups:nextGroups};
+  }
+  if(generalChecked&&pendingImport.general){
+    const nextGeneral={};
+    for(const k in schedule.general) nextGeneral[k]=schedule.general[k];
+    for(const key of GENERAL_KEYS){
+      const g=pendingImport.general.result[key];
+      if(g){
+        const left=g.left||[], right=g.right||[];
+        const len=Math.max(left.length, right.length, 12);
+        const rows=[];
+        for(let i=0;i<len;i++){
+          rows.push({id:uid(), leftName:left[i]?left[i].name:"", leftFloor:left[i]?left[i].floor:"", rightName:right[i]?right[i].name:"", rightFloor:right[i]?right[i].floor:""});
+        }
+        nextGeneral[key]={rows};
+        counts.push("一般浴 "+GROUP_META[key].title+" "+(left.length+right.length)+"人（左"+left.length+"・右"+right.length+"）");
+      }
+    }
+    schedule={...schedule, general:nextGeneral};
+  }
+  let diaperApplied=0;
+  pendingImport.diapers.forEach(function(dp, idx){
+    if(!diaperChecks[idx]) return;
+    const wd=dp.weekday;
+    if(!wd) return;
+    const candidates=schedule.groups[wd].rows.filter(function(r){ return String(r.name||"").trim(); }).map(function(r){ return {id:r.id, name:r.name}; });
+    let c=0;
+    dp.entries.forEach(function(e){
+      const m=findDiaperMatch(e.name, candidates);
+      if(!m){ skippedDiaper.push(GROUP_META[wd].title+" "+e.name); return; }
+      const size=normalizeDiaperSize(e.size);
+      const padInfo=normalizeDiaperPad(e.pad);
+      if(!schedule.diapers) schedule.diapers={};
+      schedule.diapers[m.person.id]={size:size, pad:padInfo.pad, padFree:padInfo.padFree};
+      c++;
+    });
+    if(c>0){ counts.push("オムツ "+GROUP_META[wd].title+" "+c+"人"); diaperApplied+=c; }
+  });
+  if(pendingImport.mech&&pendingImport.mech.result.wedSat&&pendingImport.mech.result.wedSat.length){
+    counts.push("機械浴 水・土 "+pendingImport.mech.result.wedSat.length+"人は読み込みません");
+  }
+  if(pendingImport.general&&pendingImport.general.result.wedSat&&(((pendingImport.general.result.wedSat.left||[]).length)||((pendingImport.general.result.wedSat.right||[]).length))){
+    const w=pendingImport.general.result.wedSat;
+    counts.push("一般浴 水・土 "+((w.left||[]).length+(w.right||[]).length)+"人は読み込みません");
+  }
+  hideImportPreview();
+  firstSave=false;
+  scheduleSave();
+  let msg="エクセルから読み込みました（"+counts.join("・")+"）";
+  if(skippedDiaper.length) msg+="。オムツで見つからなかったのは "+skippedDiaper.slice(0,5).join("、")+(skippedDiaper.length>5?" 他"+(skippedDiaper.length-5)+"人":"")+"です。機械浴の名前を確認してください";
+  dataMessage=msg;
+  render();
+}
+
 function gridToGroups(grid){const headers={}; for(const rStr in grid){const r=parseInt(rStr,10); for(const cStr in grid[r]){const c=parseInt(cStr,10); const k=groupKeyFromLabel(grid[r][c]); if(k&&!headers[k]) headers[k]={row:r,col:c};}} const result={}; for(const key of GROUP_KEYS){const h=headers[key]; if(!h){result[key]=null; continue;} const candCols=[h.col-1,h.col,h.col+1,h.col+2].filter(cc=>cc>=1); let bestCol=h.col, bestCount=-1; for(const cc of candCols){let cnt=0; for(let rr=h.row+1;rr<=h.row+40;rr++){const v=gridGet(grid,rr,cc); if(!v) continue; if(isFloorText(v)) continue; if(groupKeyFromLabel(v)) continue; if(isIgnoreName(v)) continue; cnt++;} if(cnt>bestCount){bestCount=cnt; bestCol=cc;}} const nameCol=bestCol; let floorCol=null; for(let rr=h.row+1;rr<=h.row+40;rr++){const v=gridGet(grid,rr,nameCol-1); if(v&&isFloorText(v)){floorCol=nameCol-1; break;}} let curFloor=""; const collected=[]; for(let rr=h.row+1;rr<=h.row+60&&collected.length<40;rr++){const fRaw=floorCol?gridGet(grid,rr,floorCol):""; if(fRaw){const f=floorFromText(fRaw); if(f==="2"||f==="3") curFloor=f; else if(f==="same"){} else if(fRaw&&/^[２３23]階/.test(fRaw)) curFloor=f||curFloor;} let nRaw=gridGet(grid,rr,nameCol); if(!nRaw) continue; nRaw=nRaw.trim(); if(!nRaw) continue; if(isFloorText(nRaw)){const f=floorFromText(nRaw); if(f==="2"||f==="3") curFloor=f; continue;} if(groupKeyFromLabel(nRaw)) continue; if(isIgnoreName(nRaw)) continue; const m=/^([２３23]階)\s*(.+)$/.exec(nRaw); if(m){const f=floorFromText(m[1]); if(f==="2"||f==="3") curFloor=f; nRaw=m[2].trim(); if(!nRaw) continue;} if(isIgnoreName(nRaw)) continue; collected.push({id:uid(),name:nRaw,floor:curFloor});} result[key]=collected;} return {headers,result};}
-async function importExcelFile(file){try{const name=(file.name||"").toLowerCase(); let grid=null; if(name.endsWith(".csv")){const text=await file.text(); grid=parseCsvGrid(text);} else if(name.endsWith(".xlsx")){const buf=await file.arrayBuffer(); const files=await unzipXlsx(buf); grid=parseXlsxGrid(files);} else{dataMessage="エクセル（.xlsx）かCSVを選んでください。古い .xls のときは .xlsx か .csv で保存し直してください"; render(); return;} const {headers,result}=gridToGroups(grid); const foundKeys=GROUP_KEYS.filter(k=>headers[k]); if(!foundKeys.length){dataMessage="月・木・火・金・水・土の見出しが見つかりませんでした。見出しの下に名前がある表を選んでください"; render(); return;} pushHistory("読み込み前の状態"); const nextGroups={}; let counts=[]; for(const key of GROUP_KEYS){if(result[key]===null){nextGroups[key]=schedule.groups[key]; counts.push(`${GROUP_META[key].title}はそのまま`);} else{const rows=result[key].map(r=>({id:r.id,name:r.name,floor:r.floor})); while(rows.length<16) rows.push({id:uid(),name:"",floor:""}); nextGroups[key]={rows}; counts.push(`${GROUP_META[key].title} ${result[key].length}人`);}} schedule={...schedule,groups:nextGroups}; firstSave=false; scheduleSave(); dataMessage=`エクセルから読み込みました（${counts.join("・")}）`; render();}catch(e){dataMessage="エクセルから読み込めませんでした。エクセルで開いて .xlsx か .csv で保存し直して、もう一度選んでください"; render();}}
+async function importExcelFile(file){
+  try{
+    const name=(file.name||"").toLowerCase();
+    let sheets=null;
+    if(name.endsWith(".csv")){const text=await file.text(); const grid=parseCsvGrid(text); sheets=[{name:"CSV", grid:grid, index:0}];}
+    else if(name.endsWith(".xlsx")){const buf=await file.arrayBuffer(); const files=await unzipXlsx(buf); sheets=parseXlsxSheets(files);}
+    else{dataMessage="エクセル（.xlsx）かCSVを選んでください。古い .xls のときは .xlsx か .csv で保存し直してください"; render(); return;}
+    if(!sheets||!sheets.length){dataMessage="シートが見つかりませんでした。エクセルで開いて .xlsx で保存し直してください"; render(); return;}
+    const pending=buildPendingImport(sheets);
+    const hasMech=pending.mech&&Object.values(pending.mech.result).some(v=>v&&v.length);
+    const hasGeneral=pending.general&&["monThu","tueFri"].some(k=>pending.general.result[k]&&((pending.general.result[k].left||[]).length||(pending.general.result[k].right||[]).length));
+    const hasDiaper=pending.diapers.some(d=>d.entries.length);
+    if(!hasMech&&!hasGeneral&&!hasDiaper){dataMessage="月・木・火・金・水・土の見出しが見つかりませんでした。見出しの下に名前がある表を選んでください"; render(); return;}
+    pendingImport=pending;
+    showImportPreview(pending);
+  }catch(e){dataMessage="エクセルから読み込めませんでした。エクセルで開いて .xlsx か .csv で保存し直して、もう一度選んでください"; render();}
+}
 function restoreHistory(id){const entry=history.find(h=>h.id===id); if(!entry) return; pushHistory("戻す前の状態"); schedule=JSON.parse(JSON.stringify(entry.schedule)); firstSave=false; scheduleSave(); dataMessage="履歴に戻しました"; render();}
 function deleteHistory(id){history=history.filter(h=>h.id!==id); saveHistoryToStorage(); dataMessage="履歴を消しました"; render();}
 function toggleHistory(){historyOpen=!historyOpen; render();}
 function exportExcel(){try{const bytes=buildXlsx(schedule); const blob=new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="機械浴_曜日別利用者表.xlsx"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); exportMessage="エクセルで出しました";}catch(e){exportMessage="エクセルで出せませんでした";} render();}
+function buildCombinedXlsx(sched){
+  const enc=new TextEncoder(); const colLetter=n=>String.fromCharCode(65+n);
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="0"/><fonts count="4"><font><sz val="14"/><name val="Yu Gothic"/></font><font><b/><sz val="18"/><name val="Yu Gothic"/></font><font><b/><sz val="12"/><name val="Yu Gothic"/></font><font><sz val="14"/><name val="Yu Gothic"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDBE4EC"/><bgColor rgb="FFDBE4EC"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const makeSheet=(dimension, colsXml, rowsXml, mergesXml)=>{
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="${dimension}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${colsXml}</cols><sheetData>${rowsXml.join("")}</sheetData>${mergesXml}<pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="1"/></worksheet>`;
+  };
+  const mon=sched.general.monThu.rows, tue=sched.general.tueFri.rows;
+  const rowCountG=Math.max(mon.length, tue.length);
+  const rowsG=[];
+  let titleCellsG="";
+  for(let c=0;c<15;c++){let v="", s=0; if(c===0){v="一般浴（月・木）"; s=1;} else if(c===8){v="一般浴（火・金）"; s=1;} titleCellsG+=inlineCell(`${colLetter(c)}1`,s,v);}
+  rowsG.push(`<row r="1" ht="32">${titleCellsG}</row>`);
+  const monLeftPos=generalPosMap(mon,"leftName","leftFloor"); const monRightPos=generalPosMap(mon,"rightName","rightFloor");
+  const tueLeftPos=generalPosMap(tue,"leftName","leftFloor"); const tueRightPos=generalPosMap(tue,"rightName","rightFloor");
+  for(let i=0;i<rowCountG;i++){
+    const a=mon[i]||{leftName:"",leftFloor:"",rightName:"",rightFloor:""}; const b=tue[i]||{leftName:"",leftFloor:"",rightName:"",rightFloor:""};
+    const aLeftLabel=generalFloorLabel({floor:a.leftFloor},monLeftPos[i]||"none"); const aRightLabel=generalFloorLabel({floor:a.rightFloor},monRightPos[i]||"none");
+    const bLeftLabel=generalFloorLabel({floor:b.leftFloor},tueLeftPos[i]||"none"); const bRightLabel=generalFloorLabel({floor:b.rightFloor},tueRightPos[i]||"none");
+    const vals=[
+      {v:"",s:0},{v:aLeftLabel,s:3},{v:a.leftName||"",s:3},{v:"",s:0},{v:aRightLabel,s:3},{v:a.rightName||"",s:3},{v:"",s:0},
+      {v:"",s:0},
+      {v:"",s:0},{v:bLeftLabel,s:3},{v:b.leftName||"",s:3},{v:"",s:0},{v:bRightLabel,s:3},{v:b.rightName||"",s:3},{v:"",s:0}
+    ];
+    let cells=""; for(let c=0;c<15;c++) cells+=inlineCell(`${colLetter(c)}${2+i}`,vals[c].s,vals[c].v);
+    rowsG.push(`<row r="${2+i}" ht="28">${cells}</row>`);
+  }
+  const colsG=`<col min="1" max="1" width="5" customWidth="1"/><col min="2" max="2" width="7" customWidth="1"/><col min="3" max="3" width="14" customWidth="1"/><col min="4" max="4" width="5" customWidth="1"/><col min="5" max="5" width="7" customWidth="1"/><col min="6" max="6" width="14" customWidth="1"/><col min="7" max="7" width="5" customWidth="1"/><col min="8" max="8" width="8" customWidth="1"/><col min="9" max="9" width="5" customWidth="1"/><col min="10" max="10" width="7" customWidth="1"/><col min="11" max="11" width="14" customWidth="1"/><col min="12" max="12" width="5" customWidth="1"/><col min="13" max="13" width="7" customWidth="1"/><col min="14" max="14" width="14" customWidth="1"/><col min="15" max="15" width="5" customWidth="1"/>`;
+  const sheetG=makeSheet(`A1:O${1+rowCountG}`, colsG, rowsG, `<mergeCells count="2"><mergeCell ref="A1:G1"/><mergeCell ref="I1:O1"/></mergeCells>`);
+  const groupTitles={monThu:"月・木",tueFri:"火・金",wedSat:"水・土"};
+  const positions=GROUP_KEYS.map(k=>{
+    const rows=sched.groups[k].rows;
+    return rows.map((r,idx)=>{
+      if(!r.name.trim()||!r.floor) return "none";
+      const prev=rows[idx-1], next=rows[idx+1];
+      const prevSame=!!prev&&!!prev.name.trim()&&prev.floor===r.floor;
+      const nextSame=!!next&&!!next.name.trim()&&next.floor===r.floor;
+      return !prevSame&&!nextSame?"single":!prevSame?"top":!nextSame?"end":"middle";
+    });
+  });
+  const floorLabelFor=(gi,ri)=>{
+    const row=sched.groups[GROUP_KEYS[gi]].rows[ri];
+    if(!row||!row.name.trim()) return "";
+    const f=String(row.floor||"").trim();
+    if(f!=="2"&&f!=="3") return "";
+    const pos=positions[gi][ri];
+    return pos==="top"||pos==="single"?`${f}階`:"";
+  };
+  const rowsM=[];
+  let titleCellsM="";
+  for(let c=0;c<10;c++) titleCellsM+=inlineCell(`${colLetter(c)}1`,c===0?1:0,c===0?"機械浴":"");
+  rowsM.push(`<row r="1" ht="32">${titleCellsM}</row>`);
+  let groupCellsM="";
+  for(let c=0;c<10;c++){const gi=c===2?0:c===5?1:c===8?2:-1; groupCellsM+=inlineCell(`${colLetter(c)}2`,2,gi>=0?groupTitles[GROUP_KEYS[gi]]:"");}
+  rowsM.push(`<row r="2" ht="24">${groupCellsM}</row>`);
+  let headCellsM="";
+  for(let c=0;c<10;c++) headCellsM+=inlineCell(`${colLetter(c)}3`,0,"");
+  rowsM.push(`<row r="3" ht="24">${headCellsM}</row>`);
+  const rowCountM=Math.max(16,...GROUP_KEYS.map(k=>sched.groups[k].rows.length));
+  for(let i=0;i<rowCountM;i++){
+    let cells="";
+    for(let c=0;c<10;c++){
+      const ref=`${colLetter(c)}${4+i}`;
+      if(c===0||c===3||c===6||c===9){cells+=inlineCell(ref,0,""); continue;}
+      const gi=c<3?0:c<6?1:2;
+      const base=c<3?1:c<6?4:7;
+      const local=c-base;
+      const row=sched.groups[GROUP_KEYS[gi]].rows[i];
+      if(local===0) cells+=inlineCell(ref,3,floorLabelFor(gi,i));
+      else {
+        const rawName=row?String(row.name||""):"";
+        const cleanName=(rawName.trim()==="—"||rawName.trim()==="-"||rawName.trim()==="–"||rawName.trim()==="―"||rawName.trim()==="−")?"":rawName;
+        cells+=inlineCell(ref,3,cleanName);
+      }
+    }
+    rowsM.push(`<row r="${4+i}" ht="28">${cells}</row>`);
+  }
+  const colsM=`<col min="1" max="1" width="6" customWidth="1"/><col min="2" max="2" width="7" customWidth="1"/><col min="3" max="3" width="14" customWidth="1"/><col min="4" max="4" width="6" customWidth="1"/><col min="5" max="5" width="7" customWidth="1"/><col min="6" max="6" width="14" customWidth="1"/><col min="7" max="7" width="7.2" customWidth="1"/><col min="8" max="8" width="6" customWidth="1"/><col min="9" max="9" width="14" customWidth="1"/><col min="10" max="10" width="20" customWidth="1"/>`;
+  const sheetM=makeSheet(`A1:J${3+rowCountM}`, colsM, rowsM, `<mergeCells count="1"><mergeCell ref="A1:J1"/></mergeCells>`);
+  const makeDiaperSheet=(groupKey)=>{
+    const title=`オムツ表（${GROUP_META[groupKey].title}）`;
+    const persons=sched.groups[groupKey].rows.filter(r=>r.name.trim()).slice(0,18);
+    const rowCount=Math.ceil(persons.length/2);
+    const left=persons.slice(0,rowCount);
+    const right=persons.slice(rowCount);
+    const rowsD=[];
+    let titleCells="";
+    for(let c=0;c<6;c++) titleCells+=inlineCell(`${colLetter(c)}1`,c===0?1:0,c===0?title:"");
+    rowsD.push(`<row r="1" ht="32">${titleCells}</row>`);
+    const headers=["名前","サイズ","パットの種類","名前","サイズ","パットの種類"];
+    let headCells="";
+    for(let c=0;c<6;c++) headCells+=inlineCell(`${colLetter(c)}2`,2,headers[c]);
+    rowsD.push(`<row r="2" ht="24">${headCells}</row>`);
+    for(let i=0;i<rowCount;i++){
+      let cells="";
+      const vals=[left[i]?left[i].name:"",left[i]?getDiaper(left[i].id).size:"",left[i]?getDiaperPadText(left[i].id):"",right[i]?right[i].name:"",right[i]?getDiaper(right[i].id).size:"",right[i]?getDiaperPadText(right[i].id):""];
+      for(let c=0;c<6;c++) cells+=inlineCell(`${colLetter(c)}${3+i}`,3,vals[c]);
+      rowsD.push(`<row r="${3+i}" ht="28">${cells}</row>`);
+    }
+    const colsD=`<col min="1" max="1" width="14" customWidth="1"/><col min="2" max="2" width="11" customWidth="1"/><col min="3" max="3" width="26" customWidth="1"/><col min="4" max="4" width="14" customWidth="1"/><col min="5" max="5" width="11" customWidth="1"/><col min="6" max="6" width="26" customWidth="1"/>`;
+    return makeSheet(`A1:F${2+rowCount}`, colsD, rowsD, `<mergeCells count="1"><mergeCell ref="A1:F1"/></mergeCells>`);
+  };
+  const sheetD1=makeDiaperSheet("monThu");
+  const sheetD2=makeDiaperSheet("tueFri");
+  const workbook=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="一般浴" sheetId="1" r:id="rId1"/><sheet name="機械浴" sheetId="2" r:id="rId2"/><sheet name="オムツ（月・木）" sheetId="3" r:id="rId3"/><sheet name="オムツ（火・金）" sheetId="4" r:id="rId4"/></sheets></workbook>`;
+  const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+  const workbookRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/><Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet4.xml"/><Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+  const contentTypes=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet4.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
+  return buildZip([{name:"[Content_Types].xml",data:enc.encode(contentTypes)},{name:"_rels/.rels",data:enc.encode(rels)},{name:"xl/workbook.xml",data:enc.encode(workbook)},{name:"xl/_rels/workbook.xml.rels",data:enc.encode(workbookRels)},{name:"xl/worksheets/sheet1.xml",data:enc.encode(sheetG)},{name:"xl/worksheets/sheet2.xml",data:enc.encode(sheetM)},{name:"xl/worksheets/sheet3.xml",data:enc.encode(sheetD1)},{name:"xl/worksheets/sheet4.xml",data:enc.encode(sheetD2)},{name:"xl/styles.xml",data:enc.encode(styles)}]);
+}
+function exportCombinedExcel(){
+  try{
+    const bytes=buildCombinedXlsx(schedule);
+    const blob=new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url; a.download="一般浴_機械浴_オムツ_4シート.xlsx";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    exportMessage="エクセル（4シート）で出しました";
+    diaperExportMessage="エクセル（4シート）で出しました";
+    generalExportMessage="エクセル（4シート）で出しました";
+  }catch(e){ exportMessage="エクセルで出せませんでした"; }
+  render();
+}
+
 function setPending(v){pending=v}
 
 // --- オムツ表 ---
@@ -1261,6 +1995,13 @@ document.getElementById("excelBtn").onclick=exportExcel;
 document.getElementById("exportDataBtn").onclick=exportData;
 document.getElementById("importDataBtn").onclick=()=>{document.getElementById("importDataFile").click();};
 document.getElementById("importExcelBtn").onclick=()=>{document.getElementById("importExcelFile").click();};
+  const _cb=document.getElementById("exportCombinedExcelBtn"); if(_cb) _cb.onclick=exportCombinedExcel;
+  const _dib=document.getElementById("diaperImportExcelBtn"); if(_dib) _dib.onclick=()=>{document.getElementById("importExcelFile").click();};
+  const _dcb=document.getElementById("diaperExportCombinedBtn"); if(_dcb) _dcb.onclick=exportCombinedExcel;
+  const _gib=document.getElementById("generalImportExcelBtn"); if(_gib) _gib.onclick=()=>{document.getElementById("importExcelFile").click();};
+  const _gcb=document.getElementById("generalExportCombinedBtn"); if(_gcb) _gcb.onclick=exportCombinedExcel;
+  const _ipc=document.getElementById("importPreviewCancelBtn"); if(_ipc) _ipc.onclick=()=>{hideImportPreview(); dataMessage="読み込みをやめました"; render();};
+  const _ipf=document.getElementById("importPreviewConfirmBtn"); if(_ipf) _ipf.onclick=applyImportPreview;
 document.getElementById("importExcelFile").onchange=(e)=>{const f=e.target.files&&e.target.files[0]; if(!f) return; importExcelFile(f); e.target.value="";};
 document.getElementById("importDataFile").onchange=(e)=>{const f=e.target.files&&e.target.files[0]; if(!f) return; const reader=new FileReader(); reader.onload=()=>{importDataFromText(String(reader.result||""));}; reader.readAsText(f); e.target.value="";};
 document.getElementById("saveHistoryBtn").onclick=()=>{pushHistory("手動で残した状態"); dataMessage="履歴に残しました"; render();};
@@ -1334,7 +2075,7 @@ window.addEventListener("afterprint",()=>{try{delete document.body.dataset.print
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
-<div class="version-label">v2026.12.02-10 ・ 機械浴／オムツ表／一般浴 ・ 真ん中で折ると左に月・木と火・金、右に水・土</div>
+<div class="version-label">v2026.12.02-11 ・ 機械浴／オムツ表／一般浴 ・ 真ん中で折ると左に月・木と火・金、右に水・土</div>
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
 
 </body></html>
