@@ -1,4 +1,4 @@
-<!-- VERSION: v2026-12-02 最新版（移す先も黄色） -->
+<!-- VERSION: v2026-12-02 最新版（パット選択＋自由記入） -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -206,6 +206,9 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .diaper-select:focus{outline:2px solid var(--accent);background:#fff;border-radius:3px}
 .diaper-select:disabled{cursor:default;color:#9aa6b2}
 .diaper-input{width:100%;min-width:0;border:1px solid transparent;background:transparent;font-size:.92em;text-align:center;padding:6px 4px;color:var(--ink)}
+.diaper-pad-cell{flex-direction:column;justify-content:center;gap:2px}
+.diaper-pad-cell .diaper-select,.diaper-pad-cell .diaper-input{padding:4px 2px}
+.diaper-pad-free .diaper-pad-free-input{border-top:1px dashed #c9a400;background:#fffbe6}
 .diaper-input:focus{outline:2px solid var(--accent);background:#fff;border-radius:3px}
 .diaper-input:disabled{cursor:default}
 .diaper-input::placeholder{color:#9aa6b2}
@@ -220,9 +223,11 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .diaper-sheet{width:285mm!important;height:auto!important;min-height:198mm!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important;font-size:var(--fs)!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .diaper-table{margin-top:0!important}
 .diaper-select,.diaper-input{appearance:none!important;-webkit-appearance:none!important;border:0!important;background:transparent!important;padding:0!important}
+.diaper-pad-free .diaper-pad-select{display:none!important}
 .diaper-select::-ms-expand{display:none!important}
 .diaper-input::placeholder{color:transparent!important}
 .diaper-select:disabled{color:var(--ink)!important}
+.print-preview-paper .diaper-pad-free .diaper-pad-select{display:none!important}
 }
 
 
@@ -438,7 +443,7 @@ html.print-a5 .diaper-sheet{zoom:.685!important}
 <button class="action-btn" id="diaperBulkExportBtn" type="button">データを出す（一括）</button>
 <button class="action-btn" id="diaperBulkImportBtn" type="button">データを読み込む（一括）</button><input type="file" id="diaperBulkImportFile" accept=".json,application/json" style="display:none">
 </div><div class="more-row print-preview-row"><button class="action-btn" id="diaperPreviewA4Btn" type="button">プレビュー A4</button><span class="preview-state off" id="diaperPreviewA4State">オフ</span><span class="export-note">押した時点の表が下に表示されます</span></div><div class="print-preview-box" id="diaperPreviewBox"><div class="print-preview-label" id="diaperPreviewLabel"></div><div class="print-preview-paper" id="diaperPreviewPaper"></div></div>
-<div class="diaper-note">サイズは S・M・L・リハパンから選びます。パットの種類は自由に入力できます。方向キー（↑↓←→）で、サイズ・パットの枠を上下左右に移動できます。サイズの枠では ↑↓ はサイズの変更に使います。表はA4横・人数に合わせて行数が変わります（最大9行・最大18人）です。左の列を上から下まで埋めてから、右の列に続きます。奇数のときは右下が空欄になります。</div></div>
+<div class="diaper-note">パットの種類は 白２回・白４回・ミドリ・グレー・青・特多・１０回・１２回から選びます。自由記入を選ぶと自由に書けます。自由記入の文字は残ります。サイズは S・M・L・リハパンから選びます。方向キー（↑↓←→）で、サイズ・パットの枠を上下左右に移動できます。サイズの枠では ↑↓ はサイズの変更に使います。表はA4横・人数に合わせて行数が変わります（最大9行・最大18人）です。左の列を上から下まで埋めてから、右の列に続きます。奇数のときは右下が空欄になります。</div></div>
 <div class="diaper-warning" id="diaperOverNote" style="display:none"></div>
 </div></header>
 <main class="stage"><article class="diaper-sheet" id="diaperSheet"><div class="sheet-head"><h1 class="sheet-title" id="diaperSheetTitle">オムツ表</h1></div><div class="diaper-table" id="diaperTable"></div></article></main>
@@ -475,7 +480,7 @@ const GENERAL_KEYS=["monThu","tueFri"];
 const blankGeneralRows=()=>Array.from({length:12},()=>({id:uid(),leftName:"",leftFloor:"",rightName:"",rightFloor:""}));
 const normalizeGeneralFloor=v=>{const s=String(v||"").trim(); if(s==="2階"||s==="2") return "2"; if(s==="3階"||s==="3") return "3"; return "";};
 function defaultSchedule(){return {fontSize:17,nameFontSize:17,diapers:{},general:{monThu:{rows:blankGeneralRows()},tueFri:{rows:blankGeneralRows()}},groups:{monThu:{rows:blankRows()},tueFri:{rows:blankRows()},wedSat:{rows:blankRows()}}}}
-function normalize(v){const base=defaultSchedule(); if(!v||typeof v!=="object") return base; const s=v; const groups={...base.groups}; GROUP_KEYS.forEach(k=>{const g=s.groups?.[k]; if(g){groups[k]={rows:Array.isArray(g.rows)&&g.rows.length?g.rows.map(r=>{const raw=String(r?.floor||""); const floor=raw==="2階"||raw==="2"?"2":raw==="3階"||raw==="3"?"3":""; return {id:String(r?.id||uid()),name:String(r?.name||""),floor}}):blankRows()}}}); const diapers={}; if(s.diapers&&typeof s.diapers==="object"){Object.keys(s.diapers).forEach(id=>{const d=s.diapers[id]||{}; const size=String(d.size||""); diapers[String(id)]={size:(size==="S"||size==="M"||size==="L"||size==="リハパン")?size:"",pad:String(d.pad||"")};});} const general={}; GENERAL_KEYS.forEach(k=>{const g=s.general&&s.general[k]; if(g&&Array.isArray(g.rows)&&g.rows.length){general[k]={rows:g.rows.map(r=>({id:String(r?.id||uid()),leftName:String(r?.leftName||""),leftFloor:normalizeGeneralFloor(r?.leftFloor),rightName:String(r?.rightName||""),rightFloor:normalizeGeneralFloor(r?.rightFloor)}))};} else {general[k]={rows:blankGeneralRows()};}}); return {fontSize:typeof s.fontSize==="number"&&s.fontSize>=12&&s.fontSize<=24?s.fontSize:17,nameFontSize:typeof s.nameFontSize==="number"&&s.nameFontSize>=12&&s.nameFontSize<=35?s.nameFontSize:17,diapers,general,groups};}
+function normalize(v){const base=defaultSchedule(); if(!v||typeof v!=="object") return base; const s=v; const groups={...base.groups}; GROUP_KEYS.forEach(k=>{const g=s.groups?.[k]; if(g){groups[k]={rows:Array.isArray(g.rows)&&g.rows.length?g.rows.map(r=>{const raw=String(r?.floor||""); const floor=raw==="2階"||raw==="2"?"2":raw==="3階"||raw==="3"?"3":""; return {id:String(r?.id||uid()),name:String(r?.name||""),floor}}):blankRows()}}}); const diapers={}; if(s.diapers&&typeof s.diapers==="object"){Object.keys(s.diapers).forEach(id=>{const d=s.diapers[id]||{}; const sizeRaw=String(d.size||""); const size=(sizeRaw==="S"||sizeRaw==="M"||sizeRaw==="L"||sizeRaw==="リハパン")?sizeRaw:""; const padRaw=String(d.pad||""); const padFreeRaw=String(d.padFree||""); let padSelect; if(d.padSelect===undefined||d.padSelect===null){if(padRaw==="") padSelect=""; else if(DIAPER_PADS.includes(padRaw)) padSelect=padRaw; else padSelect=DIAPER_PAD_FREE;} else {padSelect=String(d.padSelect); if(padSelect!==DIAPER_PAD_FREE&&!DIAPER_PADS.includes(padSelect)){if(padRaw==="") padSelect=""; else if(DIAPER_PADS.includes(padRaw)) padSelect=padRaw; else padSelect=DIAPER_PAD_FREE;}} let padFree=padFreeRaw; if(!padFree&&padSelect===DIAPER_PAD_FREE&&padRaw&&!DIAPER_PADS.includes(padRaw)) padFree=padRaw; let pad=padRaw; if(padSelect===DIAPER_PAD_FREE) pad=padFree; else if(DIAPER_PADS.includes(padSelect)) pad=padSelect; else pad=""; diapers[String(id)]={size,pad,padFree,padSelect};});} const general={}; GENERAL_KEYS.forEach(k=>{const g=s.general&&s.general[k]; if(g&&Array.isArray(g.rows)&&g.rows.length){general[k]={rows:g.rows.map(r=>({id:String(r?.id||uid()),leftName:String(r?.leftName||""),leftFloor:normalizeGeneralFloor(r?.leftFloor),rightName:String(r?.rightName||""),rightFloor:normalizeGeneralFloor(r?.rightFloor)}))};} else {general[k]={rows:blankGeneralRows()};}}); return {fontSize:typeof s.fontSize==="number"&&s.fontSize>=12&&s.fontSize<=24?s.fontSize:17,nameFontSize:typeof s.nameFontSize==="number"&&s.nameFontSize>=12&&s.nameFontSize<=35?s.nameFontSize:17,diapers,general,groups};}
 // --- XLSX builder (same as Ui 16) ---
 const CRC_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=(d)=>{let c=0xffffffff;for(let i=0;i<d.length;i++)c=CRC_TABLE[(c^d[i])&0xff]^(c>>>8);return (c^0xffffffff)>>>0};
@@ -678,8 +683,10 @@ function setPending(v){pending=v}
 
 // --- オムツ表 ---
 const DIAPER_SIZES=["","S","M","L","リハパン"];
-function getDiaper(id){const d=schedule.diapers&&schedule.diapers[id]; if(!d) return {size:"",pad:""}; const size=String(d.size||""); return {size:(size==="S"||size==="M"||size==="L"||size==="リハパン")?size:"",pad:String(d.pad||"")};}
-function setDiaper(id,field,value){if(!schedule.diapers) schedule.diapers={}; const cur=getDiaper(id); schedule.diapers[id]={...cur,[field]:value}; scheduleSave();}
+const DIAPER_PADS=["","白２回","白４回","ミドリ","グレー","青","特多","１０回","１２回"];
+const DIAPER_PAD_FREE="自由記入";
+function getDiaper(id){const d=schedule.diapers&&schedule.diapers[id]; if(!d) return {size:"",pad:"",padFree:"",padSelect:""}; const sizeRaw=String(d.size||""); const size=(sizeRaw==="S"||sizeRaw==="M"||sizeRaw==="L"||sizeRaw==="リハパン")?sizeRaw:""; const padRaw=String(d.pad||""); const padFreeRaw=String(d.padFree||""); let padSelect; if(d.padSelect===undefined||d.padSelect===null){if(padRaw==="") padSelect=""; else if(DIAPER_PADS.includes(padRaw)) padSelect=padRaw; else padSelect=DIAPER_PAD_FREE;} else {padSelect=String(d.padSelect); if(padSelect!==DIAPER_PAD_FREE&&!DIAPER_PADS.includes(padSelect)){if(padRaw==="") padSelect=""; else if(DIAPER_PADS.includes(padRaw)) padSelect=padRaw; else padSelect=DIAPER_PAD_FREE;}} let padFree=padFreeRaw; if(!padFree&&padSelect===DIAPER_PAD_FREE&&padRaw&&!DIAPER_PADS.includes(padRaw)) padFree=padRaw; let pad=padRaw; if(padSelect===DIAPER_PAD_FREE) pad=padFree; else if(DIAPER_PADS.includes(padSelect)) pad=padSelect; else pad=""; return {size,pad,padFree,padSelect};}
+function setDiaper(id,field,value){if(!schedule.diapers) schedule.diapers={}; const cur=getDiaper(id); let next={...cur}; if(field==="padSelect"){const v=String(value||""); if(v===DIAPER_PAD_FREE){next.padSelect=DIAPER_PAD_FREE; next.pad=cur.padFree;} else {next.padSelect=v; next.pad=v;}} else if(field==="padFree"){const v=String(value||""); next.padFree=v; next.pad=v; next.padSelect=DIAPER_PAD_FREE;} else if(field==="pad"){const v=String(value||""); if(DIAPER_PADS.includes(v)){next.pad=v; next.padSelect=v;} else if(v===""){next.pad=""; next.padSelect="";} else {next.pad=v; next.padFree=v; next.padSelect=DIAPER_PAD_FREE;}} else {next[field]=value;} schedule.diapers[id]=next; scheduleSave();}
 function switchPage(page){resetForSwitch(); currentPage=page; render();}
 function switchDiaperGroup(g){resetForSwitch(); currentDiaperGroup=g; render();}
 function renderDiaper(){
@@ -708,10 +715,16 @@ function renderDiaper(){
       DIAPER_SIZES.forEach(sz=>{const opt=document.createElement("option"); opt.value=sz; opt.textContent=sz===""?"—":sz; sel.appendChild(opt);});
       if(person){sel.value=getDiaper(person.id).size; sel.onchange=e=>{setDiaper(person.id,"size",e.target.value);}; sel.onkeydown=e=>{if(!isArrowKey(e.key)) return; if(e.key==="ArrowUp"||e.key==="ArrowDown") return; e.preventDefault(); moveDiaperFocus(i,diaperSizeCol,arrowDir(e.key));};}
       sizeCell.appendChild(sel); rowEl.appendChild(sizeCell);
-      const padCell=document.createElement("div"); padCell.className="diaper-cell";
-      const inp=document.createElement("input"); inp.className="diaper-input"; inp.type="text"; inp.placeholder=person?"パットの種類":""; inp.disabled=!person;
-      if(person){inp.value=getDiaper(person.id).pad; inp.oninput=e=>{setDiaper(person.id,"pad",e.target.value);}; inp.onchange=e=>{setDiaper(person.id,"pad",e.target.value);}; inp.onkeydown=e=>{if(!isArrowKey(e.key)) return; if(e.isComposing||e.keyCode===229) return; if(e.key==="ArrowLeft"&&!caretAtStart(e.target)) return; if(e.key==="ArrowRight"&&!caretAtEnd(e.target)) return; e.preventDefault(); moveDiaperFocus(i,diaperPadCol,arrowDir(e.key));};}
-      padCell.appendChild(inp); rowEl.appendChild(padCell);
+      const padCell=document.createElement("div"); padCell.className="diaper-cell diaper-pad-cell";
+      const curPad=person?getDiaper(person.id):{pad:"",padFree:"",padSelect:""};
+      const padSel=document.createElement("select"); padSel.className="diaper-select diaper-pad-select"; padSel.disabled=!person;
+      DIAPER_PADS.forEach(pv=>{const opt=document.createElement("option"); opt.value=pv; opt.textContent=pv===""?"—":pv; padSel.appendChild(opt);});
+      const freeOpt=document.createElement("option"); freeOpt.value=DIAPER_PAD_FREE; freeOpt.textContent=DIAPER_PAD_FREE; padSel.appendChild(freeOpt);
+      const makeFreeInput=()=>{const inp=document.createElement("input"); inp.className="diaper-input diaper-pad-free-input"; inp.type="text"; inp.placeholder="自由に書く"; inp.value=getDiaper(person.id).padFree; inp.oninput=e=>{setDiaper(person.id,"padFree",e.target.value);}; inp.onchange=e=>{setDiaper(person.id,"padFree",e.target.value);}; inp.onkeydown=e=>{if(!isArrowKey(e.key)) return; if(e.isComposing||e.keyCode===229) return; if(e.key==="ArrowLeft"&&!caretAtStart(e.target)) return; if(e.key==="ArrowRight"&&!caretAtEnd(e.target)) return; e.preventDefault(); moveDiaperFocus(i,diaperPadCol,arrowDir(e.key));}; return inp;};
+      if(person){padSel.value=curPad.padSelect; padSel.onchange=e=>{const v=e.target.value; setDiaper(person.id,"padSelect",v); const ex=padCell.querySelector(".diaper-pad-free-input"); if(v===DIAPER_PAD_FREE){padCell.classList.add("diaper-pad-free"); if(!ex){const inp=makeFreeInput(); padCell.appendChild(inp); setTimeout(()=>inp.focus(),0);}} else {padCell.classList.remove("diaper-pad-free"); if(ex) ex.remove();}}; padSel.onkeydown=e=>{if(!isArrowKey(e.key)) return; if(e.isComposing||e.keyCode===229) return; if(e.key==="ArrowLeft"&&!caretAtStart(e.target)) return; if(e.key==="ArrowRight"&&!caretAtEnd(e.target)) return; e.preventDefault(); moveDiaperFocus(i,diaperPadCol,arrowDir(e.key));};}
+      padCell.appendChild(padSel);
+      if(person&&curPad.padSelect===DIAPER_PAD_FREE){padCell.classList.add("diaper-pad-free"); padCell.appendChild(makeFreeInput());}
+      rowEl.appendChild(padCell);
     });
     table.appendChild(rowEl);
   }
@@ -1521,6 +1534,6 @@ document.getElementById("diaperMoreBtn").onclick=()=>toggleMore("diaperMorePanel
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
-<div class="version-label">v2026-12-02 最新版（移す先も黄色）</div>
+<div class="version-label">v2026-12-02 最新版（パット選択＋自由記入）</div>
 </body>
 </html>
