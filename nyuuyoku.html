@@ -1,4 +1,4 @@
-<!-- VERSION: v2026-12-02 最新版（オムツエクセル左右空白） -->
+<!-- VERSION: v2026-12-02 最新版（入れたい位置の説明） -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -86,6 +86,8 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .dot.busy{background:#e3a62f;box-shadow:0 0 0 4px #fff2cf}
 .dot.error{background:#b64a4a;box-shadow:0 0 0 4px #f7dddd}
 .help-toggle{border:0;background:transparent;color:var(--accent);font-weight:700;padding:8px 0 0;font-size:14px}
+.machine-help-row{margin-top:12px;border-top:1px dashed #cbd5e1;padding-top:10px}
+.machine-help-row .help-toggle{padding:0}
 .help-box{margin-top:10px;padding:12px 14px;border-radius:8px;background:var(--accent-soft);color:#24394e;font-size:15px;line-height:1.8}
 .help-box strong{color:var(--accent)}
 .history-box{margin-top:10px;padding:12px 14px;border-radius:8px;background:#fff8e6;color:#24394e;font-size:14px;line-height:1.7;border:1px solid #ecd9a8}
@@ -382,10 +384,10 @@ html.print-a5 .diaper-sheet{zoom:.685!important}
 <button class="action-btn primary excel-btn" id="excelBtn">エクセルで出す</button>
 <button class="action-btn primary" id="machinePrintA4Btn" type="button">A4横で印刷</button>
 <button class="action-btn" id="machineMoreBtn" type="button" aria-expanded="false">その他・説明 ▽</button>
-<button class="help-toggle" id="helpToggle">つかいかた ▼</button>
-<span class="main-hint">名前を入れるときは、表の上の「＋ 新しく名前を入れる」</span>
+
+<span class="main-hint">入れたい位置に入れる時は、表の上の「＋ 新しく名前を入れる」→ 入れたい行をおす</span>
 </div>
-<div class="more-panel" id="machineMorePanel"><div class="more-row"><button class="action-btn" id="machinePrintA5Btn" type="button" title="印刷ダイアログで用紙をA5横にしてください">A5横で印刷</button><span class="export-note">A5のときは印刷ダイアログで用紙をA5横にしてください</span></div><div class="more-row print-preview-row"><button class="action-btn" id="machinePreviewA4Btn" type="button">プレビュー A4</button><span class="preview-state off" id="machinePreviewA4State">オフ</span><button class="action-btn" id="machinePreviewA5Btn" type="button">プレビュー A5</button><span class="preview-state off" id="machinePreviewA5State">オフ</span><span class="export-note">押した時点の表が下に表示されます</span></div><div class="print-preview-box" id="machinePreviewBox"><div class="print-preview-label" id="machinePreviewLabel"></div><div class="print-preview-paper" id="machinePreviewPaper"></div></div></div>
+<div class="more-panel" id="machineMorePanel"><div class="more-row"><button class="action-btn" id="machinePrintA5Btn" type="button" title="印刷ダイアログで用紙をA5横にしてください">A5横で印刷</button><span class="export-note">A5のときは印刷ダイアログで用紙をA5横にしてください</span></div><div class="more-row print-preview-row"><button class="action-btn" id="machinePreviewA4Btn" type="button">プレビュー A4</button><span class="preview-state off" id="machinePreviewA4State">オフ</span><button class="action-btn" id="machinePreviewA5Btn" type="button">プレビュー A5</button><span class="preview-state off" id="machinePreviewA5State">オフ</span><span class="export-note">押した時点の表が下に表示されます</span></div><div class="print-preview-box" id="machinePreviewBox"><div class="print-preview-label" id="machinePreviewLabel"></div><div class="print-preview-paper" id="machinePreviewPaper"></div></div><div class="more-row machine-help-row"><button class="help-toggle" id="helpToggle">機械浴の画面のつかいかた ▼</button></div><div class="help-box" id="helpBox" style="display:none"><ol class="help-list"><li><strong>入れたい位置に入れる時：</strong>表の上の「＋ 新しく名前を入れる」をおしてください。入れたい位置の行をおしてください。その上に黄色い空きができます。名前を打って「確定」をおしてください。名前の入力中にEnterをおすと、次の行に移ります。</li><li><strong>順番を変える：</strong>行の「↑」「↓」をおすと、名前が1つ上・下に動きます。つまんで動かすこともできます。</li><li><strong>名前を消す：</strong>消したい行の「×」をおしてください。</li><li><strong>移す：</strong>上の大きな「⇄ 移す」をおして、移す人を選んでください。次に移す先の行をおして、「確定」をおしてください。選び直すときは「選び直す」をおしてください。</li><li><strong>データを出す・読み込む：</strong>「データ・履歴・設定」を開いて「データを出す」をおすと、今の表がファイル（.json）で出ます。別の日や別の機械で「データを読み込む」をおして、そのファイルを選ぶと、表がそのときの状態に戻ります。</li><li><strong>エクセルから読み込む：</strong>「データ・履歴・設定」を開いて「エクセルから読み込む」をおして、今あるエクセル（.xlsx）かCSVを選んでください。機械浴・オムツ表・一般浴のどのエクセルでも読めます。機械浴は「月・木」「火・金」「水・土」の見出しの下にある名前と、その左の「2階」「3階」を読み込みます。オムツ表は「名前・サイズ・パットの種類」を読み込みます（曜日は表のタイトルで判断します。名前が機械浴にある人は、その人のフロアはそのまま残ります）。一般浴は「名前・フロア」を読み込みます。見出しが見つからなかった曜日・表はそのまま残ります。読み込む前に今の表は履歴に残るので、間違えても「履歴を見る」から戻せます。古い .xls のときは、エクセルで開いて「名前を付けて保存」で .xlsx か .csv にしてから選んでください。オムツ表・一般浴のページの上にも、同じ「エクセルから読み込む」があります。</li><li><strong>方向キーで枠を移動：</strong>方向キー（↑↓←→）で、フロア・名前・サイズ・パットの枠を上下左右に移動できます。機械浴では ←→ でとなりの曜日にも移ります。一般浴では ←→ で左・右の列や、となりの表（月・木 ⇔ 火・金）にも移ります。名前を直しているとき、←→ は文字の端にいるときだけ枠を移動して、それ以外は文字の中を動きます。サイズの枠では ↑↓ はサイズの変更に使います。黄色い空き（新しく入れる途中）では、方向キーでその空き自体が上下左右に移動します。</li><li><strong>履歴：</strong>「データ・履歴・設定」を開いて「今を履歴に残す」をおすと、今の表がこのアプリの中に残ります。「履歴を見る」で前の表に戻せます。全部消す・はじめに戻す・データを読み込む前にも、自動で履歴に残ります。</li><li><strong>フロア：</strong>名前の左の細い列をおすたびに、空欄 →「2階」→「3階」→ 空欄と変わります。同じフロアが続く所は名前のセルだけが1つの太い黒枠で囲まれます。まとまりの一番上の行に「2階」・「3階」が出ます。同じフロアの間に入れた新しい名前は、上の行と同じフロアになります。</li></ol><p class="help-note">紙にするときは、上の「A4横で印刷」をおしてください。A5で出したいときは「その他・説明」を開いて「A5横で印刷」をおしてください。A5のときは印刷ダイアログで用紙をA5横にしてください。</p></div></div>
 <button class="settings-toggle" id="settingsToggle">データ・履歴・設定 ▼</button>
 <div class="settings-panel" id="settingsPanel" style="display:none">
 <div class="settings-group"><div class="settings-label">文字の大きさ</div><div class="font-controls">
@@ -398,7 +400,7 @@ html.print-a5 .diaper-sheet{zoom:.685!important}
 </div>
 <div class="move-banner" id="moveBanner" style="display:none"></div>
 <div class="confirm-bar" id="confirmBar" style="display:none"></div>
-<div class="help-box" id="helpBox" style="display:none"><ol class="help-list"><li><strong>名前を入れる：</strong>表の上の「＋ 新しく名前を入れる」をおしてください。入れたい場所の行をおしてください。その上に黄色い空きができます。名前を打って「確定」をおしてください。名前の入力中にEnterをおすと、次の行に移ります。</li><li><strong>順番を変える：</strong>行の「↑」「↓」をおすと、名前が1つ上・下に動きます。つまんで動かすこともできます。</li><li><strong>名前を消す：</strong>消したい行の「×」をおしてください。</li><li><strong>移す：</strong>上の大きな「⇄ 移す」をおして、移す人を選んでください。次に移す先の行をおして、「確定」をおしてください。選び直すときは「選び直す」をおしてください。</li><li><strong>データを出す・読み込む：</strong>「データ・履歴・設定」を開いて「データを出す」をおすと、今の表がファイル（.json）で出ます。別の日や別の機械で「データを読み込む」をおして、そのファイルを選ぶと、表がそのときの状態に戻ります。</li><li><strong>エクセルから読み込む：</strong>「データ・履歴・設定」を開いて「エクセルから読み込む」をおして、今あるエクセル（.xlsx）かCSVを選んでください。機械浴・オムツ表・一般浴のどのエクセルでも読めます。機械浴は「月・木」「火・金」「水・土」の見出しの下にある名前と、その左の「2階」「3階」を読み込みます。オムツ表は「名前・サイズ・パットの種類」を読み込みます（曜日は表のタイトルで判断します。名前が機械浴にある人は、その人のフロアはそのまま残ります）。一般浴は「名前・フロア」を読み込みます。見出しが見つからなかった曜日・表はそのまま残ります。読み込む前に今の表は履歴に残るので、間違えても「履歴を見る」から戻せます。古い .xls のときは、エクセルで開いて「名前を付けて保存」で .xlsx か .csv にしてから選んでください。オムツ表・一般浴のページの上にも、同じ「エクセルから読み込む」があります。</li><li><strong>方向キーで枠を移動：</strong>方向キー（↑↓←→）で、フロア・名前・サイズ・パットの枠を上下左右に移動できます。機械浴では ←→ でとなりの曜日にも移ります。一般浴では ←→ で左・右の列や、となりの表（月・木 ⇔ 火・金）にも移ります。名前を直しているとき、←→ は文字の端にいるときだけ枠を移動して、それ以外は文字の中を動きます。サイズの枠では ↑↓ はサイズの変更に使います。黄色い空き（新しく入れる途中）では、方向キーでその空き自体が上下左右に移動します。</li><li><strong>履歴：</strong>「データ・履歴・設定」を開いて「今を履歴に残す」をおすと、今の表がこのアプリの中に残ります。「履歴を見る」で前の表に戻せます。全部消す・はじめに戻す・データを読み込む前にも、自動で履歴に残ります。</li><li><strong>フロア：</strong>名前の左の細い列をおすたびに、空欄 →「2階」→「3階」→ 空欄と変わります。同じフロアが続く所は名前のセルだけが1つの太い黒枠で囲まれます。まとまりの一番上の行に「2階」・「3階」が出ます。同じフロアの間に入れた新しい名前は、上の行と同じフロアになります。</li></ol><p class="help-note">紙にするときは、上の「A4横で印刷」をおしてください。A5で出したいときは「その他・説明」を開いて「A5横で印刷」をおしてください。A5のときは印刷ダイアログで用紙をA5横にしてください。</p></div>
+
 <div class="error-note" id="loadNote" style="display:none">保存したものを読んでいます…</div>
 </div></header>
 <main class="stage"><article class="sheet" id="sheet"><div class="sheet-head"><h1 class="sheet-title">機械浴</h1></div><div class="sheet-body"><div class="left-tables" id="leftTables"></div><div class="right-table" id="rightTable"></div><div class="fold" aria-hidden="true"><span>ここで折る</span></div></div></article></main>
@@ -1268,7 +1270,7 @@ function render(){
   const moveBtn=document.getElementById("moveBtn"); moveBtn.className="action-btn move-btn move-btn--hero"+(moveState?" move-btn--active":""); moveBtn.disabled=!!insertMode||!!pending;
   document.getElementById("clearBtn").disabled=!!moveState; document.getElementById("resetBtn").disabled=!!moveState;
   // help
-  document.getElementById("helpBox").style.display=helpOpen?"block":"none"; document.getElementById("helpToggle").textContent=`つかいかた ${helpOpen?"▲":"▼"}`;
+  document.getElementById("helpBox").style.display=helpOpen?"block":"none"; document.getElementById("helpToggle").textContent=`機械浴の画面のつかいかた ${helpOpen?"▲":"▼"}`;
   // confirm bar
   const cb=document.getElementById("confirmBar"); if(confirm){cb.style.display="flex"; cb.innerHTML=`<span>${confirm==="clear"?"名前を全部消します。文字の大きさはそのままです。":"表と文字の大きさを、はじめの状態に戻します。"}</span><button class="action-btn danger" id="confirmYes">${confirm==="clear"?"全部消す":"はじめに戻す"}</button><button class="action-btn" id="confirmNo">やめる</button>`; document.getElementById("confirmYes").onclick=()=>{confirm==="clear"?clearAll():resetAll()}; document.getElementById("confirmNo").onclick=()=>{confirm=null; render();};} else cb.style.display="none";
   // move banner
@@ -1292,7 +1294,7 @@ function render(){
     if(isInsertGroup||isPendingGroup){
       const b=document.createElement("div"); b.className=`insert-banner ${isInsertGroup?"insert-banner--select":"insert-banner--pending"}`;
       if(isPendingGroup) b.style.setProperty("--pending-index",Math.max(0,pendingIndex));
-      if(isInsertGroup){b.innerHTML=`<span>どこに入れますか？ 入れたい場所をおしてください</span><button class="insert-banner-btn" id="ibBottom">一番下に入れる</button><button class="insert-banner-btn cancel" id="ibCancel">やめる</button>`; b.querySelector("#ibBottom").onclick=()=>confirmInsertAtBottom(key); b.querySelector("#ibCancel").onclick=cancelInsert;}
+      if(isInsertGroup){b.innerHTML=`<span>どこに入れますか？ 入れたい位置の行をおしてください</span><button class="insert-banner-btn" id="ibBottom">一番下に入れる</button><button class="insert-banner-btn cancel" id="ibCancel">やめる</button>`; b.querySelector("#ibBottom").onclick=()=>confirmInsertAtBottom(key); b.querySelector("#ibCancel").onclick=cancelInsert;}
       else {b.innerHTML=`<button class="insert-banner-btn" id="ibName">名前入力</button><button class="insert-banner-btn cancel" id="ibCancel">キャンセル</button>`; b.querySelector("#ibName").onclick=()=>confirmPending(); b.querySelector("#ibCancel").onclick=cancelPending;}
       sec.appendChild(b);
     }
@@ -1439,7 +1441,7 @@ function updatePreviewButtons(){const map={machine:["a4","a5"],diaper:["a4"],gen
 function togglePrintPreview(page,size){if(previewState[page]===size){closePrintPreview(page);}else{buildPrintPreview(page,size);}}
 function closeAllPreviews(){["machine","diaper","general"].forEach(p=>{const box=document.getElementById(p+"PreviewBox"); if(box) box.classList.remove("open"); const paper=document.getElementById(p+"PreviewPaper"); if(paper) paper.innerHTML=""; previewState[p]=null;}); updatePreviewButtons();}
 function closeAllCollapsibles(){[["machineMorePanel","machineMoreBtn"],["diaperMorePanel","diaperMoreBtn"],["generalMorePanel","generalMoreBtn"]].forEach(([pid,bid])=>{const p=document.getElementById(pid); const b=document.getElementById(bid); if(p) p.classList.remove("open"); if(b){b.textContent="その他・説明 ▽"; b.setAttribute("aria-expanded","false");}});}
-function resetForSwitch(){closeAllPreviews(); closeAllCollapsibles(); if(insertMode){const {group,placeholderId}=insertMode; insertMode=null; insertHover=null; const g=schedule.groups[group]; if(g) g.rows=g.rows.filter(r=>r.id!==placeholderId);} if(pending){pendingBlurGuard=false; const {group,placeholderId}=pending; pending=null; const g=schedule.groups[group]; if(g) g.rows=g.rows.filter(r=>r.id!==placeholderId);} if(generalInsertMode){generalInsertMode=null;} if(generalPending){const {sheet,column,index}=generalPending; const list=generalGetColumnList(sheet,column); if(index>=0&&index<list.length) list.splice(index,1); generalPending=null; generalSetColumnList(sheet,column,list);} focusId=null; moveState=null; moveHover=null; scheduleSave();}
+function resetForSwitch(){helpOpen=false; closeAllPreviews(); closeAllCollapsibles(); if(insertMode){const {group,placeholderId}=insertMode; insertMode=null; insertHover=null; const g=schedule.groups[group]; if(g) g.rows=g.rows.filter(r=>r.id!==placeholderId);} if(pending){pendingBlurGuard=false; const {group,placeholderId}=pending; pending=null; const g=schedule.groups[group]; if(g) g.rows=g.rows.filter(r=>r.id!==placeholderId);} if(generalInsertMode){generalInsertMode=null;} if(generalPending){const {sheet,column,index}=generalPending; const list=generalGetColumnList(sheet,column); if(index>=0&&index<list.length) list.splice(index,1); generalPending=null; generalSetColumnList(sheet,column,list);} focusId=null; moveState=null; moveHover=null; scheduleSave();}
 function buildPrintPreview(page,size){
   const srcId=page==="machine"?"sheet":page==="diaper"?"diaperSheet":"generalDouble";
   const src=document.getElementById(srcId); if(!src) return;
@@ -1483,6 +1485,6 @@ document.getElementById("diaperMoreBtn").onclick=()=>toggleMore("diaperMorePanel
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
-<div class="version-label">v2026-12-02 最新版（オムツエクセル左右空白）</div>
+<div class="version-label">v2026-12-02 最新版（入れたい位置の説明）</div>
 </body>
 </html>
