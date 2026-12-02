@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>機械浴 曜日別 名前の表・オムツ表・一般浴 v2026.12.02-7</title>
+<title>機械浴 曜日別 名前の表・オムツ表・一般浴 v2026.12.02-8</title>
 <style>
 :root{--surface:#eef2f5;--paper:#fff;--ink:#17233a;--muted:#607083;--line:#9aaabb;--accent:#27689f;--accent-soft:#e7f0f7;--header:#dbe4ec;--danger:#a53f3f}
 *{box-sizing:border-box}
@@ -340,6 +340,9 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 .a4-preview-paper .general-double-gap{display:none!important}
 .a4-preview-paper .general-sheet{box-shadow:none!important}
 .a4-preview-paper .general-sheet .sheet-head .action-btn{display:none!important}
+/* 一般浴 プレビュー：フロア/名前の見出し行を非表示（編集画面はそのまま） */
+.a4-preview-paper .general-head-row{display:none!important}
+.a4-preview-paper .general-head-cell{display:none!important}
 .a4-preview-paper .sheet .roster-head{margin-top:calc(var(--row-h) * -0.5)!important;background:transparent!important;border:0!important;padding:0!important;display:grid!important;grid-template-columns:48px 1fr!important}
 .a4-preview-paper .sheet .roster-head-title{grid-column:2!important;max-width:calc(var(--name-box-w,10em) * 0.926)!important;width:100%!important;margin-left:8px!important;margin-right:auto!important;text-align:center!important;border:3px solid #000!important;background:#fff!important;padding:4px 2px!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:var(--row-h)!important;box-sizing:border-box!important}
 .a4-preview-paper .sheet .rows{padding-top:calc(var(--row-h) * 2)!important;margin-top:calc(var(--row-h) * -4)!important}
@@ -354,7 +357,6 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 .a4-preview-paper .column-head{border:0!important;background:transparent!important}
 .a4-preview-paper .column-head>span{visibility:hidden!important;border:0!important}
 .a4-preview-paper .sheet-head{border-bottom:0!important;box-shadow:none!important}
-/* プレビュー：フロア未指定でも名前は出す。空の行だけ透明 */
 .a4-preview-paper .name-cell:not(.group-single):not(.group-top):not(.group-middle):not(.group-end){border:0!important;box-shadow:none!important;background:transparent!important}
 .a4-preview-paper .row:not(.group-single):not(.group-top):not(.group-middle):not(.group-end) .name-cell{border:0!important;box-shadow:none!important}
 .a4-preview-paper .row:not(.group-single):not(.group-top):not(.group-middle):not(.group-end) .floor-cell{color:transparent!important}
@@ -379,6 +381,9 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
   #generalAddPersonMonThu,#generalAddPersonTueFri,.general-sheet .sheet-head .action-btn{display:none!important}
   .general-double-gap{display:none!important}
   .general-double{grid-template-columns:1fr 1fr!important;gap:12px!important}
+  /* 一般浴 印刷：フロア/名前の見出し行を非表示（編集画面はそのまま） */
+  .general-head-row{display:none!important}
+  .general-head-cell{display:none!important}
 }
 
 
@@ -395,7 +400,7 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 <div id="mainPage">
 <header class="toolbar"><div class="toolbar-card">
 <div class="toolbar-row">
-<div><div class="toolbar-title">機械浴 曜日別 名前の表 <span class="version-label-inline">v2026.12.02-7</span></div><div class="toolbar-sub" id="toolbarSub"></div></div>
+<div><div class="toolbar-title">機械浴 曜日別 名前の表 <span class="version-label-inline">v2026.12.02-8</span></div><div class="toolbar-sub" id="toolbarSub"></div></div>
 <div class="save-status" id="saveStatus"><span class="dot" id="saveDot"></span><span id="saveText"></span></div>
 </div>
 <div class="status-line"><span class="export-note" id="exportMsg"></span><span class="export-note" id="dataMsg"></span></div>
@@ -1280,7 +1285,7 @@ function openA4Preview(){
     });
     clone.querySelectorAll(".floor-cell--empty").forEach(c=>{c.style.color="transparent";});
   }catch(e){}
-  try{ clone.querySelectorAll("#generalAddPersonMonThu,#generalAddPersonTueFri,.general-sheet .sheet-head .action-btn").forEach(b=>{b.style.display="none";}); clone.querySelectorAll(".add-row").forEach(b=>{b.style.display="none";}); clone.querySelectorAll(".general-double-gap").forEach(g=>{g.style.display="none";}); }catch(e){}
+  try{ clone.querySelectorAll("#generalAddPersonMonThu,#generalAddPersonTueFri,.general-sheet .sheet-head .action-btn").forEach(b=>{b.style.display="none";}); clone.querySelectorAll(".add-row").forEach(b=>{b.style.display="none";}); clone.querySelectorAll(".general-double-gap").forEach(g=>{g.style.display="none";}); clone.querySelectorAll(".general-head-row").forEach(g=>{g.style.display="none";}); }catch(e){}
   content.appendChild(clone);
   const ov=document.getElementById("a4PreviewOverlay"); if(ov) ov.classList.add("open");
   try{document.body.style.overflow="hidden";}catch(e){}
@@ -1293,6 +1298,6 @@ window.addEventListener("afterprint",()=>{try{delete document.body.dataset.print
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
-<div class="version-label">v2026.12.02-7 ・ 機械浴／オムツ表／一般浴 ・ 真ん中で折ると左に月・木と火・金、右に水・土</div>
+<div class="version-label">v2026.12.02-8 ・ 機械浴／オムツ表／一般浴 ・ 真ん中で折ると左に月・木と火・金、右に水・土</div>
 </body>
 </html>
