@@ -225,6 +225,7 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .general-floor-btn{width:100%;min-width:0;border:0;background:transparent;font-size:.86em;font-weight:900;text-align:center;padding:5px 2px;color:var(--ink);cursor:pointer;line-height:1}
 .general-floor-btn:hover{background:#eef4f9}
 .general-floor-cell--empty{color:#b6c1cc;font-weight:400}
+.general-floor-cell--empty .general-floor-btn{color:#b6c1cc!important;font-weight:400}
 .general-name-input::placeholder{color:#9aa6b2;font-weight:400}
 @media(max-width:760px){
 .general-double{grid-template-columns:1fr;aspect-ratio:auto;gap:16px}
@@ -248,6 +249,7 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .general-floor-btn{appearance:none!important;-webkit-appearance:none!important;border:0!important;background:transparent!important;padding:0!important}
 .general-name-input::placeholder{color:transparent!important}
 .general-floor-cell--empty{color:transparent!important}
+.general-floor-cell--empty .general-floor-btn{color:transparent!important}
 .general-move-btn,.general-insert-banner,.general-pending-actions{display:none!important}.general-name-cell.general-move-dest,.general-name-cell.general-move-selected{background:transparent!important;box-shadow:none!important}.general-name-cell.general-move-selected::after,.general-name-cell.general-move-dest::after{display:none!important}
 .general-right-blank-cell{border:0!important}
 .general-name-cell.group-single{border:2.5px solid #000!important}
@@ -296,12 +298,22 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 .name-cell.group-single{border:2.5px solid #000!important}.name-cell.group-top{border:2.5px solid #000!important;border-bottom:0!important}.name-cell.group-middle{border-left:2.5px solid #000!important;border-right:2.5px solid #000!important;border-top:0!important;border-bottom:0!important}.name-cell.group-end{border-left:2.5px solid #000!important;border-right:2.5px solid #000!important;border-top:0!important;border-bottom:2.5px solid #000!important}.name-cell.group-top.group-after,.name-cell.group-single.group-after{border-top:0!important}.name-cell{grid-column:1}.name-cell input{text-align:center!important;padding-left:0!important;padding-right:0!important;font-weight:700!important}
 .name-cell{max-width:var(--name-box-w,10em)!important;width:100%!important;margin-left:8px!important;margin-right:auto!important;justify-self:start!important}
 .name-cell input::placeholder{color:transparent!important}.floor-cell--empty{color:transparent!important}
+/* 機械浴 印刷：空の名前・枠線を消し、フロア分け太線だけ残す */
+.row{border:0!important;box-shadow:none!important}.rows{border:0!important}.row-inner{border:0!important;box-shadow:none!important}.cell{border:0!important;box-shadow:none!important}.floor-cell{border:0!important;box-shadow:none!important}.roster{border:0!important;box-shadow:none!important}.column-head{border:0!important;box-shadow:none!important}.sheet-head{border-bottom:0!important;box-shadow:none!important}
+.row:not(.group-single):not(.group-top):not(.group-middle):not(.group-end) .name-cell{border:0!important;box-shadow:none!important;background:transparent!important}
+.row:not(.group-single):not(.group-top):not(.group-middle):not(.group-end) .floor-cell{border:0!important;color:transparent!important}
+.row:not(.group-single):not(.group-top):not(.group-middle):not(.group-end) .cell input{border:0!important;background:transparent!important;color:transparent!important}
+.name-cell:not(.group-single):not(.group-top):not(.group-middle):not(.group-end){border:0!important;box-shadow:none!important}
+.name-cell input{border:0!important;box-shadow:none!important}
+.floor-cell--empty{color:transparent!important}
+
 .sheet-body{align-items:start!important}.roster{align-self:start!important}.rows{justify-content:flex-start!important}.cell input{border-color:transparent!important;background:transparent!important}.sheet-head{border-bottom-width:2.5pt}.sheet-head{display:flex!important;justify-content:flex-end!important;align-items:end!important;border-bottom:0!important;padding-right:0!important}.sheet-head .sheet-title{justify-self:auto!important;margin:0!important}
 .roster{border:0!important}.roster-head{background:#fff!important;border:0!important;padding:0!important;display:grid!important;grid-template-columns:48px 1fr!important}.roster-head-title{grid-column:2!important;max-width:calc(var(--name-box-w,10em) * 0.926)!important;width:100%!important;margin-left:8px!important;margin-right:auto!important;text-align:center!important}.column-head{background:#fff!important;border:0!important;height:2.15em!important;min-height:2.15em!important;grid-template-columns:48px minmax(0,1fr) 78px!important}.column-head>span{visibility:hidden!important;border:0!important}
 }
 
-/* --- A4プレビュー --- */
-.a4-preview-overlay{position:fixed;inset:0;background:rgba(10,20,35,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:12px}
+/* --- A4プレビュー（初期は非表示、.open のときだけ表示） --- */
+.a4-preview-overlay{position:fixed;inset:0;background:rgba(10,20,35,.55);z-index:200;display:none;align-items:center;justify-content:center;padding:12px}
+.a4-preview-overlay.open{display:flex}
 .a4-preview-panel{background:#e8edf2;width:min(1180px,100%);max-height:94vh;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.35)}
 .a4-preview-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-bottom:1px solid #d0d8e0;flex-wrap:wrap}
 .a4-preview-title{font-weight:900;font-size:16px}
@@ -314,6 +326,27 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 .a4-preview-paper .add-row,.a4-preview-paper .controls-cell,.a4-preview-paper .insert-banner,.a4-preview-paper .fold,.a4-preview-paper .row-controls,.a4-preview-paper .general-move-btn,.a4-preview-paper .general-insert-banner,.a4-preview-paper .general-pending-actions,.a4-preview-paper .general-row-controls,.a4-preview-paper .move-bottom-btn,.a4-preview-paper .diaper-week-tabs{display:none!important}
 .a4-preview-paper input,.a4-preview-paper select{border:0!important;background:transparent!important;appearance:none!important;-webkit-appearance:none!important}
 .a4-preview-paper .floor-cell{pointer-events:none}
+.a4-preview-paper .general-floor-cell--empty .general-floor-btn{color:transparent!important}
+
+/* 機械浴 プレビュー：空の名前・枠線を消し、フロア分け太線だけ残す */
+.a4-preview-paper .row{border:0!important;box-shadow:none!important}
+.a4-preview-paper .rows{border:0!important}
+.a4-preview-paper .row-inner{border:0!important;box-shadow:none!important}
+.a4-preview-paper .cell{border:0!important;box-shadow:none!important}
+.a4-preview-paper .floor-cell{border:0!important;box-shadow:none!important}
+.a4-preview-paper .floor-cell--empty{color:transparent!important}
+.a4-preview-paper .roster{border:0!important;box-shadow:none!important}
+.a4-preview-paper .roster-head{border:0!important;background:transparent!important}
+.a4-preview-paper .column-head{border:0!important;background:transparent!important}
+.a4-preview-paper .column-head>span{visibility:hidden!important;border:0!important}
+.a4-preview-paper .sheet-head{border-bottom:0!important;box-shadow:none!important}
+.a4-preview-paper .name-cell:not(.group-single):not(.group-top):not(.group-middle):not(.group-end){border:0!important;box-shadow:none!important;background:transparent!important}
+.a4-preview-paper .row:not(.group-single):not(.group-top):not(.group-middle):not(.group-end) .name-cell{border:0!important;box-shadow:none!important}
+.a4-preview-paper .row:not(.group-single):not(.group-top):not(.group-middle):not(.group-end) .floor-cell{color:transparent!important}
+.a4-preview-paper .name-cell input{border:0!important;box-shadow:none!important}
+.a4-preview-paper .name-cell input::placeholder{color:transparent!important}
+.a4-preview-paper .row .cell input{border-color:transparent!important}
+
 @media print{.a4-preview-overlay{display:none!important}}
 
 </style>
@@ -394,6 +427,20 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 <div class="move-banner" id="generalMoveBanner" style="display:none"></div></div></header>
 <main class="stage"><div class="general-double" id="generalDouble"><article class="general-sheet" id="generalSheetMonThu"><div class="sheet-head"><h1 class="sheet-title" id="generalSheetTitleMonThu">一般浴</h1><button class="action-btn" id="generalAddPersonMonThu" type="button">＋ 新しく入れる</button></div><div class="general-table" id="generalTableMonThu"></div></article><div class="general-double-gap" aria-hidden="true"></div><article class="general-sheet" id="generalSheetTueFri"><div class="sheet-head"><h1 class="sheet-title" id="generalSheetTitleTueFri">一般浴</h1><button class="action-btn" id="generalAddPersonTueFri" type="button">＋ 新しく入れる</button></div><div class="general-table" id="generalTableTueFri"></div></article></div></main>
 </div>
+</div>
+
+<div id="a4PreviewOverlay" class="a4-preview-overlay">
+  <div class="a4-preview-panel">
+    <div class="a4-preview-header">
+      <div class="a4-preview-title" id="a4PreviewTitle">A4プレビュー</div>
+      <div class="a4-preview-actions">
+        <button class="action-btn primary" id="a4PreviewPrintBtn" type="button">このまま印刷する</button>
+        <button class="action-btn" id="a4PreviewCloseBtn" type="button">閉じる</button>
+      </div>
+    </div>
+    <div class="a4-preview-note">A4横・1枚です。実際の印刷はブラウザの印刷で A4横・余白6mmにしてください。プレビューで見えている表だけが印刷されます。</div>
+    <div class="a4-preview-scroll"><div class="a4-preview-paper"><div id="a4PreviewContent"></div></div></div>
+  </div>
 </div>
 <script>
 const GROUP_META={monThu:{title:"月・木"},tueFri:{title:"火・金"},wedSat:{title:"水・土"}};
@@ -1185,39 +1232,29 @@ function openA4Preview(){
   if(!src) return;
   const clone=src.cloneNode(true); clone.removeAttribute("id");
   clone.querySelectorAll("input,select,button").forEach(el=>{if(el.tagName==="BUTTON"){el.style.display="none";} else {try{el.disabled=true;}catch(e){} el.style.border="0"; el.style.background="transparent";}});
-  // 機械浴の折り目・追加ボタンなどはCSSで隠す
+  // 機械浴：空の名前の行は枠・文字を消す（フロア分け太線だけ残す）
+  try{
+    clone.querySelectorAll(".row").forEach(r=>{
+      const isGrouped=r.classList.contains("group-single")||r.classList.contains("group-top")||r.classList.contains("group-middle")||r.classList.contains("group-end");
+      if(!isGrouped){
+        r.querySelectorAll(".name-cell").forEach(c=>{c.style.border="0"; c.style.boxShadow="none"; c.style.background="transparent";});
+        r.querySelectorAll(".floor-cell").forEach(c=>{c.style.border="0"; c.style.color="transparent";});
+        r.querySelectorAll("input").forEach(inp=>{if(!inp.value||!String(inp.value).trim()){inp.style.color="transparent";} inp.style.border="0"; inp.style.background="transparent"; inp.style.boxShadow="none";});
+      }
+    });
+    clone.querySelectorAll(".floor-cell--empty").forEach(c=>{c.style.color="transparent";});
+  }catch(e){}
   content.appendChild(clone);
-  const ov=document.getElementById("a4PreviewOverlay"); if(ov) ov.style.display="flex";
+  const ov=document.getElementById("a4PreviewOverlay"); if(ov) ov.classList.add("open");
   try{document.body.style.overflow="hidden";}catch(e){}
 }
-function closeA4Preview(){const ov=document.getElementById("a4PreviewOverlay"); if(ov) ov.style.display="none"; const c=document.getElementById("a4PreviewContent"); if(c) c.innerHTML=""; try{document.body.style.overflow="";}catch(e){}}
-document.getElementById("a4PreviewCloseBtn").onclick=()=>{closeA4Preview();};
-document.getElementById("a4PreviewPrintBtn").onclick=()=>{window.print();};
-document.getElementById("a4PreviewOverlay").onclick=(e)=>{if(e.target&&e.target.id==="a4PreviewOverlay") closeA4Preview();};
-document.addEventListener("keydown",(e)=>{if(e.key==="Escape"){const ov=document.getElementById("a4PreviewOverlay"); if(ov&&ov.style.display!=="none") closeA4Preview();}});
-const _mp=document.getElementById("mainPreviewBtn"); if(_mp) _mp.onclick=()=>{openA4Preview();};
-const _mprint=document.getElementById("mainPrintBtn"); if(_mprint) _mprint.onclick=()=>{window.print();};
-const _dp=document.getElementById("diaperPreviewBtn"); if(_dp) _dp.onclick=()=>{openA4Preview();};
-const _gp=document.getElementById("generalPreviewBtn"); if(_gp) _gp.onclick=()=>{openA4Preview();};
+function closeA4Preview(){const ov=document.getElementById("a4PreviewOverlay"); if(ov) ov.classList.remove("open"); const c=document.getElementById("a4PreviewContent"); if(c) c.innerHTML=""; try{document.body.style.overflow="";}catch(e){}}
+(function(){const b=document.getElementById("a4PreviewCloseBtn"); if(b) b.onclick=()=>{closeA4Preview();}; const pb=document.getElementById("a4PreviewPrintBtn"); if(pb) pb.onclick=()=>{window.print();}; const ov=document.getElementById("a4PreviewOverlay"); if(ov) ov.onclick=(e)=>{if(e&&e.target&&e.target.id==="a4PreviewOverlay") closeA4Preview();}; document.addEventListener("keydown",(e)=>{if(e&&e.key==="Escape"){const o=document.getElementById("a4PreviewOverlay"); if(o&&o.classList.contains("open")) closeA4Preview();}}); const mp=document.getElementById("mainPreviewBtn"); if(mp) mp.onclick=()=>{openA4Preview();}; const mprint=document.getElementById("mainPrintBtn"); if(mprint) mprint.onclick=()=>{window.print();}; const dp=document.getElementById("diaperPreviewBtn"); if(dp) dp.onclick=()=>{openA4Preview();}; const gp=document.getElementById("generalPreviewBtn"); if(gp) gp.onclick=()=>{openA4Preview();}; closeA4Preview();})();
 
 window.addEventListener("beforeprint",()=>{try{document.body.dataset.printPage=currentPage;}catch(e){}});
 window.addEventListener("afterprint",()=>{try{delete document.body.dataset.printPage;}catch(e){}});
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
-
-<div id="a4PreviewOverlay" class="a4-preview-overlay" style="display:none">
-  <div class="a4-preview-panel">
-    <div class="a4-preview-header">
-      <div class="a4-preview-title" id="a4PreviewTitle">A4プレビュー</div>
-      <div class="a4-preview-actions">
-        <button class="action-btn primary" id="a4PreviewPrintBtn" type="button">このまま印刷する</button>
-        <button class="action-btn" id="a4PreviewCloseBtn" type="button">閉じる</button>
-      </div>
-    </div>
-    <div class="a4-preview-note">A4横・1枚です。実際の印刷はブラウザの印刷で A4横・余白6mmにしてください。プレビューで見えている表だけが印刷されます。</div>
-    <div class="a4-preview-scroll"><div class="a4-preview-paper"><div id="a4PreviewContent"></div></div></div>
-  </div>
-</div>
 </body>
 </html>
