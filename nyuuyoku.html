@@ -1,3 +1,4 @@
+<!-- VERSION: v2026-12-02 最新版（オムツエクセル左右空白） -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -32,6 +33,39 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .more-panel.open{display:block}
 .more-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .more-panel .diaper-note,.more-panel .general-note{margin-top:10px}
+.print-preview-row{margin-top:12px}
+.print-preview-box{display:none;margin-top:10px;border:1px solid #b8c7d4;border-radius:8px;background:#eef2f5;padding:12px}
+.print-preview-box.open{display:block}
+.print-preview-label{font-size:13px;font-weight:800;color:#33465c;margin-bottom:8px}
+.print-preview-paper{background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.14);overflow:hidden;margin:0 auto;max-width:100%}
+.print-preview-paper .sheet,.print-preview-paper .diaper-sheet,.print-preview-paper .general-double{width:100%!important;max-width:none!important;box-shadow:none!important;margin:0!important;aspect-ratio:auto!important}
+.print-preview-paper .general-double{display:grid!important;grid-template-columns:2.9fr .5fr 2.9fr!important;gap:0!important;background:#fff!important}
+.print-preview-paper .general-double-gap{background:#fff!important;display:block!important}
+.print-preview-paper .general-sheet{box-shadow:none!important;background:#fff!important;padding:3% 2.6% 2.4%!important}
+.print-preview-paper .preview-text{display:block;width:100%;text-align:center;font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}
+.print-preview-paper .row-controls,.print-preview-paper .add-row,.print-preview-paper .controls-cell,.print-preview-paper .insert-banner,.print-preview-paper .move-bottom-btn,.print-preview-paper .general-move-btn,.print-preview-paper .general-insert-banner,.print-preview-paper .general-pending-actions,.print-preview-paper .fold{display:none!important}
+ .print-preview-paper .floor-cell{border:0!important}
+.print-preview-paper .sheet{padding:2.4% 2.3% 2.1%!important}
+.print-preview-paper .sheet-head{border-bottom:0!important;display:flex!important;justify-content:center!important;align-items:center!important;flex-direction:column!important;padding-right:0!important}
+.print-preview-paper .sheet-body{display:grid!important;grid-template-columns:2fr 1.08fr!important;gap:0!important;padding-top:1.3%!important;align-items:start!important}
+.print-preview-paper .left-tables{display:grid!important;grid-template-columns:1fr 1fr!important;gap:2.2%!important;padding-right:2.2%!important}
+.print-preview-paper .right-table{padding-left:2.4%!important;margin-left:0!important}
+.print-preview-paper .roster{border:0!important}
+.print-preview-paper .roster-head{background:#fff!important;border:0!important;padding:0 2px!important;display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important}
+.print-preview-paper .column-head{background:#fff!important;border:0!important;height:2.15em!important;min-height:2.15em!important;grid-template-columns:48px minmax(0,1fr) 78px!important}
+.print-preview-paper .column-head>span{visibility:hidden!important;border:0!important}
+.print-preview-paper .row{grid-template-columns:48px minmax(0,1fr)!important}
+.print-preview-paper .row-inner{grid-template-columns:1fr 0px!important;border:0!important}
+.print-preview-paper .row:last-child .row-inner{border:0!important}
+.print-preview-paper .cell{border:0!important}
+.print-preview-paper .floor-cell{border:0!important;font-weight:400!important;justify-content:center!important;padding-left:0!important}
+.print-preview-paper .row.pending-edit,.print-preview-paper .row.insert-placeholder,.print-preview-paper .row.insert-guide,.print-preview-paper .row.insert-pickable,.print-preview-paper .row.move-selected,.print-preview-paper .row.move-guide,.print-preview-paper .row.move-pickable{background:transparent!important;box-shadow:none!important}
+.print-preview-paper .name-cell.group-single{border:2.5px solid #000!important}
+.print-preview-paper .name-cell.group-top{border:2.5px solid #000!important;border-bottom:0!important}
+.print-preview-paper .name-cell.group-middle{border-left:2.5px solid #000!important;border-right:2.5px solid #000!important;border-top:0!important;border-bottom:0!important}
+.print-preview-paper .name-cell.group-end{border-left:2.5px solid #000!important;border-right:2.5px solid #000!important;border-top:0!important;border-bottom:2.5px solid #000!important}
+.print-preview-paper .name-cell.group-top.group-after,.print-preview-paper .name-cell.group-single.group-after{border-top:0!important}
+.version-label{text-align:center;font-size:11px;color:#8a9aa8;padding:10px 0 14px}
 .action-btn.move-btn{margin-left:14px;min-width:88px;border:2px solid var(--accent);color:var(--accent);background:#fff}
 .action-btn.move-btn--active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 3px #cfe2f0}
 .move-banner{margin-top:10px;padding:11px 12px;border:2px solid #c9a400;background:#fff3b0;border-radius:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;font-weight:800;color:#4a3800}
@@ -169,7 +203,7 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .diaper-select,.diaper-input{font-size:15px}
 }
 @media print{
-.page-tabs,.diaper-toolbar,.diaper-week-tabs,.diaper-note{display:none!important}
+.page-tabs,.diaper-toolbar,.diaper-week-tabs,.diaper-note,.version-label{display:none!important}
 .diaper-sheet{width:285mm!important;height:auto!important;min-height:198mm!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important;font-size:var(--fs)!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .diaper-table{margin-top:0!important}
 .diaper-select,.diaper-input{appearance:none!important;-webkit-appearance:none!important;border:0!important;background:transparent!important;padding:0!important}
@@ -191,6 +225,8 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .general-table{flex:1;min-height:0;display:flex;flex-direction:column;border:0;margin-top:2%}
 .general-head-row{display:grid;grid-template-columns:.3fr .375fr .625fr .3fr .375fr .625fr .3fr;background:transparent;border:0;flex:0 0 auto}
 .general-row{display:grid;grid-template-columns:.3fr .375fr .625fr .3fr .375fr .625fr .3fr;border:0;flex:1;min-height:0}
+#generalSheetMonThu .general-row,#generalSheetMonThu .general-head-row{grid-template-columns:.45fr .375fr .625fr .15fr .375fr .625fr .15fr!important}
+#generalSheetTueFri .general-row,#generalSheetTueFri .general-head-row{grid-template-columns:.15fr .375fr .625fr .15fr .375fr .625fr .45fr!important}
 .general-cell{display:flex;align-items:center;justify-content:center;min-width:0;padding:3px 4px;border:0;overflow:hidden}
 .general-blank-cell{background:transparent;border:0}
 .general-left-blank-cell{background:transparent;border:0}
@@ -241,8 +277,8 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .general-name-input{appearance:none!important;-webkit-appearance:none!important;border:0!important;background:transparent!important;padding:0!important}
 .general-floor-btn{appearance:none!important;-webkit-appearance:none!important;border:0!important;background:transparent!important;padding:0!important}
 .general-name-input::placeholder{color:transparent!important}
-.general-floor-cell--empty{color:transparent!important}
-.general-move-btn,.general-insert-banner,.general-pending-actions{display:none!important}
+.general-floor-cell--empty{color:transparent!important} .general-floor-cell--empty .general-floor-btn{color:transparent!important;visibility:hidden!important}
+.general-move-btn,.general-insert-banner,.general-pending-actions,.general-sheet .sheet-head .action-btn{display:none!important}
 .general-right-blank-cell{border:0!important}
 .general-name-cell.group-single{border:2.5px solid #000!important}
 .general-name-cell.group-top{border:2.5px solid #000!important;border-bottom:0!important}
@@ -271,7 +307,7 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .danger-note{font-size:12px;color:var(--muted);margin-left:8px}
 @media print{
 
-html,body{background:#fff!important}.app-shell{padding-top:0!important;min-height:0;background:#fff!important}.toolbar,.confirm-bar,.error-note{display:none!important}.stage{padding:0!important;overflow:visible}.sheet{width:285mm!important;height:auto!important;min-height:198mm!important;max-width:none!important;aspect-ratio:auto!important;margin:0 0 0 -15px!important;box-shadow:none!important;padding:0!important;overflow:visible!important;font-size:var(--fs)!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+html,body{background:#fff!important}.app-shell{padding-top:0!important;min-height:0;background:#fff!important}.toolbar,.confirm-bar,.error-note{display:none!important}.stage{padding:0!important;overflow:visible}.sheet{width:276mm!important;height:auto!important;min-height:198mm!important;max-width:none!important;aspect-ratio:auto!important;margin:0 0 0 19px!important;box-shadow:none!important;padding:0!important;overflow:visible!important;font-size:var(--fs)!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .row-controls,.add-row,.controls-cell,.insert-banner,.move-bottom-btn{display:none!important}.fold{display:none!important}
 .sheet-body{display:grid!important;grid-template-columns:11.32px calc(25% + 3.34px) 16px calc(25% + 3.34px) 34px calc(25% + 3.34px) 1fr!important;gap:0!important;padding:0!important}
 .left-tables{display:contents!important;padding:0!important}.left-tables>.roster:nth-child(1){grid-column:2!important}.left-tables>.roster:nth-child(2){grid-column:4!important}.right-table{margin:0!important;padding:0!important;width:auto!important;grid-column:6!important}
@@ -289,6 +325,45 @@ html.print-a5 .sheet{zoom:.685!important}
 html.print-a5 .general-double{zoom:.685!important}
 html.print-a5 .diaper-sheet{zoom:.685!important}
 }
+/* 機械浴: 見出しは左端から1/4の真ん中(械が1/8)、折り目は真ん中より左 */
+#sheet .sheet-head{display:grid!important;grid-template-columns:repeat(4,1fr)!important;justify-content:normal!important;align-items:center!important;flex-direction:row!important;border-bottom:0!important;padding:0!important;gap:0!important}
+#sheet .sheet-head .sheet-title{grid-column:1!important;justify-self:center!important;text-align:center!important;margin:0!important}
+#sheet .sheet-body{display:grid!important;grid-template-columns:0px 23% 8px 23% 16px 23% 1fr!important;gap:0!important;padding:0!important;align-items:start!important}
+#sheet .left-tables{display:contents!important;padding:0!important}
+#sheet .left-tables>.roster:nth-child(1){grid-column:2!important}
+#sheet .left-tables>.roster:nth-child(2){grid-column:4!important}
+#sheet .right-table{margin:0!important;padding:0!important;width:auto!important;grid-column:6!important}
+#sheet .fold{left:calc(46% + 16px)!important}
+.print-preview-paper .sheet .sheet-head{display:grid!important;grid-template-columns:repeat(4,1fr)!important;justify-content:normal!important;align-items:center!important;flex-direction:row!important;border-bottom:0!important;padding:0!important;gap:0!important}
+.print-preview-paper .sheet .sheet-head .sheet-title{grid-column:1!important;justify-self:center!important;text-align:center!important;margin:0!important}
+.print-preview-paper .sheet-body{display:grid!important;grid-template-columns:0px 23% 8px 23% 16px 23% 1fr!important;gap:0!important;padding:0!important;align-items:start!important}
+.print-preview-paper .left-tables{display:contents!important;padding:0!important}
+.print-preview-paper .left-tables>.roster:nth-child(1){grid-column:2!important}
+.print-preview-paper .left-tables>.roster:nth-child(2){grid-column:4!important}
+.print-preview-paper .right-table{margin:0!important;padding:0!important;width:auto!important;grid-column:6!important}
+/* 機械浴・一般浴: 見出し1.3倍 + 曜日まで1行空け */
+#sheet .sheet-head .sheet-title{font-size:2.80em!important}
+.print-preview-paper .sheet .sheet-head .sheet-title{font-size:2.80em!important}
+.general-sheet .sheet-title{font-size:1.50em!important}
+.print-preview-paper .general-sheet .sheet-title{font-size:1.50em!important}
+#sheet .sheet-head{margin-bottom:1em!important}
+.print-preview-paper .sheet .sheet-head{margin-bottom:1em!important}
+.general-sheet .sheet-head{margin-bottom:1em!important}
+.print-preview-paper .general-sheet .sheet-head{margin-bottom:1em!important}
+/* 一般浴プレビュー: 名前行が狭くて切れるのを直す + 印刷で「新しく入れる」を隠す + 機械浴印刷を右へ2文字 */
+.print-preview-paper .general-sheet{aspect-ratio:auto!important;height:auto!important;min-height:0!important}
+.print-preview-paper .general-table{flex:none!important}
+.print-preview-paper .general-head-row{display:none!important}
+.print-preview-paper .general-row{flex:none!important;min-height:32px!important;height:32px!important}
+.print-preview-paper .general-sheet .sheet-head .action-btn{display:none!important}
+/* 一般浴プレビュー: フロア未選択の横線(—)を隠す */
+.print-preview-paper .general-floor-cell--empty .general-floor-btn{color:transparent!important;visibility:hidden!important}
+.print-preview-paper .general-floor-cell--empty .preview-text{color:transparent!important}
+/* プレビュー トグル */
+.action-btn.preview-on{background:#ffe066!important;border-color:#c9a400!important;color:#4a3800!important}
+.preview-state{font-size:13px;font-weight:800;min-width:32px;text-align:center}
+.preview-state.on{color:#7a5b00}
+.preview-state.off{color:#8a9aa8}
 </style>
 <style id="printPageStyle">@page{size:A4 landscape;margin:6mm}</style>
 </head>
@@ -310,7 +385,7 @@ html.print-a5 .diaper-sheet{zoom:.685!important}
 <button class="help-toggle" id="helpToggle">つかいかた ▼</button>
 <span class="main-hint">名前を入れるときは、表の上の「＋ 新しく名前を入れる」</span>
 </div>
-<div class="more-panel" id="machineMorePanel"><div class="more-row"><button class="action-btn" id="machinePrintA5Btn" type="button" title="印刷ダイアログで用紙をA5横にしてください">A5横で印刷</button><span class="export-note">A5のときは印刷ダイアログで用紙をA5横にしてください</span></div></div>
+<div class="more-panel" id="machineMorePanel"><div class="more-row"><button class="action-btn" id="machinePrintA5Btn" type="button" title="印刷ダイアログで用紙をA5横にしてください">A5横で印刷</button><span class="export-note">A5のときは印刷ダイアログで用紙をA5横にしてください</span></div><div class="more-row print-preview-row"><button class="action-btn" id="machinePreviewA4Btn" type="button">プレビュー A4</button><span class="preview-state off" id="machinePreviewA4State">オフ</span><button class="action-btn" id="machinePreviewA5Btn" type="button">プレビュー A5</button><span class="preview-state off" id="machinePreviewA5State">オフ</span><span class="export-note">押した時点の表が下に表示されます</span></div><div class="print-preview-box" id="machinePreviewBox"><div class="print-preview-label" id="machinePreviewLabel"></div><div class="print-preview-paper" id="machinePreviewPaper"></div></div></div>
 <button class="settings-toggle" id="settingsToggle">データ・履歴・設定 ▼</button>
 <div class="settings-panel" id="settingsPanel" style="display:none">
 <div class="settings-group"><div class="settings-label">文字の大きさ</div><div class="font-controls">
@@ -348,7 +423,7 @@ html.print-a5 .diaper-sheet{zoom:.685!important}
 <button class="action-btn" id="diaperImportExcelBtn" type="button">エクセルから読み込む</button><input type="file" id="diaperImportExcelFile" accept=".xlsx,.csv" style="display:none">
 <button class="action-btn" id="diaperBulkExportBtn" type="button">データを出す（一括）</button>
 <button class="action-btn" id="diaperBulkImportBtn" type="button">データを読み込む（一括）</button><input type="file" id="diaperBulkImportFile" accept=".json,application/json" style="display:none">
-</div>
+</div><div class="more-row print-preview-row"><button class="action-btn" id="diaperPreviewA4Btn" type="button">プレビュー A4</button><span class="preview-state off" id="diaperPreviewA4State">オフ</span><span class="export-note">押した時点の表が下に表示されます</span></div><div class="print-preview-box" id="diaperPreviewBox"><div class="print-preview-label" id="diaperPreviewLabel"></div><div class="print-preview-paper" id="diaperPreviewPaper"></div></div>
 <div class="diaper-note">サイズは S・M・L・リハパンから選びます。パットの種類は自由に入力できます。方向キー（↑↓←→）で、サイズ・パットの枠を上下左右に移動できます。サイズの枠では ↑↓ はサイズの変更に使います。表はA4横・人数に合わせて行数が変わります（最大9行・最大18人）です。左の列を上から下まで埋めてから、右の列に続きます。奇数のときは右下が空欄になります。</div></div>
 <div class="diaper-warning" id="diaperOverNote" style="display:none"></div>
 </div></header>
@@ -371,7 +446,7 @@ html.print-a5 .diaper-sheet{zoom:.685!important}
 <button class="action-btn" id="generalImportExcelBtn" type="button">エクセルから読み込む</button><input type="file" id="generalImportExcelFile" accept=".xlsx,.csv" style="display:none">
 <button class="action-btn" id="generalBulkExportBtn" type="button">データを出す（一括）</button>
 <button class="action-btn" id="generalBulkImportBtn" type="button">データを読み込む（一括）</button><input type="file" id="generalBulkImportFile" accept=".json,application/json" style="display:none">
-</div>
+</div><div class="more-row print-preview-row"><button class="action-btn" id="generalPreviewA4Btn" type="button">プレビュー A4</button><span class="preview-state off" id="generalPreviewA4State">オフ</span><button class="action-btn" id="generalPreviewA5Btn" type="button">プレビュー A5</button><span class="preview-state off" id="generalPreviewA5State">オフ</span><span class="export-note">押した時点の表が下に表示されます</span></div><div class="print-preview-box" id="generalPreviewBox"><div class="print-preview-label" id="generalPreviewLabel"></div><div class="print-preview-paper" id="generalPreviewPaper"></div></div>
 <div class="general-note">フロアはタップで 空欄 → 2階 → 3階 と変わります。名前の ↑ ↓ で並び替えができます。新しく入れるは、各表の「＋ 新しく入れる」をおして、入れたい場所の名前をおしてください。機械浴と同じ入れ方です。名前の入力中にEnterをおすと、同じ列の次の行に移ります。方向キー（↑↓←→）で、フロア・名前の枠を上下左右に移動できます。名前を直しているときは、←→ は文字の端にいるときだけ枠を移動します。</div></div>
 </div></header>
 <main class="stage"><div class="general-double" id="generalDouble"><article class="general-sheet" id="generalSheetMonThu"><div class="sheet-head"><h1 class="sheet-title" id="generalSheetTitleMonThu">一般浴</h1><button class="action-btn" id="generalAddPersonMonThu" type="button">＋ 新しく入れる</button></div><div class="general-table" id="generalTableMonThu"></div></article><div class="general-double-gap" aria-hidden="true"></div><article class="general-sheet" id="generalSheetTueFri"><div class="sheet-head"><h1 class="sheet-title" id="generalSheetTitleTueFri">一般浴</h1><button class="action-btn" id="generalAddPersonTueFri" type="button">＋ 新しく入れる</button></div><div class="general-table" id="generalTableTueFri"></div></article></div></main>
@@ -398,7 +473,7 @@ const xmlEscape=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&g
 const inlineCell=(ref,style,value)=>value===""?`<c r="${ref}" s="${style}"/>`:`<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(value)}</t></is></c>`;
 function buildXlsx(sched){
   const enc=new TextEncoder(); const groupTitles={monThu:"月・木",tueFri:"火・金",wedSat:"水・土"}; const colLetter=n=>String.fromCharCode(65+n);
-  const overallSize=sched.fontSize, nameSize=sched.nameFontSize, titleSize=Math.min(28,overallSize+3);
+  const overallSize=sched.fontSize, nameSize=sched.nameFontSize, titleSize=Math.min(36,Math.round((overallSize+3)*1.3));
   const dataRowHt=Math.max(22,Math.ceil(Math.max(overallSize,nameSize)*1.45)), titleHt=Math.max(30,Math.ceil(titleSize*1.6)), groupHt=Math.max(22,Math.ceil(overallSize*1.45));
   const positions=GROUP_KEYS.map(k=>{const rows=sched.groups[k].rows; return rows.map((r,idx)=>{if(!r.name.trim()||!r.floor) return "none"; const prev=rows[idx-1],next=rows[idx+1]; const prevSame=!!prev&&!!prev.name.trim()&&prev.floor===r.floor; const nextSame=!!next&&!!next.name.trim()&&next.floor===r.floor; return !prevSame&&!nextSame?"single":!prevSame?"top":!nextSame?"end":"middle";})});
   const borderFor=pos=>pos==="single"?2:pos==="top"?3:pos==="middle"?4:pos==="end"?5:1;
@@ -406,15 +481,15 @@ function buildXlsx(sched){
   const styleForName=border=>14+(border-1);
   const floorLabelFor=(gi,ri)=>{const row=sched.groups[GROUP_KEYS[gi]].rows[ri]; if(!row||!row.name.trim()||!row.floor) return ""; const pos=positions[gi][ri]; return pos==="top"||pos==="single"?`${row.floor}階`:"";};
   const rowsXml=[]; let titleCells=""; for(let c=0;c<10;c++) titleCells+=inlineCell(`${colLetter(c)}1`,c===0?1:0,c===0?"機械浴":""); rowsXml.push(`<row r="1" ht="${titleHt}">${titleCells}</row>`);
-  let groupCells=""; for(let c=0;c<10;c++){const gi=c===2?0:c===5?1:c===8?2:-1; groupCells+=inlineCell(`${colLetter(c)}2`,2,gi>=0?groupTitles[GROUP_KEYS[gi]]:"");} rowsXml.push(`<row r="2" ht="${groupHt}">${groupCells}</row>`);
-  let headCells=""; for(let c=0;c<10;c++) headCells+=inlineCell(`${colLetter(c)}3`,0,""); rowsXml.push(`<row r="3" ht="${groupHt}">${headCells}</row>`);
+  let blankCells=""; for(let c=0;c<10;c++) blankCells+=inlineCell(`${colLetter(c)}2`,0,""); rowsXml.push(`<row r="2" ht="${groupHt}">${blankCells}</row>`); let groupCells=""; for(let c=0;c<10;c++){const gi=c===2?0:c===5?1:c===8?2:-1; groupCells+=inlineCell(`${colLetter(c)}3`,2,gi>=0?groupTitles[GROUP_KEYS[gi]]:"");} rowsXml.push(`<row r="3" ht="${groupHt}">${groupCells}</row>`);
+  let headCells=""; for(let c=0;c<10;c++) headCells+=inlineCell(`${colLetter(c)}4`,0,""); rowsXml.push(`<row r="4" ht="${groupHt}">${headCells}</row>`);
   const rowCount=Math.max(16,...GROUP_KEYS.map(k=>sched.groups[k].rows.length));
-  for(let i=0;i<rowCount;i++){let cells=""; for(let c=0;c<10;c++){const ref=`${colLetter(c)}${4+i}`; if(c===0||c===3||c===6||c===9){cells+=inlineCell(ref,0,"");continue} const gi=c<3?0:c<6?1:2; const base=c<3?1:c<6?4:7; const local=c-base; const row=sched.groups[GROUP_KEYS[gi]].rows[i]; const pos=positions[gi][i]||"none"; const border=borderFor(pos); if(local===0) cells+=inlineCell(ref,styleFor(1,true),floorLabelFor(gi,i)); else cells+=inlineCell(ref,styleForName(border),row?row.name:"");} rowsXml.push(`<row r="${4+i}" ht="${dataRowHt}">${cells}</row>`);}
-  const lastRow=3+rowCount;
+  for(let i=0;i<rowCount;i++){let cells=""; for(let c=0;c<10;c++){const ref=`${colLetter(c)}${4+i}`; if(c===0||c===3||c===6||c===9){cells+=inlineCell(ref,0,"");continue} const gi=c<3?0:c<6?1:2; const base=c<3?1:c<6?4:7; const local=c-base; const row=sched.groups[GROUP_KEYS[gi]].rows[i]; const pos=positions[gi][i]||"none"; const border=borderFor(pos); if(local===0) cells+=inlineCell(ref,styleFor(1,true),floorLabelFor(gi,i)); else cells+=inlineCell(ref,styleForName(border),row?row.name:"");} rowsXml.push(`<row r="${5+i}" ht="${dataRowHt}">${cells}</row>`);}
+  const lastRow=4+rowCount;
   const borderSideXml=(tag,style)=>style==="none"?`<${tag}/>`:`<${tag} style="${style}"><color rgb="FF000000"/></${tag}>`;
   const borderXml=(l,r,t,b)=>`<border>${borderSideXml("left",l)}${borderSideXml("right",r)}${borderSideXml("top",t)}${borderSideXml("bottom",b)}<diagonal/></border>`;
-  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="0"/><fonts count="5"><font><sz val="${overallSize}"/><name val="Yu Gothic"/></font><font><b/><sz val="${titleSize}"/><name val="Yu Gothic"/></font><font><b/><sz val="${overallSize}"/><name val="Yu Gothic"/></font><font><sz val="${nameSize}"/><name val="Yu Gothic"/></font><font><b/><sz val="${nameSize}"/><name val="Yu Gothic"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDBE4EC"/><bgColor rgb="FFDBE4EC"/></patternFill></fill></fills><borders count="6"><border><left/><right/><top/><bottom/><diagonal/></border>${borderXml("none","none","none","none")}${borderXml("medium","medium","medium","medium")}${borderXml("medium","medium","medium","none")}${borderXml("medium","medium","none","none")}${borderXml("medium","medium","none","medium")}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellStyleXfs><cellXfs count="19"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>${[1,2,3,4,5].map(b=>`<xf numFmtId="0" fontId="0" fillId="0" borderId="${b}" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1" shrinkToFit="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="${b}" xfId="0" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>`).join("")}${[1,2,3,4,5].map(b=>`<xf numFmtId="0" fontId="4" fillId="0" borderId="${b}" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>`).join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
-  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:J${lastRow}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="1" width="2.8" customWidth="1"/><col min="2" max="2" width="6" customWidth="1"/><col min="3" max="3" width="${(()=>{const m=Math.max(...sched.groups.monThu.rows.map(r=>[...r.name.trim()].length),0); return Math.min(24,Math.max(10,Math.round(m*2.4+5)));})()}" customWidth="1"/><col min="4" max="4" width="4.2" customWidth="1"/><col min="5" max="5" width="6" customWidth="1"/><col min="6" max="6" width="${(()=>{const m=Math.max(...sched.groups.tueFri.rows.map(r=>[...r.name.trim()].length),0); return Math.min(24,Math.max(10,Math.round(m*2.4+5)));})()}" customWidth="1"/><col min="7" max="7" width="7.2" customWidth="1"/><col min="8" max="8" width="6" customWidth="1"/><col min="9" max="9" width="${(()=>{const m=Math.max(...sched.groups.wedSat.rows.map(r=>[...r.name.trim()].length),0); return Math.min(24,Math.max(10,Math.round(m*2.4+5)));})()}" customWidth="1"/><col min="10" max="10" width="20" customWidth="1"/></cols><sheetData>${rowsXml.join("")}</sheetData><mergeCells count="1"><mergeCell ref="A1:J1"/></mergeCells><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="1"/></worksheet>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="0"/><fonts count="5"><font><sz val="${overallSize}"/><name val="Yu Gothic"/></font><font><b/><sz val="${titleSize}"/><name val="Yu Gothic"/></font><font><b/><sz val="${overallSize}"/><name val="Yu Gothic"/></font><font><sz val="${nameSize}"/><name val="Yu Gothic"/></font><font><b/><sz val="${nameSize}"/><name val="Yu Gothic"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDBE4EC"/><bgColor rgb="FFDBE4EC"/></patternFill></fill></fills><borders count="6"><border><left/><right/><top/><bottom/><diagonal/></border>${borderXml("none","none","none","none")}${borderXml("medium","medium","medium","medium")}${borderXml("medium","medium","medium","none")}${borderXml("medium","medium","none","none")}${borderXml("medium","medium","none","medium")}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellStyleXfs><cellXfs count="19"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>${[1,2,3,4,5].map(b=>`<xf numFmtId="0" fontId="0" fillId="0" borderId="${b}" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1" shrinkToFit="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="${b}" xfId="0" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>`).join("")}${[1,2,3,4,5].map(b=>`<xf numFmtId="0" fontId="4" fillId="0" borderId="${b}" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>`).join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:J${lastRow}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="1" width="2.8" customWidth="1"/><col min="2" max="2" width="6" customWidth="1"/><col min="3" max="3" width="${(()=>{const m=Math.max(...sched.groups.monThu.rows.map(r=>[...r.name.trim()].length),0); return Math.min(24,Math.max(10,Math.round(m*2.4+5)));})()}" customWidth="1"/><col min="4" max="4" width="2" customWidth="1"/><col min="5" max="5" width="6" customWidth="1"/><col min="6" max="6" width="${(()=>{const m=Math.max(...sched.groups.tueFri.rows.map(r=>[...r.name.trim()].length),0); return Math.min(24,Math.max(10,Math.round(m*2.4+5)));})()}" customWidth="1"/><col min="7" max="7" width="3" customWidth="1"/><col min="8" max="8" width="6" customWidth="1"/><col min="9" max="9" width="${(()=>{const m=Math.max(...sched.groups.wedSat.rows.map(r=>[...r.name.trim()].length),0); return Math.min(24,Math.max(10,Math.round(m*2.4+5)));})()}" customWidth="1"/><col min="10" max="10" width="28" customWidth="1"/></cols><sheetData>${rowsXml.join("")}</sheetData><mergeCells count="1"><mergeCell ref="A1:C1"/></mergeCells><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="1"/></worksheet>`;
   const workbook=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="機械浴" sheetId="1" r:id="rId1"/></sheets></workbook>`;
   const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
   const workbookRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
@@ -423,7 +498,7 @@ function buildXlsx(sched){
 }
 // --- state ---
 let schedule=defaultSchedule();
-let currentPage="main", currentDiaperGroup="monThu", diaperExportMessage=null, generalExportMessage=null, generalInsertMode=null, generalPending=null;
+let currentPage="main", currentDiaperGroup="monThu", previewState={machine:null,diaper:null,general:null}, diaperExportMessage=null, generalExportMessage=null, generalInsertMode=null, generalPending=null;
 try{const raw=localStorage.getItem("kikaiboku-schedule-v1"); if(raw) schedule=normalize(JSON.parse(raw));}catch(e){}
 let saveState="saved", confirm=null, helpOpen=false, drag=null, dropIndex=null, insertMode=null, pending=null, insertHover=null, focusId=null, moveState=null, moveHover=null, moveFullError=null, exportMessage=null;
 let history=[], historyOpen=false, dataMessage=null, settingsOpen=false;
@@ -583,8 +658,8 @@ function setPending(v){pending=v}
 const DIAPER_SIZES=["","S","M","L","リハパン"];
 function getDiaper(id){const d=schedule.diapers&&schedule.diapers[id]; if(!d) return {size:"",pad:""}; const size=String(d.size||""); return {size:(size==="S"||size==="M"||size==="L"||size==="リハパン")?size:"",pad:String(d.pad||"")};}
 function setDiaper(id,field,value){if(!schedule.diapers) schedule.diapers={}; const cur=getDiaper(id); schedule.diapers[id]={...cur,[field]:value}; scheduleSave();}
-function switchPage(page){currentPage=page; render();}
-function switchDiaperGroup(g){currentDiaperGroup=g; render();}
+function switchPage(page){resetForSwitch(); currentPage=page; render();}
+function switchDiaperGroup(g){resetForSwitch(); currentDiaperGroup=g; render();}
 function renderDiaper(){
   const titleEl=document.getElementById("diaperSheetTitle"); const table=document.getElementById("diaperTable"); if(!titleEl||!table) return;
   const groupKey=currentDiaperGroup; const meta=GROUP_META[groupKey];
@@ -625,16 +700,16 @@ function buildDiaperXlsx(groupKey){
   const persons=schedule.groups[groupKey].rows.filter(r=>r.name.trim()).slice(0,18);
   const rowCount=Math.ceil(persons.length/2); const left=persons.slice(0,rowCount); const right=persons.slice(rowCount);
   const rowsXml=[];
-  let titleCells=""; for(let c=0;c<6;c++) titleCells+=inlineCell(`${colLetter(c)}1`,c===0?1:0,c===0?title:""); rowsXml.push(`<row r="1" ht="32">${titleCells}</row>`);
-  const headers=["名前","サイズ","パットの種類","名前","サイズ","パットの種類"];
-  let headCells=""; for(let c=0;c<6;c++) headCells+=inlineCell(`${colLetter(c)}2`,2,headers[c]); rowsXml.push(`<row r="2" ht="24">${headCells}</row>`);
+  let titleCells=""; for(let c=0;c<8;c++) titleCells+=inlineCell(`${colLetter(c)}1`,c===0?1:0,c===0?title:""); rowsXml.push(`<row r="1" ht="42">${titleCells}</row>`); let diaperBlank=""; for(let c=0;c<8;c++) diaperBlank+=inlineCell(`${colLetter(c)}2`,0,""); rowsXml.push(`<row r="2" ht="28">${diaperBlank}</row>`);
+  const headers=["","名前","サイズ","パットの種類","名前","サイズ","パットの種類",""];
+  let headCells=""; for(let c=0;c<8;c++) headCells+=inlineCell(`${colLetter(c)}3`,(c===0||c===7)?0:2,headers[c]); rowsXml.push(`<row r="3" ht="24">${headCells}</row>`);
   for(let i=0;i<rowCount;i++){
-    let cells=""; const vals=[left[i]?left[i].name:"",left[i]?getDiaper(left[i].id).size:"",left[i]?getDiaper(left[i].id).pad:"",right[i]?right[i].name:"",right[i]?getDiaper(right[i].id).size:"",right[i]?getDiaper(right[i].id).pad:""];
-    for(let c=0;c<6;c++) cells+=inlineCell(`${colLetter(c)}${2+i}`,3,vals[c]);
-    rowsXml.push(`<row r="${2+i}" ht="28">${cells}</row>`);
+    let cells=""; const vals=["",left[i]?left[i].name:"",left[i]?getDiaper(left[i].id).size:"",left[i]?getDiaper(left[i].id).pad:"",right[i]?right[i].name:"",right[i]?getDiaper(right[i].id).size:"",right[i]?getDiaper(right[i].id).pad:"",""];
+    for(let c=0;c<8;c++) cells+=inlineCell(`${colLetter(c)}${4+i}`,(c===0||c===7)?0:3,vals[c]);
+    rowsXml.push(`<row r="${4+i}" ht="28">${cells}</row>`);
   }
-  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="0"/><fonts count="4"><font><sz val="14"/><name val="Yu Gothic"/></font><font><b/><sz val="18"/><name val="Yu Gothic"/></font><font><b/><sz val="12"/><name val="Yu Gothic"/></font><font><sz val="14"/><name val="Yu Gothic"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDBE4EC"/><bgColor rgb="FFDBE4EC"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
-  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:F${2+rowCount}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="1" width="14" customWidth="1"/><col min="2" max="2" width="11" customWidth="1"/><col min="3" max="3" width="26" customWidth="1"/><col min="4" max="4" width="14" customWidth="1"/><col min="5" max="5" width="11" customWidth="1"/><col min="6" max="6" width="26" customWidth="1"/></cols><sheetData>${rowsXml.join("")}</sheetData><mergeCells count="1"><mergeCell ref="A1:F1"/></mergeCells><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="1"/></worksheet>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="0"/><fonts count="4"><font><sz val="14"/><name val="Yu Gothic"/></font><font><b/><sz val="23"/><name val="Yu Gothic"/></font><font><b/><sz val="12"/><name val="Yu Gothic"/></font><font><sz val="14"/><name val="Yu Gothic"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDBE4EC"/><bgColor rgb="FFDBE4EC"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:H${3+rowCount}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="1" width="3" customWidth="1"/><col min="2" max="2" width="11" customWidth="1"/><col min="3" max="3" width="11" customWidth="1"/><col min="4" max="4" width="26" customWidth="1"/><col min="5" max="5" width="11" customWidth="1"/><col min="6" max="6" width="11" customWidth="1"/><col min="7" max="7" width="26" customWidth="1"/><col min="8" max="8" width="3" customWidth="1"/></cols><sheetData>${rowsXml.join("")}</sheetData><mergeCells count="1"><mergeCell ref="A1:H1"/></mergeCells><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="1"/></worksheet>`;
   const workbook=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="オムツ表" sheetId="1" r:id="rId1"/></sheets></workbook>`;
   const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
   const workbookRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
@@ -897,7 +972,7 @@ function buildGeneralXlsx(){
   const enc=new TextEncoder(); const colLetter=n=>String.fromCharCode(65+n);
   const mon=schedule.general.monThu.rows, tue=schedule.general.tueFri.rows; const rowCount=Math.max(mon.length,tue.length);
   const rowsXml=[];
-  let titleCells=""; for(let c=0;c<15;c++){let v=""; let s=0; if(c===0){v="一般浴（月・木）"; s=1;} else if(c===8){v="一般浴（火・金）"; s=1;} titleCells+=inlineCell(`${colLetter(c)}1`,s,v);} rowsXml.push(`<row r="1" ht="32">${titleCells}</row>`);
+  let titleCells=""; for(let c=0;c<15;c++){let v=""; let s=0; if(c===0){v="一般浴（月・木）"; s=1;} else if(c===8){v="一般浴（火・金）"; s=1;} titleCells+=inlineCell(`${colLetter(c)}1`,s,v);} rowsXml.push(`<row r="1" ht="42">${titleCells}</row>`); let generalBlank=""; for(let c=0;c<15;c++) generalBlank+=inlineCell(`${colLetter(c)}2`,0,""); rowsXml.push(`<row r="2" ht="28">${generalBlank}</row>`);
   const monLeftPos=generalPosMap(mon,"leftName","leftFloor"); const monRightPos=generalPosMap(mon,"rightName","rightFloor");
   const tueLeftPos=generalPosMap(tue,"leftName","leftFloor"); const tueRightPos=generalPosMap(tue,"rightName","rightFloor");
   const nameStyleFor=pos=>pos==="single"?4:pos==="top"?5:pos==="middle"?6:pos==="end"?7:3;
@@ -910,11 +985,11 @@ function buildGeneralXlsx(){
       {v:"",s:0},
       {v:"",s:0},{v:bLeftLabel,s:3},{v:b.leftName||"",s:nameStyleFor(tueLeftPos[i]||"none")},{v:"",s:0},{v:bRightLabel,s:3},{v:b.rightName||"",s:nameStyleFor(tueRightPos[i]||"none")},{v:"",s:0}
     ];
-    let cells=""; for(let c=0;c<15;c++) cells+=inlineCell(`${colLetter(c)}${2+i}`,vals[c].s,vals[c].v);
-    rowsXml.push(`<row r="${2+i}" ht="28">${cells}</row>`);
+    let cells=""; for(let c=0;c<15;c++) cells+=inlineCell(`${colLetter(c)}${3+i}`,vals[c].s,vals[c].v);
+    rowsXml.push(`<row r="${3+i}" ht="28">${cells}</row>`);
   }
-  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="0"/><fonts count="4"><font><sz val="14"/><name val="Yu Gothic"/></font><font><b/><sz val="18"/><name val="Yu Gothic"/></font><font><b/><sz val="12"/><name val="Yu Gothic"/></font><font><sz val="14"/><name val="Yu Gothic"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFFFFF"/><bgColor rgb="FFFFFFFF"/></patternFill></fill></fills><borders count="6"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border><border><left style="medium"><color rgb="FF000000"/></left><right style="medium"><color rgb="FF000000"/></right><top style="medium"><color rgb="FF000000"/></top><bottom style="medium"><color rgb="FF000000"/></bottom><diagonal/></border><border><left style="medium"><color rgb="FF000000"/></left><right style="medium"><color rgb="FF000000"/></right><top style="medium"><color rgb="FF000000"/></top><bottom/><diagonal/></border><border><left style="medium"><color rgb="FF000000"/></left><right style="medium"><color rgb="FF000000"/></right><top/><bottom/><diagonal/></border><border><left style="medium"><color rgb="FF000000"/></left><right style="medium"><color rgb="FF000000"/></right><top/><bottom style="medium"><color rgb="FF000000"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellStyleXfs><cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="2" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="3" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="4" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="5" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
-  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:O${1+rowCount}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="1" width="5" customWidth="1"/><col min="2" max="2" width="7" customWidth="1"/><col min="3" max="3" width="10" customWidth="1"/><col min="4" max="4" width="5" customWidth="1"/><col min="5" max="5" width="7" customWidth="1"/><col min="6" max="6" width="10" customWidth="1"/><col min="7" max="7" width="5" customWidth="1"/><col min="8" max="8" width="8" customWidth="1"/><col min="9" max="9" width="5" customWidth="1"/><col min="10" max="10" width="7" customWidth="1"/><col min="11" max="11" width="10" customWidth="1"/><col min="12" max="12" width="5" customWidth="1"/><col min="13" max="13" width="7" customWidth="1"/><col min="14" max="14" width="10" customWidth="1"/><col min="15" max="15" width="5" customWidth="1"/></cols><sheetData>${rowsXml.join("")}</sheetData><mergeCells count="2"><mergeCell ref="A1:G1"/><mergeCell ref="I1:O1"/></mergeCells><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="1"/></worksheet>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="0"/><fonts count="4"><font><sz val="14"/><name val="Yu Gothic"/></font><font><b/><sz val="23"/><name val="Yu Gothic"/></font><font><b/><sz val="12"/><name val="Yu Gothic"/></font><font><sz val="14"/><name val="Yu Gothic"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFFFFF"/><bgColor rgb="FFFFFFFF"/></patternFill></fill></fills><borders count="6"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border><border><left style="medium"><color rgb="FF000000"/></left><right style="medium"><color rgb="FF000000"/></right><top style="medium"><color rgb="FF000000"/></top><bottom style="medium"><color rgb="FF000000"/></bottom><diagonal/></border><border><left style="medium"><color rgb="FF000000"/></left><right style="medium"><color rgb="FF000000"/></right><top style="medium"><color rgb="FF000000"/></top><bottom/><diagonal/></border><border><left style="medium"><color rgb="FF000000"/></left><right style="medium"><color rgb="FF000000"/></right><top/><bottom/><diagonal/></border><border><left style="medium"><color rgb="FF000000"/></left><right style="medium"><color rgb="FF000000"/></right><top/><bottom style="medium"><color rgb="FF000000"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellStyleXfs><cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="2" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="3" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="4" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="5" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:O${2+rowCount}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="1" width="5" customWidth="1"/><col min="2" max="2" width="7" customWidth="1"/><col min="3" max="3" width="10" customWidth="1"/><col min="4" max="4" width="5" customWidth="1"/><col min="5" max="5" width="7" customWidth="1"/><col min="6" max="6" width="10" customWidth="1"/><col min="7" max="7" width="5" customWidth="1"/><col min="8" max="8" width="8" customWidth="1"/><col min="9" max="9" width="5" customWidth="1"/><col min="10" max="10" width="7" customWidth="1"/><col min="11" max="11" width="10" customWidth="1"/><col min="12" max="12" width="5" customWidth="1"/><col min="13" max="13" width="7" customWidth="1"/><col min="14" max="14" width="10" customWidth="1"/><col min="15" max="15" width="5" customWidth="1"/></cols><sheetData>${rowsXml.join("")}</sheetData><mergeCells count="2"><mergeCell ref="A1:G1"/><mergeCell ref="I1:O1"/></mergeCells><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="1"/></worksheet>`;
   const workbook=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="一般浴" sheetId="1" r:id="rId1"/></sheets></workbook>`;
   const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
   const workbookRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
@@ -1313,6 +1388,7 @@ function render(){
   if(focusId){setTimeout(()=>{const el=nameInputs[focusId]; if(el) el.focus(); focusId=null;},0);}
   renderDiaper();
   renderGeneral();
+  updatePreviewButtons();
 }
 // toolbar events
 document.getElementById("font-size-all").onchange=e=>{setSchedule(s=>({...s,fontSize:Number(e.target.value)}));};
@@ -1359,6 +1435,37 @@ document.getElementById("generalPrintBtn").onclick=()=>doPrint("a4");
 document.getElementById("generalPrintA5Btn").onclick=()=>doPrint("a5");
 document.getElementById("generalMoreBtn").onclick=()=>toggleMore("generalMorePanel","generalMoreBtn");
 document.getElementById("machinePrintA4Btn").onclick=()=>doPrint("a4");
+function updatePreviewButtons(){const map={machine:["a4","a5"],diaper:["a4"],general:["a4","a5"]}; for(const page in map){for(const sz of map[page]){const btn=document.getElementById(page+"Preview"+(sz==="a4"?"A4":"A5")+"Btn"); const st=document.getElementById(page+"Preview"+(sz==="a4"?"A4":"A5")+"State"); const on=previewState[page]===sz; if(btn) btn.classList.toggle("preview-on",on); if(st){st.textContent=on?"オン":"オフ"; st.classList.toggle("on",on); st.classList.toggle("off",!on);}}}} 
+function togglePrintPreview(page,size){if(previewState[page]===size){closePrintPreview(page);}else{buildPrintPreview(page,size);}}
+function closeAllPreviews(){["machine","diaper","general"].forEach(p=>{const box=document.getElementById(p+"PreviewBox"); if(box) box.classList.remove("open"); const paper=document.getElementById(p+"PreviewPaper"); if(paper) paper.innerHTML=""; previewState[p]=null;}); updatePreviewButtons();}
+function closeAllCollapsibles(){[["machineMorePanel","machineMoreBtn"],["diaperMorePanel","diaperMoreBtn"],["generalMorePanel","generalMoreBtn"]].forEach(([pid,bid])=>{const p=document.getElementById(pid); const b=document.getElementById(bid); if(p) p.classList.remove("open"); if(b){b.textContent="その他・説明 ▽"; b.setAttribute("aria-expanded","false");}});}
+function resetForSwitch(){closeAllPreviews(); closeAllCollapsibles(); if(insertMode){const {group,placeholderId}=insertMode; insertMode=null; insertHover=null; const g=schedule.groups[group]; if(g) g.rows=g.rows.filter(r=>r.id!==placeholderId);} if(pending){pendingBlurGuard=false; const {group,placeholderId}=pending; pending=null; const g=schedule.groups[group]; if(g) g.rows=g.rows.filter(r=>r.id!==placeholderId);} if(generalInsertMode){generalInsertMode=null;} if(generalPending){const {sheet,column,index}=generalPending; const list=generalGetColumnList(sheet,column); if(index>=0&&index<list.length) list.splice(index,1); generalPending=null; generalSetColumnList(sheet,column,list);} focusId=null; moveState=null; moveHover=null; scheduleSave();}
+function buildPrintPreview(page,size){
+  const srcId=page==="machine"?"sheet":page==="diaper"?"diaperSheet":"generalDouble";
+  const src=document.getElementById(srcId); if(!src) return;
+  const box=document.getElementById(page+"PreviewBox"); const paper=document.getElementById(page+"PreviewPaper"); const label=document.getElementById(page+"PreviewLabel");
+  if(!box||!paper||!label) return;
+  const isA5=size==="a5";
+  const clone=src.cloneNode(true); clone.removeAttribute("id"); clone.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
+  clone.querySelectorAll("input").forEach(el=>{const sp=document.createElement("span"); sp.className="preview-text"; const v=(el.value||"").trim(); sp.textContent=v==="—"?"":v; if(el.classList.contains("general-name-input")||el.closest(".name-cell")) sp.style.fontWeight="800"; el.replaceWith(sp);});
+  clone.querySelectorAll("select").forEach(el=>{const sp=document.createElement("span"); sp.className="preview-text"; const opt=el.options[el.selectedIndex]; const v=opt?opt.textContent:""; sp.textContent=v==="—"?"":v; el.replaceWith(sp);});
+  clone.querySelectorAll("button.floor-cell,button.general-floor-btn").forEach(el=>{const sp=document.createElement("span"); sp.className="preview-text"; const v=(el.textContent||"").trim(); sp.textContent=v==="—"?"":v; sp.style.fontWeight="900"; el.replaceWith(sp);});
+  clone.querySelectorAll("button").forEach(el=>el.remove());
+  clone.querySelectorAll(".row-controls,.add-row,.controls-cell,.insert-banner,.move-bottom-btn,.general-move-btn,.general-insert-banner,.general-pending-actions,.fold").forEach(el=>el.remove());
+  clone.querySelectorAll("[data-general-pending]").forEach(el=>el.removeAttribute("data-general-pending"));
+  paper.innerHTML=""; paper.appendChild(clone);
+  if(isA5){clone.style.zoom="0.685"; label.textContent="A5横（210×148mm）のイメージです。A4の表を0.685倍に縮めて1枚に収めています。";} else {clone.style.zoom="1"; label.textContent=page==="diaper"?"A4横（297×210mm）のイメージです。":"A4横（297×210mm）のイメージです。";}
+  previewState[page]=size; box.classList.add("open"); updatePreviewButtons(); box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function closePrintPreview(page){const box=document.getElementById(page+"PreviewBox"); if(box) box.classList.remove("open"); const paper=document.getElementById(page+"PreviewPaper"); if(paper) paper.innerHTML=""; previewState[page]=null; updatePreviewButtons();}
+document.getElementById("machinePreviewA4Btn").onclick=()=>togglePrintPreview("machine","a4");
+document.getElementById("machinePreviewA5Btn").onclick=()=>togglePrintPreview("machine","a5");
+
+document.getElementById("diaperPreviewA4Btn").onclick=()=>togglePrintPreview("diaper","a4");
+
+document.getElementById("generalPreviewA4Btn").onclick=()=>togglePrintPreview("general","a4");
+document.getElementById("generalPreviewA5Btn").onclick=()=>togglePrintPreview("general","a5");
+
 document.getElementById("machinePrintA5Btn").onclick=()=>doPrint("a5");
 document.getElementById("machineMoreBtn").onclick=()=>toggleMore("machineMorePanel","machineMoreBtn");
 document.getElementById("generalExcelBtn").onclick=exportGeneralExcel;
@@ -1376,5 +1483,6 @@ document.getElementById("diaperMoreBtn").onclick=()=>toggleMore("diaperMorePanel
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
+<div class="version-label">v2026-12-02 最新版（オムツエクセル左右空白）</div>
 </body>
 </html>
