@@ -822,8 +822,15 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 </div>
 <button class="help-toggle" id="generalDataNoteToggle" type="button" style="margin-top:12px">つかいかた ▼</button>
 <div class="help-box" id="generalDataNotePanel" style="display:none">
-<div class="general-note">フロアはタップで 空欄 → 2階 → 3階 と変わります。並び替えは上の「⇄ 移す」で行います。新しく入れるは、各表の見出し横の「＋ 新しく名前を入れる」をおして、入れたい位置の名前か空欄をおしてください。選んだ行の上に黄色い欄ができます。名前を入力し「追加する」をおすか、Enterで追加を完了してください。</div>
-<p class="help-note">入力枠は各表 <span id="generalInputRowsNote"></span>行、A4横の印刷は <span id="generalPrintRowsNote"></span>行です。印刷前にプレビューで確認してください。</p>
+<ol class="help-list">
+<li><strong>名前を入れる：</strong>各表の見出し横の「＋ 新しく名前を入れる」を押し、入れたい位置の名前か空欄を選びます。その上にできる黄色い欄へ名前を入力し、「追加する」かEnterで完了します。「キャンセル」で取り消せます。</li>
+<li><strong>名前を直す・消す：</strong>名前の欄を押して書き直します。名前を全部消すと空欄になります。</li>
+<li><strong>移す：</strong>「⇄ 移す」→移す人→移す先の順に選び、「確定」を押します。月・木と火・金の間や、左右の列をまたいで移せます。「やめる」で元に戻ります。</li>
+<li><strong>フロア：</strong>名前の左の欄を押すと、空欄→2階→3階→空欄と変わります。同じフロアが続く名前は、まとめて太枠で囲まれます。</li>
+<li><strong>バックアップ・履歴：</strong>「データ・履歴・設定」から保存・復元できます。「履歴」では前の状態に戻せます。</li>
+<li><strong>印刷：</strong>「印刷プレビュー」で確認し、「このまま印刷する」を押します。A4横・余白6mmで、月・木と火・金を1枚に印刷します。Excelで出すこともできます。</li>
+</ol>
+<p class="help-note">入力枠は各表 <span id="generalInputRowsNote"></span>行、A4横の印刷は <span id="generalPrintRowsNote"></span>行です。</p>
 </div>
 <div class="move-banner" id="generalMoveBanner" style="display:none"></div></div></header>
 <main class="stage"><div class="general-double" id="generalDouble"><article class="general-sheet" id="generalSheetMonThu"><div class="bath-date-line"><input class="bath-date-input" id="generalBathDate" type="text" maxlength="28" aria-label="和暦の年月日" placeholder="例：令和8年12月3日"><button class="bath-date-today" type="button" aria-label="今日の和暦の日付を自動入力">今日</button></div><div class="sheet-head"><h1 class="sheet-title" id="generalSheetTitleMonThu">一般浴</h1><button class="action-btn name-add-btn" id="generalAddPersonMonThu" type="button">＋ 新しく名前を入れる</button></div><div class="general-table" id="generalTableMonThu"></div></article><div class="general-double-gap" aria-hidden="true"></div><article class="general-sheet" id="generalSheetTueFri"><div class="bath-date-line bath-date-line--spacer" aria-hidden="true"></div><div class="sheet-head"><h1 class="sheet-title" id="generalSheetTitleTueFri">一般浴</h1><button class="action-btn name-add-btn" id="generalAddPersonTueFri" type="button">＋ 新しく名前を入れる</button></div><div class="general-table" id="generalTableTueFri"></div></article></div></main>
@@ -2736,6 +2743,6 @@ window.addEventListener("afterprint",()=>{try{delete document.body.dataset.print
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
-<div class="version-label">v009</div>
+<div class="version-label">v010</div>
 </body>
 </html>
