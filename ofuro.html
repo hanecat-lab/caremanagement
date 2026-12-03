@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>機械浴 曜日別 名前の表・オムツ表・一般浴 v2026.12.04-13j</title>
+<title>機械浴 曜日別 名前の表・オムツ表・一般浴 v2026.12.04-13k</title>
 <style>
 :root{--surface:#eef2f5;--paper:#fff;--ink:#17233a;--muted:#607083;--line:#9aaabb;--accent:#27689f;--accent-soft:#e7f0f7;--header:#dbe4ec;--danger:#a53f3f}
 *{box-sizing:border-box}
@@ -592,6 +592,15 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .roster-head-title{
 .a4-preview-paper .diaper-sheet .diaper-table{padding-bottom:2mm!important}
 .a4-preview-paper .sheet .name-cell .a4-preview-text{font-size:var(--name-fs,17px)!important;line-height:1!important;padding:0 2px!important}
 .a4-preview-paper .general-sheet .general-name-cell .a4-preview-text{font-size:var(--name-fs,17px)!important;line-height:1!important;padding:0 2px!important}
+/* 印刷用コピーはプレビュー用紙の外にあるため、同じ行内余白とクリップ解除を明示する。 */
+@media print{
+  body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .row,
+  body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .row-inner,
+  body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .name-cell,
+  body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .general-name-cell{overflow:visible!important}
+  body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .name-cell .a4-preview-text,
+  body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .general-name-cell .a4-preview-text{font-size:var(--name-fs,17px)!important;line-height:1!important;padding:0 2px!important}
+}
 .a4-preview-paper .diaper-sheet .diaper-name{font-size:var(--name-fs,17px)!important}
 .a4-preview-paper .sheet .name-cell.group-end{border-left:2.5px solid #000!important;border-right:2.5px solid #000!important;border-top:0!important;border-bottom:2.5px solid #000!important}
 .a4-preview-paper .sheet .name-cell.group-single{border:2.5px solid #000!important}
@@ -665,7 +674,7 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 <div id="mainPage">
 <header class="toolbar"><div class="toolbar-card">
 <div class="toolbar-row">
-<div><div class="toolbar-title">機械浴 曜日別 名前の表 <span class="version-label-inline">v2026.12.04-13j</span></div><div class="toolbar-sub" id="toolbarSub"></div></div>
+<div><div class="toolbar-title">機械浴 曜日別 名前の表 <span class="version-label-inline">v2026.12.04-13k</span></div><div class="toolbar-sub" id="toolbarSub"></div></div>
 <div class="save-status" id="saveStatus"><span class="dot" id="saveDot"></span><span id="saveText"></span></div>
 </div>
 <div class="status-line"><span class="export-note" id="exportMsg"></span><span class="export-note" id="dataMsg"></span></div>
@@ -2568,6 +2577,6 @@ window.addEventListener("afterprint",()=>{try{delete document.body.dataset.print
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
-<div class="version-label">v2026.12.04-13j ・ 機械浴／オムツ表／一般浴 ・ 真ん中で折ると左に月・木と火・金、右に水・土</div>
+<div class="version-label">v2026.12.04-13k ・ 機械浴／オムツ表／一般浴 ・ 真ん中で折ると左に月・木と火・金、右に水・土</div>
 </body>
 </html>
