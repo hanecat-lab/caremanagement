@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>機械浴 曜日別 名前の表・オムツ表・一般浴 v2026.12.04-13k</title>
+<title>機械浴 曜日別 名前の表・オムツ表・一般浴 v2026.12.04-13l</title>
 <style>
 :root{--surface:#eef2f5;--paper:#fff;--ink:#17233a;--muted:#607083;--line:#9aaabb;--accent:#27689f;--accent-soft:#e7f0f7;--header:#dbe4ec;--danger:#a53f3f}
 *{box-sizing:border-box}
@@ -666,6 +666,55 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
   body[data-print-mode="a4preview"] #a4PreviewPrintArea,body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet,body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-double{min-height:0!important}
 }
 @media print{#settingsPage{display:none!important}}
+/* 機械浴 A4：同じフロアは上下の端だけ閉じ、途中の名前には横線を入れない。 */
+.a4-preview-paper .sheet .name-cell.group-top,
+.a4-preview-paper .sheet .name-cell.group-middle{
+  border-bottom:0!important;
+}
+/* 日付は見出しと横に並べ、タイトルと曜日の一行分の間隔は保つ。 */
+.a4-preview-paper .sheet > .bath-date-line{
+  position:absolute!important;top:0!important;left:0!important;
+  height:0!important;min-height:0!important;padding:22px 0 0 22px!important;
+}
+/* 16人を印刷時の実寸で固定。セルの内容が行を押し広げないようにする。 */
+.a4-preview-paper .sheet .column-head{height:var(--row-h)!important;min-height:var(--row-h)!important}
+.a4-preview-paper .sheet .row{
+  height:var(--row-h)!important;min-height:var(--row-h)!important;
+  max-height:var(--row-h)!important;grid-template-rows:minmax(0,1fr)!important;
+  box-sizing:border-box!important;
+}
+.a4-preview-paper .sheet .row-inner{
+  height:100%!important;min-height:0!important;grid-template-rows:minmax(0,1fr)!important;
+}
+.a4-preview-paper .sheet .name-cell{
+  min-height:0!important;box-sizing:border-box!important;
+  padding-top:0!important;padding-bottom:0!important;
+}
+@media print{
+  body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .name-cell.group-top,
+  body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .name-cell.group-middle{
+    border-bottom:0!important;
+  }
+  body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet > .bath-date-line{
+    position:absolute!important;top:0!important;left:0!important;
+    height:0!important;min-height:0!important;padding:22px 0 0 22px!important;
+  }
+  body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .column-head{
+    height:var(--row-h)!important;min-height:var(--row-h)!important;
+  }
+  body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .row{
+    height:var(--row-h)!important;min-height:var(--row-h)!important;
+    max-height:var(--row-h)!important;grid-template-rows:minmax(0,1fr)!important;
+    box-sizing:border-box!important;
+  }
+  body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .row-inner{
+    height:100%!important;min-height:0!important;grid-template-rows:minmax(0,1fr)!important;
+  }
+  body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .name-cell{
+    min-height:0!important;box-sizing:border-box!important;
+    padding-top:0!important;padding-bottom:0!important;
+  }
+}
 </style>
 </head>
 <body data-page="main">
@@ -674,7 +723,7 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 <div id="mainPage">
 <header class="toolbar"><div class="toolbar-card">
 <div class="toolbar-row">
-<div><div class="toolbar-title">機械浴 曜日別 名前の表 <span class="version-label-inline">v2026.12.04-13k</span></div><div class="toolbar-sub" id="toolbarSub"></div></div>
+<div><div class="toolbar-title">機械浴 曜日別 名前の表 <span class="version-label-inline">v2026.12.04-13l</span></div><div class="toolbar-sub" id="toolbarSub"></div></div>
 <div class="save-status" id="saveStatus"><span class="dot" id="saveDot"></span><span id="saveText"></span></div>
 </div>
 <div class="status-line"><span class="export-note" id="exportMsg"></span><span class="export-note" id="dataMsg"></span></div>
@@ -2577,6 +2626,6 @@ window.addEventListener("afterprint",()=>{try{delete document.body.dataset.print
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
-<div class="version-label">v2026.12.04-13k ・ 機械浴／オムツ表／一般浴 ・ 真ん中で折ると左に月・木と火・金、右に水・土</div>
+<div class="version-label">v2026.12.04-13l ・ 機械浴／オムツ表／一般浴 ・ 真ん中で折ると左に月・木と火・金、右に水・土</div>
 </body>
 </html>
