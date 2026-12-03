@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>機械浴 曜日別 名前の表・オムツ表・一般浴 v2026.12.04-09</title>
+<title>機械浴 曜日別 名前の表・オムツ表・一般浴 v2026.12.04-10</title>
 <style>
 :root{--surface:#eef2f5;--paper:#fff;--ink:#17233a;--muted:#607083;--line:#9aaabb;--accent:#27689f;--accent-soft:#e7f0f7;--header:#dbe4ec;--danger:#a53f3f}
 *{box-sizing:border-box}
@@ -495,7 +495,7 @@ html,body{background:#fff!important}.app-shell{padding-top:0!important;min-heigh
 }
 
 
-/* ===== v2026.12.04-09 プレビュー/印刷 一致：紙幅・余白・見出しグリッド ===== */
+/* ===== v2026.12.04-10 プレビュー/印刷 一致：紙幅・余白・見出しグリッド ===== */
 /* 1) プレビューの紙 = 印刷の紙 285mm。プレビューにも印刷と同じ6mm余白を見せる */
 .a4-preview-scroll{padding:6mm!important;box-sizing:border-box!important}
 .a4-preview-panel{width:min(1240px,100%)!important}
@@ -580,14 +580,14 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .roster-head-title{
   grid-column:2!important;width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important}
 
 
-/* ===== v2026.12.04-09 修正：プレビュー下線切れ・一般浴ボタン縦表示 ===== */
+/* ===== v2026.12.04-10 修正：プレビュー下線切れ・一般浴ボタン縦表示 ===== */
 .a4-preview-scroll{align-items:flex-start!important}
 .a4-preview-scroll{padding-bottom:12mm!important}
 .a4-preview-paper{display:block!important}
 .a4-preview-paper #a4PreviewContent{display:block!important}
 
 
-/* ===== v2026.12.04-09 ACDE+B：プレビュー下線・名前サイズ・使いやすさ ===== */
+/* ===== v2026.12.04-10 ACDE+B：プレビュー下線・名前サイズ・使いやすさ ===== */
 .a4-preview-paper .row{overflow:visible!important}
 .a4-preview-paper .sheet .name-cell{overflow:visible!important}
 .a4-preview-paper .general-sheet .general-name-cell{overflow:visible!important}
@@ -611,6 +611,24 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .roster-head-title{
 .a4-preview-overflow-note{display:none;margin:8px 12px 0;padding:8px 10px;background:#fff3b0;border:2px solid #c9a400;border-radius:8px;font-size:13px;font-weight:800;color:#4a3800}
 .a4-preview-overflow-note.show{display:block}
 
+
+/* ===== v2026.12.04-10 A5上下：空白を下に寄せない・上余白を揃える ===== */
+/* 原因1: .sheet-body / .general-table が flex:1 で余白を吸収して下に空白が残る -> A5内だけ flex:0 0 auto にして内容高さにする */
+/* 原因2: 機械 0.5行 / 一般 1.5行で上余白が非対称 -> 両方 0 に統一し、シート全体を中央寄せにする */
+/* プレビュー側 */
+.a5-combo-paper .sheet, .a5-combo-paper .general-sheet{justify-content:center!important;padding-top:0!important;padding-bottom:0!important}
+.a5-combo-paper .general-sheet .sheet-head{margin-top:0!important}
+.a5-combo-paper .sheet-body, .a5-combo-paper .general-table{flex:0 0 auto!important;min-height:0!important;height:auto!important}
+.a5-combo-paper .sheet .sheet-head{margin-bottom:calc(var(--row-h) * 0.25)!important}
+.a5-combo-paper .general-sheet .general-table{margin-top:0!important}
+/* 印刷側（プレビューと同じ内容を印刷用セレクタにも） */
+body[data-print-mode="a5combo"] #a5ComboPrintArea .sheet, body[data-print-mode="a5combo"] #a5ComboPrintArea .general-sheet{justify-content:center!important;padding-top:0!important;padding-bottom:0!important}
+body[data-print-mode="a5combo"] #a5ComboPrintArea .general-sheet .sheet-head{margin-top:0!important}
+body[data-print-mode="a5combo"] #a5ComboPrintArea .sheet-body, body[data-print-mode="a5combo"] #a5ComboPrintArea .general-table{flex:0 0 auto!important;min-height:0!important;height:auto!important}
+body[data-print-mode="a5combo"] #a5ComboPrintArea .sheet .sheet-head{margin-bottom:calc(var(--row-h) * 0.25)!important}
+body[data-print-mode="a5combo"] #a5ComboPrintArea .general-sheet .general-table{margin-top:0!important}
+/* 印刷用 .general-sheet の padding-top 1行指定を上書きするため、元ルールより後に置く */
+
 </style>
 </head>
 <body data-page="main">
@@ -619,7 +637,7 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .roster-head-title{
 <div id="mainPage">
 <header class="toolbar"><div class="toolbar-card">
 <div class="toolbar-row">
-<div><div class="toolbar-title">機械浴 曜日別 名前の表 <span class="version-label-inline">v2026.12.04-09</span></div><div class="toolbar-sub" id="toolbarSub"></div></div>
+<div><div class="toolbar-title">機械浴 曜日別 名前の表 <span class="version-label-inline">v2026.12.04-10</span></div><div class="toolbar-sub" id="toolbarSub"></div></div>
 <div class="save-status" id="saveStatus"><span class="dot" id="saveDot"></span><span id="saveText"></span></div>
 </div>
 <div class="status-line"><span class="export-note" id="exportMsg"></span><span class="export-note" id="dataMsg"></span></div>
@@ -2360,6 +2378,6 @@ window.addEventListener("afterprint",()=>{try{delete document.body.dataset.print
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
-<div class="version-label">v2026.12.04-09 ・ 機械浴／オムツ表／一般浴 ・ 真ん中で折ると左に月・木と火・金、右に水・土</div>
+<div class="version-label">v2026.12.04-10 ・ 機械浴／オムツ表／一般浴 ・ 真ん中で折ると左に月・木と火・金、右に水・土</div>
 </body>
 </html>
