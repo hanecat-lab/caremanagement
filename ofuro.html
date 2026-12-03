@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>機械浴 曜日別 名前の表・オムツ表・一般浴 v2026.12.04-15</title>
+<title>機械浴 曜日別 名前の表・オムツ表・一般浴 v2026.12.04-18</title>
 <style>
 :root{--surface:#eef2f5;--paper:#fff;--ink:#17233a;--muted:#607083;--line:#9aaabb;--accent:#27689f;--accent-soft:#e7f0f7;--header:#dbe4ec;--danger:#a53f3f}
 *{box-sizing:border-box}
@@ -65,7 +65,7 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .help-note{margin:10px 0 0}
 .stage{padding:2px 14px 28px;overflow-x:clip}
 .sheet{--fs:17px;--row-h:max(2.15em,calc(var(--fs,17px)*1.45),calc(var(--name-fs,17px) + 13px));.name-cell{overflow:hidden;align-items:center}.row--pad{pointer-events:none!important}.row--pad .floor-cell,.row--pad .name-cell,.row--pad .row-inner{border:0!important;background:transparent!important;box-shadow:none!important}
-.row{overflow:hidden}width:min(1180px,100%);margin:0 auto;aspect-ratio:297/210;background:var(--paper);color:var(--ink);position:relative;overflow:hidden;box-shadow:0 12px 38px rgba(18,35,56,.22);padding:2.4% 2.3% 2.1%;display:flex;flex-direction:column;font-size:var(--fs)}
+.row{overflow:visible}width:min(1180px,100%);margin:0 auto;aspect-ratio:297/210;background:var(--paper);color:var(--ink);position:relative;overflow:hidden;box-shadow:0 12px 38px rgba(18,35,56,.22);padding:2.4% 2.3% 2.1%;display:flex;flex-direction:column;font-size:var(--fs)}
 .sheet-head{display:flex;align-items:flex-end;justify-content:center;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:.55%;flex:0 0 auto}
 .sheet .sheet-head{justify-content:flex-start}.sheet .sheet-title{width:48%;text-align:center;margin:0;padding-left:.35em;box-sizing:border-box;letter-spacing:.35em}
 .sheet-title{font-size:2.15em;font-weight:900;letter-spacing:.35em;line-height:1;padding-left:.35em;margin:0}
@@ -89,11 +89,19 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .floor-cell:hover{background:#eef4f9}
 .floor-cell:disabled{cursor:default}
 .floor-cell--empty{color:#b6c1cc;font-weight:400}
-.name-cell.group-single{border:2.5px solid #000}
-.name-cell.group-top{border:2.5px solid #000;border-bottom:1px solid var(--line)}
-.name-cell.group-middle{border-left:2.5px solid #000;border-right:2.5px solid #000;border-bottom:1px solid var(--line)}
-.name-cell.group-end{border-left:2.5px solid #000;border-right:2.5px solid #000;border-bottom:2.5px solid #000}
+.name-cell.group-single{border:2.5px solid #000;background:#fff;position:relative;z-index:1}
+.name-cell.group-top{border:2.5px solid #000;border-bottom:0;background:#fff;position:relative;z-index:1}
+.name-cell.group-middle{border-left:2.5px solid #000;border-right:2.5px solid #000;border-top:0;border-bottom:0;background:#fff;position:relative;z-index:1}
+.name-cell.group-end{border-left:2.5px solid #000;border-right:2.5px solid #000;border-top:0;border-bottom:2.5px solid #000;background:#fff;position:relative;z-index:1}
 .name-cell.group-top.group-after,.name-cell.group-single.group-after{border-top:0}
+/* 編集画面：下線を確実に出す。次の行の枠・背景に隠れないよう前面に出し、底辺だけ太く閉じる */
+.sheet .name-cell.group-single,.sheet .name-cell.group-end{border-bottom:2.5px solid #000}
+.sheet .name-cell.group-top,.sheet .name-cell.group-middle{border-bottom:0}
+/* v2026.12.04-18 ２：編集画面の下線が .row の overflow:hidden で切れる対策。プレビューと同じく overflow:visible にし、グリッド子の min-height:auto によるはみ出しを抑えて底辺を行の下端に合わせる。行高の式は触らない */
+.sheet .row{overflow:visible}
+.sheet .row-inner{overflow:visible;min-height:0;min-width:0}
+.sheet .name-cell{min-height:0;min-width:0}
+.sheet .floor-cell{min-height:0;min-width:0}
 .row.group-single .row-inner,.row.group-top .row-inner,.row.group-middle .row-inner,.row.group-end .row-inner{border:0}
 .row.group-single .floor-cell,.row.group-top .floor-cell,.row.group-middle .floor-cell,.row.group-end .floor-cell,.row.group-single .controls-cell,.row.group-top .controls-cell,.row.group-middle .controls-cell,.row.group-end .controls-cell{border-bottom:1px solid var(--line)}
 .row:active{cursor:grabbing}
@@ -728,7 +736,7 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 <div id="mainPage">
 <header class="toolbar"><div class="toolbar-card">
 <div class="toolbar-row">
-<div><div class="toolbar-title">機械浴 曜日別 名前の表 <span class="version-label-inline">v2026.12.04-15</span></div><div class="toolbar-sub" id="toolbarSub"></div></div>
+<div><div class="toolbar-title">機械浴 曜日別 名前の表 <span class="version-label-inline">v2026.12.04-18</span></div><div class="toolbar-sub" id="toolbarSub"></div></div>
 <div class="save-status" id="saveStatus"><span class="dot" id="saveDot"></span><span id="saveText"></span></div>
 </div>
 <div class="status-line"><span class="export-note" id="exportMsg"></span><span class="export-note" id="dataMsg"></span></div>
@@ -996,7 +1004,7 @@ function confirmMove(){
     if(destGroup!==personGroup&&filledCountFor(destGroup,s)>=16) return s;
     if(destGroup===personGroup){
       const rows=[...s.groups[personGroup].rows]; const personIdx=rows.findIndex(r=>r.id===personId); if(personIdx===-1) return s; if(!destBottom&&destIndex===personIdx) return s;
-      const [person]=rows.splice(personIdx,1); let insertAt; if(destBottom){const lastFilled=rows.map((r,i)=>r.name.trim()?i:-1).reduce((a,b)=>Math.max(a,b),-1); insertAt=lastFilled+1;} else if(destWasFilled){insertAt=destIndex;} else {insertAt=destIndex>personIdx?destIndex-1:destIndex;} insertAt=Math.max(0,Math.min(insertAt,rows.length)); rows.splice(insertAt,0,person); return {...s,groups:{...s.groups,[personGroup]:{...s.groups[personGroup],rows}}};
+      const [person]=rows.splice(personIdx,1); let insertAt; if(destBottom){const lastFilled=rows.map((r,i)=>r.name.trim()?i:-1).reduce((a,b)=>Math.max(a,b),-1); insertAt=lastFilled+1;} else if(destWasFilled){insertAt=destIndex>personIdx?destIndex-1:destIndex;} else {insertAt=destIndex>personIdx?destIndex-1:destIndex;} insertAt=Math.max(0,Math.min(insertAt,rows.length)); rows.splice(insertAt,0,person); return {...s,groups:{...s.groups,[personGroup]:{...s.groups[personGroup],rows}}};
     }
     const sourceRows=[...s.groups[personGroup].rows]; const personIdx=sourceRows.findIndex(r=>r.id===personId); if(personIdx===-1) return s; const [person]=sourceRows.splice(personIdx,1); sourceRows.push({id:uid(),name:"",floor:""}); const destRows=[...s.groups[destGroup].rows]; let insertAt; if(destBottom){const lastFilled=destRows.map((r,i)=>r.name.trim()?i:-1).reduce((a,b)=>Math.max(a,b),-1); insertAt=lastFilled+1;} else insertAt=destIndex; insertAt=Math.max(0,Math.min(insertAt,destRows.length)); destRows.splice(insertAt,0,person); let emptyIdx=-1; for(let i=destRows.length-1;i>=0;i--){if(destRows[i].id!==person.id&&!destRows[i].name.trim()){emptyIdx=i;break}} if(emptyIdx!==-1) destRows.splice(emptyIdx,1);
     return {...s,groups:{...s.groups,[personGroup]:{...s.groups[personGroup],rows:sourceRows},[destGroup]:{...s.groups[destGroup],rows:destRows}}};
@@ -1934,7 +1942,7 @@ function confirmGeneralMove(){
     const [person]=list.splice(personRow,1);
     let insertAt;
     if(destBottom){const lastFilled=list.map((r,i)=>r.name.trim()?i:-1).reduce((a,b)=>Math.max(a,b),-1); insertAt=lastFilled+1;}
-    else if(destWasFilled){insertAt=destIndex;}
+    else if(destWasFilled){insertAt=destIndex>personRow?destIndex-1:destIndex;}
     else {insertAt=destIndex>personRow?destIndex-1:destIndex;}
     insertAt=Math.max(0,Math.min(insertAt,list.length));
     list.splice(insertAt,0,person);
@@ -2182,9 +2190,11 @@ function renderGeneralMoveBanner(){
   else if(generalMoveState.phase==="selectDest"){b.innerHTML=`<span>${generalMoveState.personName}さんをどこに移しますか？ 移す先の行をおしてください。同じ列では空いた枠は上へ詰まります</span>`;}
   else if(generalMoveState.phase==="confirm"){
     const from=`${sheetLabel(generalMoveState.personSheet)} ${colLabel(generalMoveState.personColumn)}`;
-    const to=generalMoveState.destBottom?`${sheetLabel(generalMoveState.destSheet)} ${colLabel(generalMoveState.destColumn)}の一番下`:`${sheetLabel(generalMoveState.destSheet)} ${colLabel(generalMoveState.destColumn)}`;
-    const extra=(generalMoveState.destSheet===generalMoveState.personSheet&&generalMoveState.destColumn===generalMoveState.personColumn)?"（同じ列では空いた枠は上へ詰まります）":generalMoveState.destWasFilled?`（${generalMoveState.destName}さんの枠に入って、${generalMoveState.destName}さんは下に下がります）`:"";
-    b.innerHTML=`<span>${generalMoveState.personName}さんを ${from} から ${to} へ移しますか？${extra}</span>`;
+    const toBase=`${sheetLabel(generalMoveState.destSheet)} ${colLabel(generalMoveState.destColumn)}`;
+    const to=generalMoveState.destBottom?`${toBase}の一番下`:generalMoveState.destWasFilled?`${toBase}の${generalMoveState.destName}さん`:`${toBase}の空き枠`;
+    const isSameCol=(generalMoveState.destSheet===generalMoveState.personSheet&&generalMoveState.destColumn===generalMoveState.personColumn);
+    const extra=isSameCol?(generalMoveState.destWasFilled&&!generalMoveState.destBottom?`（同じ列では空いた枠は上へ詰まります。${generalMoveState.destName}さんは下に下がります）`:"（同じ列では空いた枠は上へ詰まります）"):(generalMoveState.destWasFilled&&!generalMoveState.destBottom)?`（${generalMoveState.destName}さんは下に下がります）`:"";
+    b.innerHTML=`<span>${generalMoveState.personName}さんを ${from} から${to}へ移しますか？${extra}</span>`;
   }
   b.innerHTML+=`<span class="move-banner-actions"></span>`;
   const actions=b.querySelector(".move-banner-actions");
@@ -2293,7 +2303,7 @@ function render(){
   // confirm bar
   const cb=document.getElementById("confirmBar"); if(confirm){cb.style.display="flex"; cb.innerHTML=`<span>${confirm==="clear"?"名前を全部消します。文字の大きさはそのままです。":"表と文字の大きさを、はじめの状態に戻します。"}</span><button class="action-btn danger" id="confirmYes">${confirm==="clear"?"全部消す":"はじめに戻す"}</button><button class="action-btn" id="confirmNo">やめる</button>`; document.getElementById("confirmYes").onclick=()=>{confirm==="clear"?clearAll():resetAll()}; document.getElementById("confirmNo").onclick=()=>{confirm=null; render();};} else cb.style.display="none";
   // move banner
-  const mb=document.getElementById("moveBanner"); if(moveState){mb.style.display="flex"; if(moveState.phase==="selectPerson") mb.innerHTML=`<span>移す人を選んでください</span><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`; else if(moveState.phase==="selectDest") mb.innerHTML=`<span>${moveState.personName}さんをどこに移しますか？ 移す先の行をおしてください。同じ列では空いた枠は上へ詰まります</span>${moveFullError?`<span class="move-banner-error">${moveFullError}</span>`:""}<button class="move-banner-btn" id="mbReselect">選び直す</button><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`; else mb.innerHTML=`<span>${moveState.personName}さんを ${GROUP_META[moveState.personGroup].title} から ${GROUP_META[moveState.destGroup].title} へ移しますか？${moveState.destGroup===moveState.personGroup?"（同じ列では空いた枠は上へ詰まります）":moveState.destWasFilled?`（${moveState.destName}さんの枠に入って、${moveState.destName}さんは下に下がります）`:""}</span><button class="move-banner-btn primary" id="mbConfirm">確定</button><button class="move-banner-btn" id="mbReselect">選び直す</button><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`; const c=document.getElementById("mbCancel"); if(c) c.onclick=cancelMove; const r=document.getElementById("mbReselect"); if(r) r.onclick=reselectPerson; const cf=document.getElementById("mbConfirm"); if(cf) cf.onclick=confirmMove; } else mb.style.display="none";
+  const mb=document.getElementById("moveBanner"); if(moveState){mb.style.display="flex"; if(moveState.phase==="selectPerson") mb.innerHTML=`<span>移す人を選んでください</span><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`; else if(moveState.phase==="selectDest") mb.innerHTML=`<span>${moveState.personName}さんをどこに移しますか？ 移す先の行をおしてください。同じ列では空いた枠は上へ詰まります</span>${moveFullError?`<span class="move-banner-error">${moveFullError}</span>`:""}<button class="move-banner-btn" id="mbReselect">選び直す</button><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`; else mb.innerHTML=`<span>${moveState.personName}さんを ${GROUP_META[moveState.personGroup].title} から${moveState.destBottom?GROUP_META[moveState.destGroup].title+"の一番下":moveState.destWasFilled?GROUP_META[moveState.destGroup].title+"の"+moveState.destName+"さん":GROUP_META[moveState.destGroup].title+"の空き枠"}へ移しますか？${moveState.destGroup===moveState.personGroup?(moveState.destWasFilled&&!moveState.destBottom?"（同じ列では空いた枠は上へ詰まります。"+moveState.destName+"さんは下に下がります）":"（同じ列では空いた枠は上へ詰まります）"):moveState.destWasFilled&&!moveState.destBottom?`（${moveState.destName}さんは下に下がります）`:""}</span><button class="move-banner-btn primary" id="mbConfirm">確定</button><button class="move-banner-btn" id="mbReselect">選び直す</button><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`; const c=document.getElementById("mbCancel"); if(c) c.onclick=cancelMove; const r=document.getElementById("mbReselect"); if(r) r.onclick=reselectPerson; const cf=document.getElementById("mbConfirm"); if(cf) cf.onclick=confirmMove; } else mb.style.display="none";
   // groups
   const left=document.getElementById("leftTables"); const right=document.getElementById("rightTable"); left.innerHTML=""; right.innerHTML="";
   const _maxRows=Math.max(0,...GROUP_KEYS.map(k=>schedule.groups[k].rows.length));
@@ -2371,7 +2381,7 @@ function render(){
       inp.onblur=()=>{if(pendingBlurGuard){pendingBlurGuard=false; return} if(isPendingRow&&row.name.trim()) confirmPending();};
       inp.onchange=e=>updateRow(key,i,"name",e.target.value);
       // iOS: inputイベントでも即反映して太枠を更新
-      inp.oninput=e=>{row.name=e.target.value; schedule.groups[key].rows[i].name=e.target.value; scheduleSave(); const p2=groupPosFor(schedule.groups[key]); const nc=inp.parentElement; nc.className=`cell name-cell ${p2[i]!=="none"?`group-${p2[i]}${i>0&&p2[i-1]!=="none"&&(p2[i]==="top"||p2[i]==="single")?" group-after":""}`:""}`; try{const re2=nc.closest(".row"); if(re2){re2.classList.remove("group-single","group-top","group-middle","group-end","group-after"); if(p2[i]!=="none"){re2.classList.add("group-"+p2[i]); if(i>0&&p2[i-1]!=="none"&&(p2[i]==="top"||p2[i]==="single")) re2.classList.add("group-after");}}}catch(e){}};
+      inp.oninput=e=>{row.name=e.target.value; schedule.groups[key].rows[i].name=e.target.value; scheduleSave(); const p2=groupPosFor(schedule.groups[key]); const rowsInGroup=schedule.groups[key].rows; for(let j=0;j<rowsInGroup.length;j++){ const rowEl2=rowsDiv.children[j]; if(!rowEl2) continue; const nc2=rowEl2.querySelector(".name-cell"); const fl2=rowEl2.querySelector(".floor-cell"); const pj=p2[j]||"none"; const after2=j>0&&p2[j-1]!=="none"&&(pj==="top"||pj==="single"); if(nc2) nc2.className=`cell name-cell ${pj!=="none"?`group-${pj}${after2?" group-after":""}`:""}`; try{rowEl2.classList.remove("group-single","group-top","group-middle","group-end","group-after"); if(pj!=="none"){rowEl2.classList.add("group-"+pj); if(after2) rowEl2.classList.add("group-after");}}catch(_){} if(fl2){ const rj=rowsInGroup[j]; const lab2=!rj.floor?"":(pj==="top"||pj==="single")?`${rj.floor}階`:""; fl2.textContent=lab2||"—"; fl2.classList.toggle("floor-cell--empty",!rj.floor); } } };
       nameCell.appendChild(inp);
       const controls=document.createElement("div"); controls.className="controls-cell"; controls.onclick=e=>e.stopPropagation();
       controls.innerHTML=``; controls.style.display="none";
@@ -2638,6 +2648,6 @@ window.addEventListener("afterprint",()=>{try{delete document.body.dataset.print
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
-<div class="version-label">v2026.12.04-15 ・ 機械浴／オムツ表／一般浴 ・ 真ん中で折ると左に月・木と火・金、右に水・土</div>
+<div class="version-label">v2026.12.04-18 ・ 機械浴／オムツ表／一般浴 ・ 真ん中で折ると左に月・木と火・金、右に水・土</div>
 </body>
 </html>
