@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>機械浴 曜日別 名前の表・オムツ表・一般浴 v2026.12.04-13c</title>
+<title>機械浴 曜日別 名前の表・オムツ表・一般浴 v2026.12.04-13j</title>
 <style>
 :root{--surface:#eef2f5;--paper:#fff;--ink:#17233a;--muted:#607083;--line:#9aaabb;--accent:#27689f;--accent-soft:#e7f0f7;--header:#dbe4ec;--danger:#a53f3f}
 *{box-sizing:border-box}
@@ -136,6 +136,14 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .page-tab{min-height:44px;padding:0 22px;border:1px solid #b8c7d4;border-bottom:0;border-radius:12px 12px 0 0;background:#dbe4ec;font-weight:800;font-size:16px;color:#33465c}
 .page-tab.active{background:#fff;color:var(--accent);border-color:#cbd5de;box-shadow:0 -2px 8px rgba(23,35,58,.06)}
 .page-tab:hover{background:#fff}
+/* 編集画面は行数に合わせて伸ばす。印刷用の紙寸法は専用スタイルで指定する。 */
+#mainPage > .stage .sheet{aspect-ratio:auto;height:auto;overflow:visible}
+#mainPage > .stage .sheet-body{flex:0 0 auto;min-height:auto}
+.page-tabs{overflow-x:auto;scrollbar-width:thin}
+.page-tab{flex:0 0 auto;white-space:nowrap}
+.settings-page{max-width:1220px;margin:0 auto;padding:16px 16px 28px}
+.settings-page-card{background:#fff;border:1px solid #cbd5de;border-radius:14px;padding:14px 16px;box-shadow:0 4px 18px rgba(23,35,58,.07)}
+.settings-page .settings-panel{display:block!important}
 /* --- オムツ表 --- */
 .diaper-week-tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .diaper-week-tab{min-height:40px;padding:0 18px;border:1px solid #b8c7d4;background:#fff;border-radius:9px;font-weight:800;font-size:15px;color:#33465c}
@@ -187,7 +195,7 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .general-sheet .sheet-head{justify-content:center}
 .general-sheet .sheet-title{font-size:1.15em}
 .general-table{flex:1;min-height:0;display:flex;flex-direction:column;border:0;margin-top:2%}
-.general-head-row{display:grid;grid-template-columns:.3fr .375fr .625fr .3fr .375fr .625fr .3fr;background:transparent;border:0;flex:0 0 auto}.general-weekday-row{display:flex;justify-content:center;align-items:center;flex:0 0 auto;min-height:var(--row-h);margin-top:calc(var(--row-h) * 0);background:transparent;border:0}.general-weekday-box{width:100%;max-width:none;margin:0;text-align:center;border:3px solid #000;background:#fff;padding:4px 2px;display:flex;align-items:center;justify-content:center;min-height:var(--row-h);box-sizing:border-box;font-weight:900;font-size:1.08em;color:var(--ink)}
+.general-head-row{display:grid;grid-template-columns:.3fr .375fr .625fr .3fr .375fr .625fr .3fr;background:transparent;border:0;flex:0 0 auto}.general-weekday-row{display:flex;justify-content:center;align-items:center;flex:0 0 auto;min-height:var(--row-h);margin-top:0;background:transparent;border:0}.general-weekday-box{width:max-content;max-width:100%;margin:0 auto;text-align:center;border:3px solid #000;background:#fff;padding:4px 3em;display:flex;align-items:center;justify-content:center;min-height:var(--row-h);box-sizing:border-box;font-weight:900;font-size:1.08em;color:var(--ink);white-space:nowrap}
 .general-row{display:grid;grid-template-columns:.3fr .375fr .625fr .3fr .375fr .625fr .3fr;border:0;flex:0 0 auto;height:var(--row-h);min-height:var(--row-h)}
 .general-cell{display:flex;align-items:center;justify-content:center;min-width:0;padding:3px 4px;border:0;overflow:hidden}
 .general-blank-cell{background:transparent;border:0}
@@ -553,7 +561,10 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-weekday-row{
 .general-weekday-box,
 .a4-preview-paper .general-weekday-box,
 body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-weekday-box{
-  grid-column:1/span 7!important;width:auto!important;max-width:none!important;margin:0!important;box-sizing:border-box!important}
+  grid-column:1/span 7!important;justify-self:center!important;width:max-content!important;max-width:100%!important;margin:0 auto!important;padding:4px 3em!important;box-sizing:border-box!important}
+.a4-preview-paper .general-weekday-row,
+body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-weekday-row,
+.a5-combo-paper .general-weekday-row{margin-bottom:var(--row-h)!important}
 /* 機械浴 曜日枠：すでに48px+1frのグリッド。プレビュー/印刷で同じにする */
 .sheet .roster-head,
 .a4-preview-paper .sheet .roster-head,
@@ -622,15 +633,39 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .right-table .roste
 body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .general-table{margin-top:0!important}
 .a4-preview-paper .general-sheet .sheet-head,
 body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head{margin-bottom:0!important}
+/* 日付、見出し、曜日の位置を編集画面と印刷画面で揃える。 */
+.bath-date-line{height:40px;min-height:40px;display:flex;align-items:flex-start;justify-content:flex-start;flex:0 0 auto;min-width:0;font-size:11px;padding:2em 0 0 2em;box-sizing:border-box}
+.bath-date-input,.bath-date-text{font:700 11px/1.25 "Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif!important;color:var(--ink)!important;text-align:left!important;letter-spacing:0!important;width:15em;max-width:100%;height:17px;min-height:0;padding:1px 2px!important;border:1px solid #b8c7d4;background:#fff;border-radius:3px;box-sizing:border-box;white-space:nowrap}
+.bath-date-input::placeholder{color:#7b8996}
+.bath-date-today{height:17px;min-height:17px;margin-left:4px;padding:0 5px;border:1px solid #b8c7d4;border-radius:3px;background:#f7f9fb;color:var(--accent);font-size:10px;font-weight:800;line-height:1;white-space:nowrap}
+.bath-date-line--spacer{visibility:hidden}
+.sheet > .sheet-head,.general-sheet > .sheet-head{margin-bottom:var(--row-h)!important}
+.a5-combo-paper .sheet > .sheet-head{margin-bottom:var(--row-h)!important}
+.sheet > .sheet-body{padding-top:0!important}
+.general-sheet > .general-table{margin-top:0!important}
+.sheet .sheet-title,.a4-preview-paper .sheet .sheet-title,body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .sheet-title,.a5-combo-paper .sheet .sheet-title{font-size:1.58025em!important}
+.general-sheet .sheet-title,.a4-preview-paper .general-sheet .sheet-title,body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-title,.a5-combo-paper .general-sheet .sheet-title{font-size:1.2075em!important}
+.a4-preview-paper .general-sheet > .sheet-head,body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet > .sheet-head,.a5-combo-paper .general-sheet > .sheet-head{margin-bottom:var(--row-h)!important}
+.a4-preview-paper .bath-date-text,.a5-combo-paper .bath-date-text{display:block!important;width:auto!important;border:0!important;background:transparent!important;padding:1px 0!important}
+.a4-preview-paper .bath-date-today,.a5-combo-paper .bath-date-today{display:none!important}
+.a4-preview-paper{min-height:198mm!important;box-sizing:border-box!important}
+@media print{.bath-date-input,.bath-date-text{border:0!important;background:transparent!important;padding:1px 0!important}.bath-date-input::placeholder{color:transparent!important}.bath-date-today{display:none!important}}
+/* 用紙に残るのは印刷用の複製だけ。body の最低高さも解除する。 */
+@media print{
+  html,body[data-print-mode="a4preview"]{height:auto!important;min-height:0!important;overflow:visible!important}
+  body[data-print-mode="a4preview"] > *:not(#a4PreviewPrintArea){display:none!important}
+  body[data-print-mode="a4preview"] #a4PreviewPrintArea,body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet,body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-double{min-height:0!important}
+}
+@media print{#settingsPage{display:none!important}}
 </style>
 </head>
 <body data-page="main">
 <div class="app-shell">
-<nav class="page-tabs" aria-label="ページ切替"><button class="page-tab active" id="tabMainBtn" type="button">機械浴の表</button><button class="page-tab" id="tabDiaperBtn" type="button">オムツ表</button><button class="page-tab" id="tabGeneralBtn" type="button">一般浴の表</button></nav>
+<nav class="page-tabs" aria-label="ページ切替"><button class="page-tab active" id="tabMainBtn" type="button">機械浴の表</button><button class="page-tab" id="tabDiaperBtn" type="button">オムツ表</button><button class="page-tab" id="tabGeneralBtn" type="button">一般浴の表</button><button class="page-tab" id="tabSettingsBtn" type="button">データ・履歴・設定</button></nav>
 <div id="mainPage">
 <header class="toolbar"><div class="toolbar-card">
 <div class="toolbar-row">
-<div><div class="toolbar-title">機械浴 曜日別 名前の表 <span class="version-label-inline">v2026.12.04-13c</span></div><div class="toolbar-sub" id="toolbarSub"></div></div>
+<div><div class="toolbar-title">機械浴 曜日別 名前の表 <span class="version-label-inline">v2026.12.04-13j</span></div><div class="toolbar-sub" id="toolbarSub"></div></div>
 <div class="save-status" id="saveStatus"><span class="dot" id="saveDot"></span><span id="saveText"></span></div>
 </div>
 <div class="status-line"><span class="export-note" id="exportMsg"></span><span class="export-note" id="dataMsg"></span></div>
@@ -641,23 +676,13 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 <button class="action-btn primary" id="mainPrintBtn" type="button">A4横で印刷</button>
 <span class="main-hint">名前を入れるときは、表の上の「＋ 新しく名前を入れる」</span>
 </div>
-<button class="settings-toggle" id="settingsToggle">データ・履歴・設定 ▼</button>
-<div class="settings-panel" id="settingsPanel" style="display:none">
-<div class="settings-group"><div class="settings-label">文字の大きさ</div><div class="font-controls">
-<div class="font-group"><label for="font-size-all">表全体の文字</label><span class="font-sample font-sample--all" id="fontAllSample">表</span><button class="font-btn" id="fontAllMinus">小さく</button><input id="font-size-all" type="range" min="12" max="24" step="1"><button class="font-btn" id="fontAllPlus">大きく</button><span class="font-value" id="fontAllVal"></span></div>
-<div class="font-group"><label for="font-size-name">名前の文字</label><span class="font-sample font-sample--name" id="fontNameSample">山田</span><button class="font-btn" id="fontNameMinus">小さく</button><input id="font-size-name" type="range" min="12" max="35" step="1"><button class="font-btn" id="fontNamePlus">大きく</button><span class="font-value" id="fontNameVal"></span></div>
-</div><div class="font-presets" style="margin-top:8px"><button class="font-preset" id="fontPresetStd" type="button">標準</button><button class="font-preset" id="fontPresetMid" type="button">少し大きく</button><button class="font-preset" id="fontPresetBig" type="button">大きく</button><span class="font-hint">表全体と名前の両方が変わります。細かく調整したいときは上のスライダーを使ってください。</span></div></div>
-<div class="settings-group"><div class="settings-label">データ（一括：機械浴・オムツ表・一般浴）</div><div class="toolbar-row"><button class="action-btn" id="exportDataBtn">データを出す</button><button class="action-btn" id="importDataBtn">データを読み込む</button><input type="file" id="importDataFile" accept=".json,application/json" style="display:none"></div><div class="toolbar-row" style="margin-top:8px"><button class="action-btn primary" id="importExcelBtn">エクセルから読み込む（複数シート）</button><input type="file" id="importExcelFile" accept=".xlsx,.csv" style="display:none"><span class="danger-note">一般浴／機械浴／オムツ（月・木）／オムツ（火・金）の4シートを選ぶと、確認画面が出てから入ります。読み込む前に今の表は履歴に残ります。</span></div><div class="toolbar-row" style="margin-top:8px"><button class="action-btn" id="exportCombinedExcelBtn">4シートをExcelで出す</button><span class="danger-note">一般浴／機械浴／オムツ（月・木）／オムツ（火・金）を1ファイルで出します。</span></div></div><div class="settings-group"><div class="settings-label">A4縦に2枚印刷（A5サイズ）</div><div class="toolbar-row"><button class="action-btn primary" id="a5ComboBtn" type="button">A4縦で 機械浴（上）＋一般浴（下）をA5で印刷</button></div><div class="danger-note" style="margin-top:6px">A4縦1枚に機械浴と一般浴を上下に配置します。通常の余白5mmで印刷し、中央の点線で切れます。収まらない表がある場合は印刷を止めて知らせます。</div></div>
-<div class="settings-group"><div class="settings-label">履歴</div><div class="toolbar-row"><button class="action-btn" id="saveHistoryBtn">今を履歴に残す</button><button class="action-btn" id="historyToggleBtn">履歴を見る ▼</button></div><div class="history-box" id="historyBox" style="display:none"></div></div>
-<div class="settings-group danger-group"><div class="settings-label">あぶない操作（おすと確認が出ます）</div><div class="toolbar-row"><button class="action-btn danger" id="clearBtn">全部消す</button><button class="action-btn" id="resetBtn">はじめに戻す</button><span class="danger-note">間違えておしても、履歴から戻せます</span></div></div>
-</div>
 <button class="help-toggle" id="helpToggle" style="margin-top:12px">つかいかた ▼</button>
-<div class="help-box" id="helpBox" style="display:none"><ol class="help-list"><li><strong>名前を入れる：</strong>表の上の「＋ 新しく名前を入れる」をおしてください。入れたい位置の行をおしてください。その上に黄色い空きができます。名前を打って「確定」をおしてください。名前の入力中にEnterをおすと、次の行に移ります。</li><li><strong>順番を変える：</strong>上の「⇄ 移す」か、行をつまんで動かしてください。</li><li><strong>名前を消す：</strong>消したい名前を全部消してください。空欄になります。</li><li><strong>移す：</strong>上の大きな「⇄ 移す」をおして、移す人を選んでください。次に移す先の行をおして、「確定」をおしてください。同じ列では空いた枠は上へ詰まります。キャンセルすると元に戻ります。選び直すときは「選び直す」をおしてください。</li><li><strong>データを出す・読み込む：</strong>「データ・履歴・設定」を開いて「データを出す」をおすと、今の表がファイル（.json）で出ます。別の日や別の機械で「データを読み込む」をおして、そのファイルを選ぶと、表がそのときの状態に戻ります。</li><li><strong>エクセルから読み込む：</strong>「データ・履歴・設定」を開いて「エクセルから読み込む（複数シート）」をおして、今あるエクセル（.xlsx）かCSVを選んでください。一般浴→機械浴→オムツ→オムツの順でも、名前で分かる場合でも、シートごとに分けます。オムツは表題の「月・木」「火・金」を優先して曜日を決めます。確認画面でチェックを外したものは入りません。水・土は読み込みません。オムツは機械浴の名前と合った人だけ入ります。名前が少し違うだけ（湯川→湯川た、堀田ち→堀田など）は同じ人として扱います。読み込む前に今の表は履歴に残るので、間違えても「履歴を見る」から戻せます。古い .xls のときは、エクセルで開いて「名前を付けて保存」で .xlsx か .csv にしてから選んでください。</li><li><strong>履歴：</strong>「データ・履歴・設定」を開いて「今を履歴に残す」をおすと、今の表がこのアプリの中に残ります。「履歴を見る」で前の表に戻せます。全部消す・はじめに戻す・データを読み込む前にも、自動で履歴に残ります。</li><li><strong>フロア：</strong>名前の左の細い列をおすたびに、空欄 →「2階」→「3階」→ 空欄と変わります。同じフロアが続く所は名前のセルだけが1つの太い黒枠で囲まれます。まとまりの一番上の行に「2階」・「3階」が出ます。同じフロアの間に入れた新しい名前は、上の行と同じフロアになります。</li></ol><p class="help-note">紙にするときは、ブラウザの印刷でA4横・余白6mmにしてください。</p></div>
+<div class="help-box" id="helpBox" style="display:none"><ol class="help-list"><li><strong>名前を入れる：</strong>表の上の「＋ 新しく名前を入れる」をおしてください。入れたい位置の行をおしてください。その上に黄色い空きができます。名前を打って「確定」をおしてください。名前の入力中にEnterをおすと、次の行に移ります。</li><li><strong>順番を変える：</strong>上の「⇄ 移す」か、行をつまんで動かしてください。</li><li><strong>名前を消す：</strong>消したい名前を全部消してください。空欄になります。</li><li><strong>移す：</strong>上の大きな「⇄ 移す」をおして、移す人を選んでください。次に移す先の行をおして、「確定」をおしてください。同じ列では空いた枠は上へ詰まります。キャンセルすると元に戻ります。選び直すときは「選び直す」をおしてください。</li><li><strong>データを出す・読み込む：</strong>「データ・履歴・設定」タブで「データを出す」をおすと、今の表がファイル（.json）で出ます。別の日や別の機械で「データを読み込む」をおして、そのファイルを選ぶと、表がそのときの状態に戻ります。</li><li><strong>エクセルから読み込む：</strong>「データ・履歴・設定」タブで「エクセルから読み込む（複数シート）」をおして、今あるエクセル（.xlsx）かCSVを選んでください。一般浴→機械浴→オムツ→オムツの順でも、名前で分かる場合でも、シートごとに分けます。オムツは表題の「月・木」「火・金」を優先して曜日を決めます。確認画面でチェックを外したものは入りません。水・土は読み込みません。オムツは機械浴の名前と合った人だけ入ります。名前が少し違うだけ（湯川→湯川た、堀田ち→堀田など）は同じ人として扱います。読み込む前に今の表は履歴に残るので、間違えても「履歴を見る」から戻せます。古い .xls のときは、エクセルで開いて「名前を付けて保存」で .xlsx か .csv にしてから選んでください。</li><li><strong>履歴：</strong>「データ・履歴・設定」タブで「今を履歴に残す」をおすと、今の表がこのアプリの中に残ります。「履歴を見る」で前の表に戻せます。全部消す・はじめに戻す・データを読み込む前にも、自動で履歴に残ります。</li><li><strong>フロア：</strong>名前の左の細い列をおすたびに、空欄 →「2階」→「3階」→ 空欄と変わります。同じフロアが続く所は名前のセルだけが1つの太い黒枠で囲まれます。まとまりの一番上の行に「2階」・「3階」が出ます。同じフロアの間に入れた新しい名前は、上の行と同じフロアになります。</li></ol><p class="help-note">紙にするときは、ブラウザの印刷でA4横・余白6mmにしてください。</p></div>
 <div class="move-banner" id="moveBanner" style="display:none"></div>
-<div class="confirm-bar" id="confirmBar" style="display:none"></div>
+
 <div class="error-note" id="loadNote" style="display:none">保存したものを読んでいます…</div>
 </div></header>
-<main class="stage"><article class="sheet" id="sheet"><div class="sheet-head"><h1 class="sheet-title">機械浴</h1></div><div class="sheet-body"><div class="left-tables" id="leftTables"></div><div class="right-table" id="rightTable"></div><div class="fold" aria-hidden="true"><span>ここで折る</span></div></div></article></main>
+<main class="stage"><article class="sheet" id="sheet"><div class="bath-date-line"><input class="bath-date-input" id="machineBathDate" type="text" maxlength="28" aria-label="和暦の年月日" placeholder="例：令和8年12月3日"><button class="bath-date-today" type="button" aria-label="今日の和暦の日付を自動入力">今日</button></div><div class="sheet-head"><h1 class="sheet-title">機械浴</h1></div><div class="sheet-body"><div class="left-tables" id="leftTables"></div><div class="right-table" id="rightTable"></div><div class="fold" aria-hidden="true"><span>ここで折る</span></div></div></article></main>
 </div>
 <div id="diaperPage" style="display:none">
 <header class="toolbar diaper-toolbar"><div class="toolbar-card">
@@ -672,15 +697,10 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 <button class="action-btn" id="diaperPreviewBtn" type="button">プレビュー</button>
 <button class="action-btn primary" id="diaperPrintBtn" type="button">A4横で全ページ印刷</button>
 <button class="action-btn" id="diaperExcelBtn" type="button">この曜日のオムツ表をExcelで出す</button>
+<span class="export-note" id="diaperExportMsg" role="status"></span>
 </div>
-<button class="data-note-toggle" id="diaperDataNoteToggle" type="button">データ・説明 ▼</button>
+<button class="data-note-toggle" id="diaperDataNoteToggle" type="button">つかいかた ▼</button>
 <div class="data-note-panel" id="diaperDataNotePanel" style="display:none">
-<div class="toolbar-row">
-<button class="action-btn" id="diaperBulkExportBtn" type="button">データを出す（一括）</button>
-<button class="action-btn" id="diaperBulkImportBtn" type="button">データを読み込む（一括）</button><input type="file" id="diaperBulkImportFile" accept=".json,application/json" style="display:none">
-<span class="export-note" id="diaperExportMsg"></span>
-</div>
-<div class="toolbar-row" style="margin-top:8px"><button class="action-btn" id="diaperImportExcelBtn" type="button">エクセルから読み込む（複数シート）</button><button class="action-btn" id="diaperExportCombinedBtn" type="button">4シートをExcelで出す</button></div>
 <div class="diaper-note">名前と順番は「機械浴」の表と同じです。名前の変更・並び替えは機械浴の表で行ってください。サイズは S・M・L・リハパンから選びます。パットの種類は選んでください。自由記入を選ぶと自由に打てます。表はA4横・1ページ最大18人で、19人目からは次のページに表示・印刷します。左の列を上から下まで埋めてから、右の列に続きます。奇数のときは右下が空欄になります。</div>
 </div>
 <div class="diaper-warning" id="diaperOverNote" style="display:none"></div><div class="diaper-page-nav" id="diaperPageNav" hidden></div>
@@ -697,20 +717,26 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 <button class="action-btn" id="generalMoveBtn" type="button">⇄ 移す</button> <button class="action-btn" id="generalPreviewBtn" type="button">プレビュー</button>
 <button class="action-btn primary" id="generalPrintBtn" type="button">A4横で印刷</button>
 <button class="action-btn" id="generalExcelBtn" type="button">一般浴をExcelで出す</button>
+<span class="export-note" id="generalExportMsg" role="status"></span>
 </div>
-<button class="data-note-toggle" id="generalDataNoteToggle" type="button">データ・説明 ▼</button>
+<button class="data-note-toggle" id="generalDataNoteToggle" type="button">つかいかた ▼</button>
 <div class="data-note-panel" id="generalDataNotePanel" style="display:none">
-<div class="toolbar-row">
-<button class="action-btn" id="generalBulkExportBtn" type="button">データを出す（一括）</button>
-<button class="action-btn" id="generalBulkImportBtn" type="button">データを読み込む（一括）</button><input type="file" id="generalBulkImportFile" accept=".json,application/json" style="display:none">
-<span class="export-note" id="generalExportMsg"></span>
-</div>
-<div class="toolbar-row" style="margin-top:8px"><button class="action-btn" id="generalImportExcelBtn" type="button">エクセルから読み込む（複数シート）</button><button class="action-btn" id="generalExportCombinedBtn" type="button">4シートをExcelで出す</button></div>
 <div class="general-note">フロアはタップで 空欄 → 2階 → 3階 と変わります。並び替えは上の「⇄ 移す」で行います。新しく入れるは、各表の「＋ 新しく入れる」をおして、入れたい位置の名前をおしてください。機械浴と同じ入れ方です。名前の入力中にEnterをおすと、同じ列の次の行に移ります。</div>
 </div>
 <div class="move-banner" id="generalMoveBanner" style="display:none"></div></div></header>
-<main class="stage"><div class="general-double" id="generalDouble"><article class="general-sheet" id="generalSheetMonThu"><div class="sheet-head"><h1 class="sheet-title" id="generalSheetTitleMonThu">一般浴</h1><button class="action-btn" id="generalAddPersonMonThu" type="button">＋ 新しく入れる</button></div><div class="general-table" id="generalTableMonThu"></div></article><div class="general-double-gap" aria-hidden="true"></div><article class="general-sheet" id="generalSheetTueFri"><div class="sheet-head"><h1 class="sheet-title" id="generalSheetTitleTueFri">一般浴</h1><button class="action-btn" id="generalAddPersonTueFri" type="button">＋ 新しく入れる</button></div><div class="general-table" id="generalTableTueFri"></div></article></div></main>
+<main class="stage"><div class="general-double" id="generalDouble"><article class="general-sheet" id="generalSheetMonThu"><div class="bath-date-line"><input class="bath-date-input" id="generalBathDate" type="text" maxlength="28" aria-label="和暦の年月日" placeholder="例：令和8年12月3日"><button class="bath-date-today" type="button" aria-label="今日の和暦の日付を自動入力">今日</button></div><div class="sheet-head"><h1 class="sheet-title" id="generalSheetTitleMonThu">一般浴</h1><button class="action-btn" id="generalAddPersonMonThu" type="button">＋ 新しく入れる</button></div><div class="general-table" id="generalTableMonThu"></div></article><div class="general-double-gap" aria-hidden="true"></div><article class="general-sheet" id="generalSheetTueFri"><div class="bath-date-line bath-date-line--spacer" aria-hidden="true"></div><div class="sheet-head"><h1 class="sheet-title" id="generalSheetTitleTueFri">一般浴</h1><button class="action-btn" id="generalAddPersonTueFri" type="button">＋ 新しく入れる</button></div><div class="general-table" id="generalTableTueFri"></div></article></div></main>
 </div>
+<div id="settingsPage" class="settings-page" style="display:none"><div class="settings-page-card"><div class="toolbar-title">データ・履歴・設定</div><div class="toolbar-sub">機械浴・オムツ表・一般浴の共通操作</div><div class="status-line"><span class="export-note" id="settingsDataMsg" role="status"></span></div>
+<div class="settings-panel" id="settingsPanel">
+<div class="settings-group"><div class="settings-label">文字の大きさ</div><div class="font-controls">
+<div class="font-group"><label for="font-size-all">表全体の文字</label><span class="font-sample font-sample--all" id="fontAllSample">表</span><button class="font-btn" id="fontAllMinus">小さく</button><input id="font-size-all" type="range" min="12" max="24" step="1"><button class="font-btn" id="fontAllPlus">大きく</button><span class="font-value" id="fontAllVal"></span></div>
+<div class="font-group"><label for="font-size-name">名前の文字</label><span class="font-sample font-sample--name" id="fontNameSample">山田</span><button class="font-btn" id="fontNameMinus">小さく</button><input id="font-size-name" type="range" min="12" max="35" step="1"><button class="font-btn" id="fontNamePlus">大きく</button><span class="font-value" id="fontNameVal"></span></div>
+</div><div class="font-presets" style="margin-top:8px"><button class="font-preset" id="fontPresetStd" type="button">標準</button><button class="font-preset" id="fontPresetMid" type="button">少し大きく</button><button class="font-preset" id="fontPresetBig" type="button">大きく</button><span class="font-hint">表全体と名前の両方が変わります。細かく調整したいときは上のスライダーを使ってください。</span></div></div>
+<div class="settings-group"><div class="settings-label">データ（一括：機械浴・オムツ表・一般浴）</div><div class="toolbar-row"><button class="action-btn" id="exportDataBtn">データを出す</button><button class="action-btn" id="importDataBtn">データを読み込む</button><input type="file" id="importDataFile" accept=".json,application/json" style="display:none"></div><div class="toolbar-row" style="margin-top:8px"><button class="action-btn primary" id="importExcelBtn">エクセルから読み込む（複数シート）</button><input type="file" id="importExcelFile" accept=".xlsx,.csv" style="display:none"><span class="danger-note">一般浴／機械浴／オムツ（月・木）／オムツ（火・金）の4シートを選ぶと、確認画面が出てから入ります。読み込む前に今の表は履歴に残ります。</span></div><div class="toolbar-row" style="margin-top:8px"><button class="action-btn" id="exportCombinedExcelBtn">4シートをExcelで出す</button><span class="danger-note">一般浴／機械浴／オムツ（月・木）／オムツ（火・金）を1ファイルで出します。</span></div></div><div class="settings-group"><div class="settings-label">A4縦に2枚印刷（A5サイズ）</div><div class="toolbar-row"><button class="action-btn primary" id="a5ComboBtn" type="button">A4縦で 機械浴（上）＋一般浴（下）をA5で印刷</button></div><div class="danger-note" style="margin-top:6px">A4縦1枚に機械浴と一般浴を上下に配置します。通常の余白5mmで印刷し、中央の点線で切れます。収まらない表がある場合は印刷を止めて知らせます。</div></div>
+<div class="settings-group"><div class="settings-label">履歴</div><div class="toolbar-row"><button class="action-btn" id="saveHistoryBtn">今を履歴に残す</button><button class="action-btn" id="historyToggleBtn">履歴を見る ▼</button></div><div class="history-box" id="historyBox" style="display:none"></div></div>
+<div class="settings-group danger-group"><div class="settings-label">あぶない操作（おすと確認が出ます）</div><div class="toolbar-row"><button class="action-btn danger" id="clearBtn">全部消す</button><button class="action-btn" id="resetBtn">はじめに戻す</button><span class="danger-note">間違えておしても、履歴から戻せます</span></div></div>
+</div>
+</div><div class="confirm-bar" id="confirmBar" style="display:none"></div></div>
 </div>
 
 <div id="a4PreviewOverlay" class="a4-preview-overlay">
@@ -722,7 +748,7 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
         <button class="action-btn" id="a4PreviewCloseBtn" type="button">閉じる</button>
       </div>
     </div>
-    <div class="a4-preview-note">A4横・余白6mm。オムツ表は18人ごとに改ページします。プレビューに表示された全ページを印刷します。</div><div class="a4-preview-overflow-note" id="a4PreviewOverflowNote">印刷する名前や枠が A4横の範囲を超える可能性があります。プレビューと印刷設定を確認してください。</div>
+    <div class="a4-preview-note">A4横・余白6mm。ブラウザの「ヘッダーとフッター」はオフにしてください。オムツ表は18人ごとに改ページします。プレビューに表示された全ページを印刷します。</div><div class="a4-preview-overflow-note" id="a4PreviewOverflowNote">印刷する名前や枠が A4横の範囲を超える可能性があります。プレビューと印刷設定を確認してください。</div>
     <div class="a4-preview-scroll"><div class="a4-preview-paper"><div id="a4PreviewContent"></div></div></div>
   </div>
 </div>
@@ -750,8 +776,13 @@ const blankRows=()=>Array.from({length:16},()=>({id:uid(),name:"",floor:""}));
 const GENERAL_KEYS=["monThu","tueFri"];
 const blankGeneralRows=()=>Array.from({length:12},()=>({id:uid(),leftName:"",leftFloor:"",rightName:"",rightFloor:""}));
 const normalizeGeneralFloor=v=>{const s=String(v||"").trim(); if(s==="2階"||s==="2") return "2"; if(s==="3階"||s==="3") return "3"; return "";};
-function defaultSchedule(){return {fontSize:17,nameFontSize:17,diapers:{},general:{monThu:{rows:blankGeneralRows()},tueFri:{rows:blankGeneralRows()}},groups:{monThu:{rows:blankRows()},tueFri:{rows:blankRows()},wedSat:{rows:blankRows()}}}}
-function normalize(v){const base=defaultSchedule(); if(!v||typeof v!=="object") return base; const s=v; const groups={...base.groups}; GROUP_KEYS.forEach(k=>{const g=s.groups?.[k]; if(g){groups[k]={rows:Array.isArray(g.rows)&&g.rows.length?g.rows.map(r=>{const raw=String(r?.floor||""); const floor=raw==="2階"||raw==="2"?"2":raw==="3階"||raw==="3"?"3":""; return {id:String(r?.id||uid()),name:String(r?.name||""),floor}}):blankRows()}}}); const diapers={}; if(s.diapers&&typeof s.diapers==="object"){Object.keys(s.diapers).forEach(id=>{const d=s.diapers[id]||{}; const size=String(d.size||""); const rawPad=String(d.pad||""); const padFreeRaw=String(d.padFree||""); let pad=rawPad, padFree=padFreeRaw; if(rawPad==="自由記入"){pad="自由記入"; padFree=padFreeRaw;} else if(!["","白２回","白４回","ミドリ","グレー","青","特多","１０回","１２回","自由記入"].includes(rawPad)&&rawPad){pad="自由記入"; padFree=rawPad;} diapers[String(id)]={size:(size==="S"||size==="M"||size==="L"||size==="リハパン")?size:"",pad,padFree};});} const general={}; GENERAL_KEYS.forEach(k=>{const g=s.general&&s.general[k]; if(g&&Array.isArray(g.rows)&&g.rows.length){general[k]={rows:g.rows.map(r=>({id:String(r?.id||uid()),leftName:String(r?.leftName||""),leftFloor:normalizeGeneralFloor(r?.leftFloor),rightName:String(r?.rightName||""),rightFloor:normalizeGeneralFloor(r?.rightFloor)}))};} else {general[k]={rows:blankGeneralRows()};}}); return {fontSize:typeof s.fontSize==="number"&&s.fontSize>=12&&s.fontSize<=24?s.fontSize:17,nameFontSize:typeof s.nameFontSize==="number"&&s.nameFontSize>=12&&s.nameFontSize<=35?s.nameFontSize:17,diapers,general,groups};}
+function currentJapaneseBathDate(){
+  const parts=new Intl.DateTimeFormat("ja-JP-u-ca-japanese",{timeZone:"Asia/Tokyo",era:"long",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date());
+  const value=type=>parts.find(p=>p.type===type)?.value||"";
+  return `${value("era")}${value("year")}年${value("month")}月${value("day")}日`;
+}
+function defaultSchedule(){return {fontSize:17,nameFontSize:17,bathDate:currentJapaneseBathDate(),bathDateMode:"auto",diapers:{},general:{monThu:{rows:blankGeneralRows()},tueFri:{rows:blankGeneralRows()}},groups:{monThu:{rows:blankRows()},tueFri:{rows:blankRows()},wedSat:{rows:blankRows()}}}}
+function normalize(v){const base=defaultSchedule(); if(!v||typeof v!=="object") return base; const s=v; const groups={...base.groups}; GROUP_KEYS.forEach(k=>{const g=s.groups?.[k]; if(g){groups[k]={rows:Array.isArray(g.rows)&&g.rows.length?g.rows.map(r=>{const raw=String(r?.floor||""); const floor=raw==="2階"||raw==="2"?"2":raw==="3階"||raw==="3"?"3":""; return {id:String(r?.id||uid()),name:String(r?.name||""),floor}}):blankRows()}}}); const diapers={}; if(s.diapers&&typeof s.diapers==="object"){Object.keys(s.diapers).forEach(id=>{const d=s.diapers[id]||{}; const size=String(d.size||""); const rawPad=String(d.pad||""); const padFreeRaw=String(d.padFree||""); let pad=rawPad, padFree=padFreeRaw; if(rawPad==="自由記入"){pad="自由記入"; padFree=padFreeRaw;} else if(!["","白２回","白４回","ミドリ","グレー","青","特多","１０回","１２回","自由記入"].includes(rawPad)&&rawPad){pad="自由記入"; padFree=rawPad;} diapers[String(id)]={size:(size==="S"||size==="M"||size==="L"||size==="リハパン")?size:"",pad,padFree};});} const general={}; GENERAL_KEYS.forEach(k=>{const g=s.general&&s.general[k]; if(g&&Array.isArray(g.rows)&&g.rows.length){general[k]={rows:g.rows.map(r=>({id:String(r?.id||uid()),leftName:String(r?.leftName||""),leftFloor:normalizeGeneralFloor(r?.leftFloor),rightName:String(r?.rightName||""),rightFloor:normalizeGeneralFloor(r?.rightFloor)}))};} else {general[k]={rows:blankGeneralRows()};}}); return {fontSize:typeof s.fontSize==="number"&&s.fontSize>=12&&s.fontSize<=24?s.fontSize:17,nameFontSize:typeof s.nameFontSize==="number"&&s.nameFontSize>=12&&s.nameFontSize<=35?s.nameFontSize:17,bathDate:(s.bathDateMode==="auto"||(!s.bathDateMode&&!String(s.bathDate||"").trim()))?currentJapaneseBathDate():String(s.bathDate||"").slice(0,28),bathDateMode:s.bathDateMode==="auto"||(!s.bathDateMode&&!String(s.bathDate||"").trim())?"auto":"manual",diapers,general,groups};}
 // A4横の印刷用行高。編集時の行高とA5上下印刷は独立させる。
 function generalPrintRowCount(sched){
   let last=0;
@@ -761,8 +792,8 @@ function generalPrintRowCount(sched){
   }
   return Math.max(11,last);
 }
-function generalPrintRowHeight(count,nameSize){return Math.max(nameSize+13,Math.min(58,Math.max(30,Math.floor(700/(count+1)))));}
-function machinePrintRowHeight(count,nameSize){return Math.max(nameSize+13,Math.min(39,Math.max(30,Math.floor(680/(count+1)))));}
+function generalPrintRowHeight(count,nameSize){return Math.max(nameSize+13,Math.min(58,Math.max(30,Math.floor(680/(count+3)))));}
+function machinePrintRowHeight(count,nameSize){return Math.max(nameSize+13,Math.min(34,Math.max(30,Math.floor(510/(count+1)))));}
 function diaperPrintRowHeight(count){return Math.min(80,Math.max(56,Math.floor(640/Math.max(1,count))));}
 function applyA4PrintLayout(clone,page){
   if(page==="general"){
@@ -773,10 +804,31 @@ function applyA4PrintLayout(clone,page){
       Array.from(table.querySelectorAll(".general-row")).forEach((row,i)=>{if(i>=count)row.remove();});
     });
   }else if(page==="main"){
-    const count=Math.max(16,...GROUP_KEYS.map(k=>schedule.groups[k].rows.length));
+    // 最後の名前より下の空欄は印刷用には不要。16人入れば16行を残す。
+    const count=Math.max(1,...GROUP_KEYS.map(k=>schedule.groups[k].rows.reduce((last,row,i)=>row.name.trim()?i+1:last,0)));
     clone.style.setProperty("--row-h",machinePrintRowHeight(count,schedule.nameFontSize)+"px");
+    clone.querySelectorAll(".roster .rows").forEach(rows=>{
+      Array.from(rows.children).forEach((row,i)=>{if(i>=count) row.remove();});
+    });
   }
   return clone;
+}
+// 印刷用クローンでは各曜日・各行の名前を対応する編集行から取り直す。
+// 全入力欄の通し番号だけに頼ると、片方の表の先頭行がずれる場合がある。
+function syncGeneralPrintNames(src,clone){
+  const sourceTables=src.querySelectorAll(".general-table");
+  const printTables=clone.querySelectorAll(".general-table");
+  sourceTables.forEach((table,tableIndex)=>{
+    const printTable=printTables[tableIndex]; if(!printTable) return;
+    const sourceRows=table.querySelectorAll(".general-row");
+    const printRows=printTable.querySelectorAll(".general-row");
+    sourceRows.forEach((row,rowIndex)=>{
+      const printRow=printRows[rowIndex]; if(!printRow) return;
+      const names=row.querySelectorAll(".general-name-cell .general-name-input");
+      const printNames=printRow.querySelectorAll(".general-name-cell .a4-preview-text");
+      names.forEach((input,column)=>{if(printNames[column]) printNames[column].textContent=input.value;});
+    });
+  });
 }
 // XLSXはポイント単位。列幅も用紙に合わせ、ブラウザ版と同じ余白感にする。
 function scaleWorksheetColumns(xml,factor){return xml.replace(/(<col\b[^>]*\bwidth=")([0-9.]+)(")/g,(_,a,n,b)=>a+(Math.round(Number(n)*factor*10)/10)+b);}
@@ -817,9 +869,8 @@ let schedule=defaultSchedule();
 let currentPage="main", currentDiaperGroup="monThu", diaperExportMessage=null, generalExportMessage=null, generalInsertMode=null, generalPending=null;
 try{const raw=localStorage.getItem("kikaiboku-schedule-v1"); if(raw){schedule=normalize(JSON.parse(raw)); firstSave=false;}}catch(e){}
 let saveState="saved", confirm=null, helpOpen=false, drag=null, dropIndex=null, insertMode=null, pending=null, insertHover=null, focusId=null, moveState=null, moveHover=null, moveFullError=null, exportMessage=null, moveSnapshot=null, generalMoveState=null, generalMoveSnapshot=null, generalMoveError=null;
-let history=[], historyOpen=false, dataMessage=null, settingsOpen=false;
+let history=[], historyOpen=false, dataMessage=null;
 let pendingImport=null;
-function toggleSettings(){settingsOpen=!settingsOpen; render();}
 try{const rawH=localStorage.getItem("kikaiboku-history-v1"); if(rawH){const parsedH=JSON.parse(rawH); if(Array.isArray(parsedH)) history=parsedH.filter(h=>h&&h.id&&h.savedAt&&h.schedule).map(h=>({id:String(h.id),savedAt:String(h.savedAt),label:String(h.label||""),schedule:normalize(h.schedule)}));}}catch(e){history=[];}
 function historyCountFor(sched){try{return GROUP_KEYS.reduce((n,k)=>n+sched.groups[k].rows.filter(r=>r.name.trim()).length,0)}catch(e){return 0}}
 function saveHistoryToStorage(){try{localStorage.setItem("kikaiboku-history-v1",JSON.stringify(history))}catch(e){}}
@@ -835,6 +886,16 @@ function scheduleSave(){
   setSaveState("saving");
   saveTimer=setTimeout(()=>{try{localStorage.setItem("kikaiboku-schedule-v1",JSON.stringify(schedule)); setSaveState("saved");}catch(e){setSaveState("error");}},800);
 }
+function syncBathDateFields(){
+  for(const id of ["machineBathDate","generalBathDate"]){const input=document.getElementById(id);if(input&&document.activeElement!==input) input.value=schedule.bathDate||"";}
+}
+function refreshAutoBathDate(){
+  if(schedule.bathDateMode!=="auto") return false;
+  const today=currentJapaneseBathDate();
+  if(schedule.bathDate===today) return false;
+  schedule.bathDate=today;syncBathDateFields();scheduleSave();return true;
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden) refreshAutoBathDate();});
 function setSaveState(v){saveState=v; const dot=document.getElementById("saveDot"); const txt=document.getElementById("saveText"); const map={saved:"保存できました",saving:"保存しています…",error:"保存できませんでした",offline:"保存はできません"}; txt.textContent=map[v]; dot.className="dot"+(v==="saving"?" busy":v==="saved"?"":v==="error"?" error":""); const dDot=document.getElementById("diaperSaveDot"); const dTxt=document.getElementById("diaperSaveText"); if(dDot&&dTxt){dTxt.textContent=map[v]; dDot.className="dot"+(v==="saving"?" busy":v==="saved"?"":v==="error"?" error":"");} const gDot=document.getElementById("generalSaveDot"); const gTxt=document.getElementById("generalSaveText"); if(gDot&&gTxt){gTxt.textContent=map[v]; gDot.className="dot"+(v==="saving"?" busy":v==="saved"?"":v==="error"?" error":"");} }
 function setSchedule(fn){schedule=fn(schedule); scheduleSave(); render();}
 function groupPosFor(group){const pos={}; group.rows.forEach((r,idx)=>{if(!r.name.trim()||!r.floor){pos[idx]="none";return} const prev=group.rows[idx-1],next=group.rows[idx+1]; const prevSame=!!prev&&!!prev.name.trim()&&prev.floor===r.floor; const nextSame=!!next&&!!next.name.trim()&&next.floor===r.floor; pos[idx]=!prevSame&&!nextSame?"single":!prevSame?"top":!nextSame?"end":"middle";}); return pos;}
@@ -1610,13 +1671,16 @@ const DIAPER_SIZES=["","S","M","L","リハパン"]; const DIAPER_PADS=["","白�
 function getDiaper(id){const d=schedule.diapers&&schedule.diapers[id]; if(!d) return {size:"",pad:"",padFree:""}; const size=String(d.size||""); const rawPad=String(d.pad||""); const padFreeRaw=String(d.padFree||""); if(rawPad==="自由記入") return {size:(size==="S"||size==="M"||size==="L"||size==="リハパン")?size:"",pad:"自由記入",padFree:padFreeRaw}; if(DIAPER_PADS.includes(rawPad)) return {size:(size==="S"||size==="M"||size==="L"||size==="リハパン")?size:"",pad:rawPad,padFree:padFreeRaw}; if(rawPad) return {size:(size==="S"||size==="M"||size==="L"||size==="リハパン")?size:"",pad:"自由記入",padFree:rawPad}; return {size:(size==="S"||size==="M"||size==="L"||size==="リハパン")?size:"",pad:"",padFree:padFreeRaw};}
 function setDiaper(id,field,value){if(!schedule.diapers) schedule.diapers={}; const cur=getDiaper(id); schedule.diapers[id]={...cur,[field]:value}; scheduleSave();}
 function switchPage(page){
-  let hadInsert=!!insertMode||!!pending||!!generalInsertMode||!!generalPending;
-  helpOpen=false; settingsOpen=false; historyOpen=false;
-  try{const dp=document.getElementById("diaperDataNotePanel"); const dt=document.getElementById("diaperDataNoteToggle"); if(dp) dp.style.display="none"; if(dt) dt.textContent="データ・説明 ▼"; const gp=document.getElementById("generalDataNotePanel"); const gt=document.getElementById("generalDataNoteToggle"); if(gp) gp.style.display="none"; if(gt) gt.textContent="データ・説明 ▼";}catch(e){}
+  if(page===currentPage) return;
+  let hadInsert=!!insertMode||!!pending||!!generalPending;
+  helpOpen=false; historyOpen=false;
+  try{const dp=document.getElementById("diaperDataNotePanel"); const dt=document.getElementById("diaperDataNoteToggle"); if(dp) dp.style.display="none"; if(dt) dt.textContent="つかいかた ▼"; const gp=document.getElementById("generalDataNotePanel"); const gt=document.getElementById("generalDataNoteToggle"); if(gp) gp.style.display="none"; if(gt) gt.textContent="つかいかた ▼";}catch(e){}
   if(insertMode){const {group,placeholderId}=insertMode; insertMode=null; insertHover=null; try{if(schedule.groups[group]) schedule.groups[group].rows=schedule.groups[group].rows.filter(r=>r.id!==placeholderId);}catch(e){}}
-  if(pending){const {group,placeholderId}=pending; pending=null; try{pendingBlurGuard=false;}catch(e){} try{if(schedule.groups[group]) schedule.groups[group].rows=schedule.groups[group].rows.filter(r=>r.id!==placeholderId);}catch(e){} focusId=null;}
+  if(pending){const {group,placeholderId}=pending; pending=null; pendingBlurGuard=false; const rows=schedule.groups[group]?.rows; const row=rows?.find(r=>r.id===placeholderId); if(row&&!row.name.trim()) schedule.groups[group].rows=rows.filter(r=>r.id!==placeholderId); focusId=null;}
   if(generalInsertMode) generalInsertMode=null;
-  if(generalPending){const {sheet,column,index}=generalPending; try{const g=schedule.general[sheet]; if(g){const list=generalGetColumnList(sheet,column); if(index>=0&&index<list.length) list.splice(index,1); const other=column==="left"?"right":"left"; const otherList=generalGetColumnList(sheet,other); const newLen=Math.max(list.length,otherList.length); const newRows=[]; for(let i=0;i<newLen;i++){const old=g.rows[i]||{id:uid()}; const a=column==="left"?list[i]:otherList[i]; const b=column==="left"?otherList[i]:list[i]; newRows.push({id:old.id,leftName:a?a.name:"",leftFloor:a?a.floor:"",rightName:b?b.name:"",rightFloor:b?b.floor:""});} g.rows=newRows;}}catch(e){} generalPending=null;}
+  if(generalPending){const {sheet,column,index}=generalPending; const list=generalGetColumnList(sheet,column); if(!list[index]?.name.trim()){list.splice(index,1); generalSetColumnListNoRender(sheet,column,list);} generalPending=null;}
+  moveState=null; moveSnapshot=null; moveHover=null; moveFullError=null;
+  generalMoveState=null; generalMoveSnapshot=null; generalMoveError=null;
   if(hadInsert){try{scheduleSave();}catch(e){}}
   currentPage=page; render();
 }
@@ -2119,28 +2183,30 @@ function exportGeneralExcel(){try{const bytes=buildGeneralXlsx(); const blob=new
 
 // --- render ---
 function render(){
-  const mainPage=document.getElementById("mainPage"); const diaperPage=document.getElementById("diaperPage"); const generalPage=document.getElementById("generalPage");
+  const mainPage=document.getElementById("mainPage"); const diaperPage=document.getElementById("diaperPage"); const generalPage=document.getElementById("generalPage"); const settingsPage=document.getElementById("settingsPage");
   try{document.body.dataset.page=currentPage;}catch(e){}
   if(mainPage) mainPage.style.display=currentPage==="main"?"block":"none";
   if(diaperPage) diaperPage.style.display=currentPage==="diaper"?"block":"none";
   if(generalPage) generalPage.style.display=currentPage==="general"?"block":"none";
-  const tabMain=document.getElementById("tabMainBtn"); const tabDiaper=document.getElementById("tabDiaperBtn"); const tabGeneral=document.getElementById("tabGeneralBtn");
+  if(settingsPage) settingsPage.style.display=currentPage==="settings"?"block":"none";
+  const tabMain=document.getElementById("tabMainBtn"); const tabDiaper=document.getElementById("tabDiaperBtn"); const tabGeneral=document.getElementById("tabGeneralBtn"); const tabSettings=document.getElementById("tabSettingsBtn");
   if(tabMain) tabMain.classList.toggle("active",currentPage==="main");
   if(tabDiaper) tabDiaper.classList.toggle("active",currentPage==="diaper");
   if(tabGeneral) tabGeneral.classList.toggle("active",currentPage==="general");
+  if(tabSettings) tabSettings.classList.toggle("active",currentPage==="settings");
   const sheet=document.getElementById("sheet"); sheet.style.setProperty("--fs",schedule.fontSize+"px"); sheet.style.setProperty("--name-fs",schedule.nameFontSize+"px");
+  refreshAutoBathDate();syncBathDateFields();
   document.getElementById("toolbarSub").textContent=`名前が入っているのは ${filledCount()}人です ・ A4横1枚 ・ 真ん中で折って使います（左に月・木と火・金、右に水・土）`;
   document.getElementById("font-size-all").value=schedule.fontSize; document.getElementById("fontAllVal").textContent=schedule.fontSize+"px"; try{const s1=document.getElementById("fontAllSample"); if(s1) s1.style.fontSize=schedule.fontSize+"px"; const s2=document.getElementById("fontNameSample"); if(s2) s2.style.fontSize=schedule.nameFontSize+"px"; const sp=document.querySelector(".settings-panel"); if(sp){sp.style.setProperty("--fs",schedule.fontSize+"px"); sp.style.setProperty("--name-fs",schedule.nameFontSize+"px");} const pStd=document.getElementById("fontPresetStd"), pMid=document.getElementById("fontPresetMid"), pBig=document.getElementById("fontPresetBig"); const isStd=schedule.fontSize===17&&schedule.nameFontSize===17, isMid=schedule.fontSize===18&&schedule.nameFontSize===22, isBig=schedule.fontSize===19&&schedule.nameFontSize===26; if(pStd) pStd.classList.toggle("active",isStd); if(pMid) pMid.classList.toggle("active",isMid); if(pBig) pBig.classList.toggle("active",isBig);}catch(e){} 
   document.getElementById("font-size-name").value=schedule.nameFontSize; document.getElementById("fontNameVal").textContent=schedule.nameFontSize+"px";
   setSaveState(saveState);
   document.getElementById("exportMsg").textContent=exportMessage||"";
   const dm=document.getElementById("dataMsg"); if(dm) dm.textContent=dataMessage||"";
+  const settingsDm=document.getElementById("settingsDataMsg"); if(settingsDm) settingsDm.textContent=dataMessage||"";
   const ht=document.getElementById("historyToggleBtn"); if(ht) ht.textContent=`履歴を見る ${historyOpen?"▲":"▼"}（${history.length}件）`;
   const hb=document.getElementById("historyBox");
-  const st=document.getElementById("settingsToggle"); if(st) st.textContent=`データ・履歴・設定 ${settingsOpen?"▲":"▼"}`;
-  const sp=document.getElementById("settingsPanel"); if(sp) sp.style.display=settingsOpen?"block":"none";
   if(hb){
-    if(!historyOpen||!settingsOpen){hb.style.display="none";}
+    if(!historyOpen||currentPage!=="settings"){hb.style.display="none";}
     else{
       hb.style.display="block";
       if(!history.length){hb.innerHTML=`<div>まだ履歴がありません。「今を履歴に残す」をおすと、ここに残ります。</div><div class="history-note">全部消す・はじめに戻す・データを読み込む前にも、自動で残ります。最大10件まで残ります。</div>`;}
@@ -2267,35 +2333,34 @@ document.getElementById("exportDataBtn").onclick=exportData;
 document.getElementById("importDataBtn").onclick=()=>{document.getElementById("importDataFile").click();};
 document.getElementById("importExcelBtn").onclick=()=>{document.getElementById("importExcelFile").click();};
   const _cb=document.getElementById("exportCombinedExcelBtn"); if(_cb) _cb.onclick=exportCombinedExcel;
-  const _dib=document.getElementById("diaperImportExcelBtn"); if(_dib) _dib.onclick=()=>{document.getElementById("importExcelFile").click();};
-  const _dcb=document.getElementById("diaperExportCombinedBtn"); if(_dcb) _dcb.onclick=exportCombinedExcel;
-  const _gib=document.getElementById("generalImportExcelBtn"); if(_gib) _gib.onclick=()=>{document.getElementById("importExcelFile").click();};
-  const _gcb=document.getElementById("generalExportCombinedBtn"); if(_gcb) _gcb.onclick=exportCombinedExcel;
   const _ipc=document.getElementById("importPreviewCancelBtn"); if(_ipc) _ipc.onclick=()=>{hideImportPreview(); dataMessage="読み込みをやめました"; render();};
   const _ipf=document.getElementById("importPreviewConfirmBtn"); if(_ipf) _ipf.onclick=applyImportPreview;
 document.getElementById("importExcelFile").onchange=(e)=>{const f=e.target.files&&e.target.files[0]; if(!f) return; importExcelFile(f); e.target.value="";};
 document.getElementById("importDataFile").onchange=(e)=>{const f=e.target.files&&e.target.files[0]; if(!f) return; const reader=new FileReader(); reader.onload=()=>{importDataFromText(String(reader.result||""));}; reader.readAsText(f); e.target.value="";};
 document.getElementById("saveHistoryBtn").onclick=()=>{pushHistory("手動で残した状態"); dataMessage="履歴に残しました"; render();};
 document.getElementById("historyToggleBtn").onclick=toggleHistory;
-document.getElementById("settingsToggle").onclick=toggleSettings;
 document.getElementById("moveBtn").onclick=toggleMove;
 document.getElementById("helpToggle").onclick=()=>{helpOpen=!helpOpen; render();};
 document.getElementById("tabMainBtn").onclick=()=>switchPage("main");
 document.getElementById("tabDiaperBtn").onclick=()=>switchPage("diaper");
 document.getElementById("tabGeneralBtn").onclick=()=>switchPage("general");
+document.getElementById("tabSettingsBtn").onclick=()=>switchPage("settings");
+for(const id of ["machineBathDate","generalBathDate"]){
+  const input=document.getElementById(id);
+  input.oninput=()=>{
+    schedule.bathDate=input.value.slice(0,28);
+    schedule.bathDateMode="manual";
+    for(const otherId of ["machineBathDate","generalBathDate"]){if(otherId!==id) document.getElementById(otherId).value=schedule.bathDate;}
+    scheduleSave();
+  };
+}
+document.querySelectorAll(".bath-date-today").forEach(button=>{button.onclick=()=>{schedule.bathDateMode="auto";schedule.bathDate=currentJapaneseBathDate();syncBathDateFields();scheduleSave();};});
 document.getElementById("generalMoveBtn").onclick=toggleGeneralMove;
   document.getElementById("generalPrintBtn").onclick=()=>{printA4Preview();};
 document.getElementById("generalExcelBtn").onclick=exportGeneralExcel;
 document.getElementById("generalAddPersonMonThu").onclick=()=>generalStartInsert("monThu");
 document.getElementById("generalAddPersonTueFri").onclick=()=>generalStartInsert("tueFri");
-document.getElementById("generalBulkExportBtn").onclick=()=>exportData();
-document.getElementById("generalBulkImportBtn").onclick=()=>document.getElementById("generalBulkImportFile").click();
-document.getElementById("generalBulkImportFile").onchange=e=>{const f=e.target.files&&e.target.files[0]; if(f){const rd=new FileReader(); rd.onload=()=>importDataFromText(rd.result); rd.readAsText(f);} e.target.value="";};
-document.getElementById("diaperBulkExportBtn").onclick=()=>exportData();
-  (function(){const dt=document.getElementById("diaperDataNoteToggle"); const dp=document.getElementById("diaperDataNotePanel"); if(dt&&dp){dt.onclick=()=>{const open=dp.style.display!=="block"; dp.style.display=open?"block":"none"; dt.textContent=`データ・説明 ${open?"▲":"▼"}`;};} const gt=document.getElementById("generalDataNoteToggle"); const gp=document.getElementById("generalDataNotePanel"); if(gt&&gp){gt.onclick=()=>{const open=gp.style.display!=="block"; gp.style.display=open?"block":"none"; gt.textContent=`データ・説明 ${open?"▲":"▼"}`;};}})();
-
-document.getElementById("diaperBulkImportBtn").onclick=()=>document.getElementById("diaperBulkImportFile").click();
-document.getElementById("diaperBulkImportFile").onchange=e=>{const f=e.target.files&&e.target.files[0]; if(f){const rd=new FileReader(); rd.onload=()=>importDataFromText(rd.result); rd.readAsText(f);} e.target.value="";};
+  (function(){const dt=document.getElementById("diaperDataNoteToggle"); const dp=document.getElementById("diaperDataNotePanel"); if(dt&&dp){dt.onclick=()=>{const open=dp.style.display!=="block"; dp.style.display=open?"block":"none"; dt.textContent=`つかいかた ${open?"▲":"▼"}`;};} const gt=document.getElementById("generalDataNoteToggle"); const gp=document.getElementById("generalDataNotePanel"); if(gt&&gp){gt.onclick=()=>{const open=gp.style.display!=="block"; gp.style.display=open?"block":"none"; gt.textContent=`つかいかた ${open?"▲":"▼"}`;};}})();
 document.querySelectorAll(".diaper-week-tab").forEach(b=>{b.onclick=()=>switchDiaperGroup(b.getAttribute("data-diaper-group"));});
 document.getElementById("diaperPrintBtn").onclick=()=>{printA4Preview();};
 
@@ -2313,11 +2378,13 @@ function cloneForA5Combo(src){
     clone.querySelectorAll("select, input").forEach(el=>{
       let text=""; if(el.tagName==="SELECT"){ const opt=el.options[el.selectedIndex]; text=opt?opt.textContent:el.value; } else { text=el.value||""; }
       if(el.classList.contains("diaper-input") && el.style.display==="none"){ el.remove(); return; }
+      if(el.classList.contains("bath-date-input")){const date=document.createElement("span");date.className="bath-date-text";date.textContent=text;el.replaceWith(date);return;}
       const span=document.createElement("span"); span.className="a4-preview-text"; span.textContent=text;
       if(el.classList.contains("general-name-input") || el.classList.contains("cell") || el.closest(".name-cell")){ span.style.fontWeight="800"; }
       el.replaceWith(span);
     });
   }catch(e){}
+  syncGeneralPrintNames(src,clone);
   try{
     clone.querySelectorAll(".row").forEach(r=>{ const nc0=r.querySelector(".name-cell"); const isGrouped=nc0?(nc0.classList.contains("group-single")||nc0.classList.contains("group-top")||nc0.classList.contains("group-middle")||nc0.classList.contains("group-end")):(r.classList.contains("group-single")||r.classList.contains("group-top")||r.classList.contains("group-middle")||r.classList.contains("group-end"));
       if(!isGrouped){ r.querySelectorAll(".name-cell").forEach(c=>{c.style.border="0"; c.style.boxShadow="none"; c.style.background="transparent";}); r.querySelectorAll(".floor-cell").forEach(c=>{c.style.border="0"; c.style.color="transparent";}); r.querySelectorAll(".a4-preview-text").forEach(sp=>{if(!sp.textContent||!String(sp.textContent).trim()){sp.style.color="transparent";} else {sp.style.color="var(--ink)"; sp.style.fontWeight="800";}}); }
@@ -2376,6 +2443,7 @@ function checkA5ComboFit(){
   return !problems.length;
 }
 function openA5Combo(){
+  refreshAutoBathDate();
   const mechSrc=document.getElementById("sheet"), genSrc=document.getElementById("generalDouble");
   const mechBox=document.getElementById("a5ComboMech"), genBox=document.getElementById("a5ComboGeneral");
   if(!mechSrc||!genSrc||!mechBox||!genBox) return;
@@ -2434,6 +2502,7 @@ function a4PreviewContentOverflow(page){
   return ink.length>0&&Math.max(...ink)>printableBottom;
 }
 function openA4Preview(){
+  refreshAutoBathDate();
   const title=currentPage==="main"?"機械浴":currentPage==="diaper"?"オムツ表":"一般浴";
   const titleEl=document.getElementById("a4PreviewTitle"); if(titleEl) titleEl.textContent=title+` ・ A4プレビュー（A4横・${currentPage==="diaper"?diaperPageCount(currentDiaperGroup):1}枚）`;
   const content=document.getElementById("a4PreviewContent"); if(!content) return; content.innerHTML=""; try{const syncSrc=currentPage==="main"?document.getElementById("sheet"):currentPage==="diaper"?document.getElementById("diaperSheet"):document.getElementById("generalDouble"); if(syncSrc){syncSrc.querySelectorAll(".row").forEach(r=>{const nc=r.querySelector(".name-cell"); if(!nc) return; const has=n=>nc.classList.contains(n); const g=has("group-single")?"group-single":has("group-top")?"group-top":has("group-middle")?"group-middle":has("group-end")?"group-end":null; r.classList.remove("group-single","group-top","group-middle","group-end","group-after"); if(g){r.classList.add(g); if(nc.classList.contains("group-after")) r.classList.add("group-after");}});}}catch(e){}
@@ -2453,10 +2522,12 @@ function openA4Preview(){
     clone.querySelectorAll("select, input").forEach(el=>{
       let text=""; if(el.tagName==="SELECT"){ const opt=el.options[el.selectedIndex]; text=opt?opt.textContent:el.value; } else { text=el.value||""; }
       if(el.classList.contains("diaper-input") && el.style.display==="none"){ el.remove(); return; }
+      if(el.classList.contains("bath-date-input")){const date=document.createElement("span");date.className="bath-date-text";date.textContent=text;el.replaceWith(date);return;}
       const span=document.createElement("span"); span.className="a4-preview-text"; span.textContent=text;
       if(el.classList.contains("general-name-input") || el.classList.contains("cell") || el.closest(".name-cell")){ span.style.fontWeight="800"; }
       el.replaceWith(span);
     });
+    syncGeneralPrintNames(src,clone);
     clone.querySelectorAll(".diaper-cell").forEach(cell=>{
       const spans=cell.querySelectorAll(".a4-preview-text");
       if(spans.length>=2){ const first=spans[0], second=spans[1]; if(first.textContent==="自由記入" && second.textContent.trim()!==""){ first.remove(); } else if(first.textContent==="自由記入" && second.textContent.trim()===""){ second.remove(); } else if(second.textContent.trim()===""){ second.remove(); } }
@@ -2477,14 +2548,10 @@ function openA4Preview(){
 function printA4Preview(){
   // プレビューで見えている表をそのまま印刷する（プレビューを隠して本体を印刷する従来の挙動はやめる）
   try{
+    if(refreshAutoBathDate()){closeA4Preview();openA4Preview();}
     let srcContent=document.getElementById("a4PreviewContent");
-    let clone=null;
-    if(srcContent && srcContent.firstElementChild){ clone=srcContent.firstElementChild.cloneNode(true); }
-    else {
-      // プレビューを開いていない状態で印刷ボタンが押された場合は、プレビューと同じクローンを作る
-      let src=null; if(currentPage==="main") src=document.getElementById("sheet"); else if(currentPage==="diaper") src=buildDiaperPrintPages(); else src=document.getElementById("generalDouble");
-      if(src){ clone=src.cloneNode(true); clone.removeAttribute("id"); applyA4PrintLayout(clone,currentPage); }
-    }
+    if(srcContent&&!srcContent.firstElementChild) openA4Preview();
+    const clone=srcContent?.firstElementChild?.cloneNode(true);
     if(!clone) return;
     const area=document.getElementById("a4PreviewPrintArea"); if(!area) return; area.innerHTML=""; area.appendChild(clone);
     document.body.dataset.printMode="a4preview";
@@ -2501,6 +2568,6 @@ window.addEventListener("afterprint",()=>{try{delete document.body.dataset.print
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
-<div class="version-label">v2026.12.04-13c ・ 機械浴／オムツ表／一般浴 ・ 真ん中で折ると左に月・木と火・金、右に水・土</div>
+<div class="version-label">v2026.12.04-13j ・ 機械浴／オムツ表／一般浴 ・ 真ん中で折ると左に月・木と火・金、右に水・土</div>
 </body>
 </html>
