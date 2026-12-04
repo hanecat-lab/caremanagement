@@ -38,7 +38,7 @@ input[type=range]{width:150px;accent-color:var(--accent)}
 .move-banner-sub:empty{display:none}
 .move-banner-sub .move-banner-btn{margin-left:6px}
 .move-banner-btn{min-height:34px;border:1px solid #8a6d00;background:#fff;border-radius:8px;padding:0 13px;font-weight:800;font-size:14px;color:#4a3800}
-.move-banner-btn.primary{background:#ffe45e}
+.move-banner-btn.primary{background:#ffc400;border:2px solid #8a6d00;box-shadow:0 1px 3px rgba(0,0,0,.18)}.move-banner-btn.swap{background:#F5B8D0;border-color:#96345D;color:#5a1f3a}
 .move-banner-btn.cancel{background:transparent}
 .move-banner-error{color:#a53f3f}
 .move-bottom-btn{width:100%;border:0;border-top:1px dashed var(--line);background:#fffbe6;color:var(--accent);font-weight:800;font-size:.78em;padding:.45em}
@@ -895,7 +895,7 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 </div>
 <div class="status-line"><span class="export-note" id="dataMsg"></span></div>
 <div class="toolbar-row main-row">
-<button class="action-btn move-btn action-tile tile-move" id="moveBtn" type="button">⇄ 移す</button>
+<button class="action-btn move-btn action-tile tile-move" id="moveBtn" type="button">⇄ 移動させる</button>
 <button class="action-btn action-tile tile-add" id="machineAddPersonBtn" type="button">＋ 名前を追加</button>
 </div>
 <div class="machine-insert-banner" id="machineInsertBanner" hidden><div class="move-banner-main"><span class="move-banner-msg">追加する場所を選んでください</span><span class="move-banner-actions"><button class="insert-banner-btn cancel" id="machineInsertCancelBtn" type="button">やめる</button></span></div><div class="move-banner-sub">月・木／火・金／水・土の名前か空欄を押してください。選んだ行に追加します。そこにある名前と、それより下の名前は1行ずつ下へずれます</div></div>
@@ -906,7 +906,7 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 <span class="export-note" id="exportMsg" role="status"></span>
 </div>
 <button class="help-toggle" id="helpToggle" style="margin-top:12px">つかいかた ▼</button>
-<div class="help-box" id="helpBox" style="display:none"><ol class="help-list"><li><strong>名前を入れる：</strong>上の「＋ 名前を追加」を押してください。追加したい行の名前か空欄を押してください。選んだ行が黄色い入力欄になり、そこにある名前と、それより下の名前は1行ずつ下へずれます。黄色い欄に名前を打って「追加する」をおしてください。Enterでも追加を完了できます。</li><li><strong>順番を変える：</strong>上の「⇄ 移す」か、行をつまんで動かしてください。</li><li><strong>名前を消す：</strong>消したい名前を全部消してください。空欄になります。</li><li><strong>移す：</strong>上の大きな「⇄ 移す」をおして、移す人を選んでください。次に移す先の行をおして、「確定」をおしてください。同じ列では空いた枠は上へ詰まります。キャンセルすると元に戻ります。選び直すときは「選び直す」をおしてください。</li><li><strong>データを出す・読み込む：</strong>「データ・履歴・設定」タブで「データを出す」をおすと、今の表がファイル（.json）で出ます。別の日や別の機械で「データを読み込む」をおして、そのファイルを選ぶと、表がそのときの状態に戻ります。</li><li><strong>エクセルから読み込む：</strong>「データ・履歴・設定」タブで「エクセルから読み込む（複数シート）」をおして、今あるエクセル（.xlsx）かCSVを選んでください。一般浴→機械浴→オムツ→オムツの順でも、名前で分かる場合でも、シートごとに分けます。オムツは表題の「月・木」「火・金」を優先して曜日を決めます。確認画面でチェックを外したものは入りません。機械浴とオムツは水・土も読み込みます。一般浴の水・土は対象外です。オムツの名前が少し違う場合や同名の人がいる場合は、確認画面で読み込み先を選びます。読み込む前に今の表は履歴に残るので、間違えても「履歴を見る」から戻せます。古い .xls のときは、エクセルで開いて「名前を付けて保存」で .xlsx か .csv にしてから選んでください。</li><li><strong>履歴：</strong>「データ・履歴・設定」タブで「今を履歴に残す」をおすと、今の表がこのアプリの中に残ります。「履歴を見る」で前の表に戻せます。全部消す・はじめに戻す・データを読み込む前にも、自動で履歴に残ります。</li><li><strong>フロア：</strong>名前の左の細い列をおすたびに、空欄 →「2階」→「3階」→ 空欄と変わります。同じフロアが続く所は名前のセルだけが1つの太い黒枠で囲まれます。まとまりの一番上の行に「2階」・「3階」が出ます。同じフロアの間に入れた新しい名前は、上の行と同じフロアになります。</li><li><strong>印刷：</strong>A4横1枚を中央で折って使います。左に月・木と火・金、右に水・土が入ります。印刷前にプレビューで確認してください。</li></ol><p class="help-note">紙にするときは、ブラウザの印刷でA4横・余白6mmにしてください。</p></div>
+<div class="help-box" id="helpBox" style="display:none"><ol class="help-list"><li><strong>名前を入れる：</strong>上の「＋ 名前を追加」を押してください。追加したい行の名前か空欄を押してください。選んだ行が黄色い入力欄になり、そこにある名前と、それより下の名前は1行ずつ下へずれます。黄色い欄に名前を打って「追加する」をおしてください。Enterでも追加を完了できます。</li><li><strong>順番を変える：</strong>上の「⇄ 移動させる」か、行をつまんで動かしてください。</li><li><strong>名前を消す：</strong>消したい名前を全部消してください。空欄になります。</li><li><strong>移動させる：</strong>上の大きな「⇄ 移動させる」をおして、移動させる人を選んでください。次に移動先の行をおして、「→ 移動させる」をおしてください。同じ列では空いた枠は上へ詰まります。キャンセルすると元に戻ります。選び直すときは「選び直す」をおしてください。</li><li><strong>データを出す・読み込む：</strong>「データ・履歴・設定」タブで「データを出す」をおすと、今の表がファイル（.json）で出ます。別の日や別の機械で「データを読み込む」をおして、そのファイルを選ぶと、表がそのときの状態に戻ります。</li><li><strong>エクセルから読み込む：</strong>「データ・履歴・設定」タブで「エクセルから読み込む（複数シート）」をおして、今あるエクセル（.xlsx）かCSVを選んでください。一般浴→機械浴→オムツ→オムツの順でも、名前で分かる場合でも、シートごとに分けます。オムツは表題の「月・木」「火・金」を優先して曜日を決めます。確認画面でチェックを外したものは入りません。機械浴とオムツは水・土も読み込みます。一般浴の水・土は対象外です。オムツの名前が少し違う場合や同名の人がいる場合は、確認画面で読み込み先を選びます。読み込む前に今の表は履歴に残るので、間違えても「履歴を見る」から戻せます。古い .xls のときは、エクセルで開いて「名前を付けて保存」で .xlsx か .csv にしてから選んでください。</li><li><strong>履歴：</strong>「データ・履歴・設定」タブで「今を履歴に残す」をおすと、今の表がこのアプリの中に残ります。「履歴を見る」で前の表に戻せます。全部消す・はじめに戻す・データを読み込む前にも、自動で履歴に残ります。</li><li><strong>フロア：</strong>名前の左の細い列をおすたびに、空欄 →「2階」→「3階」→ 空欄と変わります。同じフロアが続く所は名前のセルだけが1つの太い黒枠で囲まれます。まとまりの一番上の行に「2階」・「3階」が出ます。同じフロアの間に入れた新しい名前は、上の行と同じフロアになります。</li><li><strong>印刷：</strong>A4横1枚を中央で折って使います。左に月・木と火・金、右に水・土が入ります。印刷前にプレビューで確認してください。</li></ol><p class="help-note">紙にするときは、ブラウザの印刷でA4横・余白6mmにしてください。</p></div>
 <div class="move-banner" id="moveBanner" style="display:none"></div>
 
 <div class="error-note" id="loadNote" style="display:none">保存したものを読んでいます…</div>
@@ -946,7 +946,7 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 <div><div class="toolbar-title">一般浴の表</div><div class="toolbar-sub" id="generalToolbarSub"></div></div>
 <div class="save-status"><span class="dot" id="generalSaveDot"></span><span id="generalSaveText"></span></div>
 </div>
-<div class="toolbar-row main-row"><button class="action-btn move-btn action-tile tile-move" id="generalMoveBtn" type="button">⇄ 移す</button><button class="action-btn action-tile tile-add" id="generalAddPersonBtn" type="button">＋ 名前を追加</button></div>
+<div class="toolbar-row main-row"><button class="action-btn move-btn action-tile tile-move" id="generalMoveBtn" type="button">⇄ 移動させる</button><button class="action-btn action-tile tile-add" id="generalAddPersonBtn" type="button">＋ 名前を追加</button></div>
 <div class="machine-insert-banner" id="generalInsertGuide" hidden><div class="move-banner-main"><span class="move-banner-msg">追加する場所を選んでください</span><span class="move-banner-actions"><button class="insert-banner-btn cancel" id="generalInsertCancelBtn" type="button">やめる</button></span></div><div class="move-banner-sub">月・木／火・金の名前か空欄を押してください。選んだ行に追加します。そこにある名前と、それより下の名前は1行ずつ下へずれます</div></div>
 <div class="output-panel" role="group" aria-label="一般浴の出力"><span class="output-panel-label">出力</span>
 <button class="action-btn primary" id="generalPreviewBtn" type="button">印刷プレビュー</button>
@@ -959,7 +959,7 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 <ol class="help-list">
 <li><strong>名前を入れる：</strong>上の「＋ 名前を追加」を押し、入れたい位置の名前か空欄を選びます。選んだ行が黄色い入力欄になり、そこにある名前と、それより下の名前は1行ずつ下へずれます。黄色い欄へ名前を入力し、「追加する」かEnterで完了します。「キャンセル」で取り消せます。</li>
 <li><strong>名前を直す・消す：</strong>名前の欄を押して書き直します。名前を全部消すと空欄になります。</li>
-<li><strong>移す：</strong>「⇄ 移す」→移す人→移す先の順に選び、「確定」を押します。月・木と火・金の間や、左右の列をまたいで移せます。「やめる」で元に戻ります。</li>
+<li><strong>移動させる：</strong>「⇄ 移動させる」→移動させる人→移動先の順に選び、「→ 移動させる」を押します。月・木と火・金の間や、左右の列をまたいで移せます。「やめる」で元に戻ります。</li>
 <li><strong>フロア：</strong>名前の左の欄を押すと、空欄→2階→3階→空欄と変わります。同じフロアが続く名前は、まとめて太枠で囲まれます。</li>
 <li><strong>バックアップ・履歴：</strong>「データ・履歴・設定」から保存・復元できます。「履歴」では前の状態に戻せます。</li>
 <li><strong>印刷：</strong>「印刷プレビュー」で確認し、「このまま印刷する」を押します。A4横・余白6mmで、月・木と火・金を1枚に印刷します。Excelで出すこともできます。</li>
@@ -1216,6 +1216,14 @@ function showAdditionNotice(name,group){
   notice.hidden=false;
   additionNoticeTimer=setTimeout(()=>{notice.hidden=true;notice.textContent="";additionNoticeTimer=null;},3000);
 }
+// v027: 移動させる・入れ替えの完了案内。追加と同じ場所に3秒だけ出す。
+function showMoveNotice(text){
+  const notice=document.getElementById("additionNotice");if(!notice)return;
+  if(additionNoticeTimer!==null)clearTimeout(additionNoticeTimer);
+  notice.textContent=text;
+  notice.hidden=false;
+  additionNoticeTimer=setTimeout(()=>{notice.hidden=true;notice.textContent="";additionNoticeTimer=null;},3000);
+}
 function confirmPending(){if(!pending) return; const {group,placeholderId}=pending;const row=schedule.groups[group]?.rows.find(r=>r.id===placeholderId);if(!row?.name.trim()){nameInputs[placeholderId]?.focus();return;} pendingBlurGuard=false; pending=null; render();showAdditionNotice(row.name,group);}
 function confirmInsertAt(group,targetIndex){
   if(!insertMode||!GROUP_KEYS.includes(group))return;
@@ -1253,7 +1261,7 @@ function handleMoveRowClick(group,index,row){
   if(moveState.phase==="selectPerson"){if(!row.name.trim()) return true; moveFullError=null; moveHover=null; moveState={phase:"selectDest",personId:row.id,personGroup:group,personName:row.name.trim()}; render(); return true;}
   if(moveState.phase==="selectDest"){
     if(row.id===moveState.personId) return true;
-    if(group!==moveState.personGroup&&filledCountFor(group,schedule)>=16){moveFullError=`${GROUP_META[group].title}はいっぱいです`; render(); return true;}
+    if(group!==moveState.personGroup&&filledCountFor(group,schedule)>=16&&!row.name.trim()){moveFullError=`${GROUP_META[group].title}はいっぱいです`; render(); return true;}
     const destWasFilled=!!row.name.trim();
     moveFullError=null; moveHover=null; moveState={phase:"confirm",personId:moveState.personId,personGroup:moveState.personGroup,personName:moveState.personName,destGroup:group,destIndex:index,destBottom:false,destWasFilled,destName:row.name.trim()}; render(); return true;
   }
@@ -1261,7 +1269,8 @@ function handleMoveRowClick(group,index,row){
 }
 function handleMoveToBottom(group){if(!moveState||moveState.phase!=="selectDest") return; if(group!==moveState.personGroup&&filledCountFor(group,schedule)>=16){moveFullError=`${GROUP_META[group].title}はいっぱいです`; render(); return;} moveFullError=null; moveHover=null; moveState={phase:"confirm",personId:moveState.personId,personGroup:moveState.personGroup,personName:moveState.personName,destGroup:group,destIndex:-1,destBottom:true,destWasFilled:false,destName:""}; render();}
 function confirmMove(){
-  if(!moveState||moveState.phase!=="confirm") return; const {personId,personGroup,destGroup,destIndex,destBottom,destWasFilled}=moveState;
+  if(!moveState||moveState.phase!=="confirm") return; const {personId,personGroup,destGroup,destIndex,destBottom,destWasFilled,personName,destName}=moveState;
+  const _moveMsg=destBottom?`${personName}さんを${GROUP_META[destGroup].title}の一番下へ移動させました。`:destWasFilled?`${personName}さんを${destName}さんの行へ移動させました。`:`${personName}さんを${GROUP_META[destGroup].title}の空き枠へ移動させました。`;
   setSchedule(s=>{
     if(destGroup!==personGroup&&filledCountFor(destGroup,s)>=16) return s;
     if(destGroup===personGroup){
@@ -1271,7 +1280,26 @@ function confirmMove(){
     const sourceRows=[...s.groups[personGroup].rows]; const personIdx=sourceRows.findIndex(r=>r.id===personId); if(personIdx===-1) return s; const [person]=sourceRows.splice(personIdx,1); sourceRows.push({id:uid(),name:"",floor:""}); const destRows=[...s.groups[destGroup].rows]; let insertAt; if(destBottom){const lastFilled=destRows.map((r,i)=>r.name.trim()?i:-1).reduce((a,b)=>Math.max(a,b),-1); insertAt=lastFilled+1;} else insertAt=destIndex; insertAt=Math.max(0,Math.min(insertAt,destRows.length)); destRows.splice(insertAt,0,person); let emptyIdx=-1; for(let i=destRows.length-1;i>=0;i--){if(destRows[i].id!==person.id&&!destRows[i].name.trim()){emptyIdx=i;break}} if(emptyIdx!==-1) destRows.splice(emptyIdx,1);
     return {...s,groups:{...s.groups,[personGroup]:{...s.groups[personGroup],rows:sourceRows},[destGroup]:{...s.groups[destGroup],rows:destRows}}};
   });
-  moveSnapshot=null; moveState=null; moveHover=null; moveFullError=null; render();
+  moveSnapshot=null; moveState=null; moveHover=null; moveFullError=null; render(); showMoveNotice(_moveMsg);
+}
+// v025: 入れ替え。AとBの行だけを交換し、他は詰めない。名前＋階を1セットで動かす。
+function confirmSwap(){
+  if(!moveState||moveState.phase!=="confirm") return; const {personId,personGroup,destGroup,destIndex,destBottom,destWasFilled,personName,destName}=moveState;
+  if(destBottom||!destWasFilled) return;
+  const _swapMsg=`${personName}さんと${destName}さんを入れ替えました。`;
+  setSchedule(s=>{
+    if(destGroup===personGroup){
+      const rows=[...s.groups[personGroup].rows]; const pi=rows.findIndex(r=>r.id===personId); if(pi===-1||destIndex<0||destIndex>=rows.length) return s; if(pi===destIndex) return s;
+      const tmp=rows[pi]; rows[pi]=rows[destIndex]; rows[destIndex]=tmp;
+      return {...s,groups:{...s.groups,[personGroup]:{...s.groups[personGroup],rows}}};
+    }
+    const srcRows=[...s.groups[personGroup].rows]; const dstRows=[...s.groups[destGroup].rows];
+    const pi=srcRows.findIndex(r=>r.id===personId); if(pi===-1||destIndex<0||destIndex>=dstRows.length) return s;
+    if(!dstRows[destIndex].name.trim()) return s;
+    const tmp=srcRows[pi]; srcRows[pi]=dstRows[destIndex]; dstRows[destIndex]=tmp;
+    return {...s,groups:{...s.groups,[personGroup]:{...s.groups[personGroup],rows:srcRows},[destGroup]:{...s.groups[destGroup],rows:dstRows}}};
+  });
+  moveSnapshot=null; moveState=null; moveHover=null; moveFullError=null; render(); showMoveNotice(_swapMsg);
 }
 function clearAll(){pushHistory("全部消す前の状態"); insertMode=null; pending=null; insertHover=null; generalInsertMode=null; generalPending=null; setSchedule(s=>({...s,diapers:{},groups:Object.fromEntries(GROUP_KEYS.map(k=>[k,{rows:s.groups[k].rows.map(r=>({...r,name:"",floor:""}))}])),general:Object.fromEntries(GENERAL_KEYS.map(k=>[k,{rows:s.general[k].rows.map(r=>({...r,leftName:"",leftFloor:"",rightName:"",rightFloor:""}))}]))})); confirm=null; render();}
 function resetAll(){pushHistory("はじめに戻す前の状態"); insertMode=null; pending=null; insertHover=null; schedule=defaultSchedule(); firstSave=false; scheduleSave(); confirm=null; render();}
@@ -2219,7 +2247,8 @@ function handleGeneralMoveClick(sheetKey,column,rowIndex,name,floor){
     if(!isSameCol){
       const destListFull=generalGetColumnList(sheetKey,column);
       const hasBlank=destListFull.some(r=>!r.name.trim());
-      if(!hasBlank){generalMoveError=`${GROUP_META[sheetKey].title} ${column==="left"?"左":"右"}はいっぱいです`; render(); return true;}
+      const destEntryFull=destListFull[rowIndex]||{name:""};
+      if(!hasBlank&&!destEntryFull.name.trim()){generalMoveError=`${GROUP_META[sheetKey].title} ${column==="left"?"左":"右"}はいっぱいです`; render(); return true;}
     }
     const destList=generalGetColumnList(sheetKey,column);
     const destEntry=destList[rowIndex]||{name:"",floor:""};
@@ -2253,7 +2282,8 @@ function generalSetColumnListNoRender(sheetKey,column,list){
 }
 function confirmGeneralMove(){
   if(!generalMoveState||generalMoveState.phase!=="confirm") return;
-  const {personSheet,personColumn,personRow,destSheet,destColumn,destIndex,destBottom,destWasFilled}=generalMoveState;
+  const {personSheet,personColumn,personRow,destSheet,destColumn,destIndex,destBottom,destWasFilled,personName,destName}=generalMoveState;
+  const _gMoveMsg=destBottom?`${personName}さんを${GROUP_META[destSheet].title} ${destColumn==="left"?"左":"右"}の一番下へ移動させました。`:destWasFilled?`${personName}さんを${destName}さんのマスへ移動させました。`:`${personName}さんを${GROUP_META[destSheet].title} ${destColumn==="left"?"左":"右"}の空きマスへ移動させました。`;
   const sameColumn=(personSheet===destSheet&&personColumn===destColumn);
   if(sameColumn){
     const list=generalGetColumnList(personSheet,personColumn);
@@ -2289,7 +2319,32 @@ function confirmGeneralMove(){
     }
   }
   firstSave=false; scheduleSave();
-  generalMoveSnapshot=null; generalMoveState=null; generalMoveError=null; render();
+  generalMoveSnapshot=null; generalMoveState=null; generalMoveError=null; render(); showMoveNotice(_gMoveMsg);
+}
+// v026: 一般浴 入れ替え。AとBのマスだけ交換、他は詰めない。名前＋階を1セットで動かす。
+function confirmGeneralSwap(){
+  if(!generalMoveState||generalMoveState.phase!=="confirm") return;
+  const {personSheet,personColumn,personRow,destSheet,destColumn,destIndex,destBottom,destWasFilled,personName,destName}=generalMoveState;
+  if(destBottom||!destWasFilled) return;
+  const _gSwapMsg=`${personName}さんと${destName}さんを入れ替えました。`;
+  const gP=schedule.general[personSheet], gD=schedule.general[destSheet];
+  if(!gP||!gD) return;
+  const pRow=gP.rows[personRow], dRow=gD.rows[destIndex];
+  if(!pRow||!dRow) return;
+  const pVal={name:personColumn==="left"?pRow.leftName:pRow.rightName,floor:personColumn==="left"?pRow.leftFloor:pRow.rightFloor};
+  const dVal={name:destColumn==="left"?dRow.leftName:dRow.rightName,floor:destColumn==="left"?dRow.leftFloor:dRow.rightFloor};
+  if(!dVal.name.trim()) return;
+  if(personSheet===destSheet&&personRow===destIndex&&personColumn===destColumn) return;
+  if(personSheet===destSheet&&personRow===destIndex){
+    // 同じ行の左⇄右
+    if(personColumn==="left"){ pRow.leftName=dVal.name; pRow.leftFloor=dVal.floor; pRow.rightName=pVal.name; pRow.rightFloor=pVal.floor; }
+    else { pRow.rightName=dVal.name; pRow.rightFloor=dVal.floor; pRow.leftName=pVal.name; pRow.leftFloor=pVal.floor; }
+  } else {
+    if(personColumn==="left"){ pRow.leftName=dVal.name; pRow.leftFloor=dVal.floor; } else { pRow.rightName=dVal.name; pRow.rightFloor=dVal.floor; }
+    if(destColumn==="left"){ dRow.leftName=pVal.name; dRow.leftFloor=pVal.floor; } else { dRow.rightName=pVal.name; dRow.rightFloor=pVal.floor; }
+  }
+  firstSave=false; scheduleSave();
+  generalMoveSnapshot=null; generalMoveState=null; generalMoveError=null; render(); showMoveNotice(_gSwapMsg);
 }
 function generalStartInsert(){
   collapseActionHelp("general");
@@ -2422,7 +2477,7 @@ function renderGeneralGroup(groupKey,titleElId,tableId,sheetId){
       const isOtherSheetActive=generalPending&&generalPending.sheet!==groupKey;
       const isGeneralMoveActive=!!generalMoveState;
       const isGeneralMovePerson=generalMoveState&&(generalMoveState.phase==="selectDest"||generalMoveState.phase==="confirm")&&generalMoveState.personSheet===groupKey&&generalMoveState.personColumn===column&&generalMoveState.personRow===rowIndex;
-      const canReceiveGeneralMove=!!generalMoveState&&(groupKey===generalMoveState.personSheet&&column===generalMoveState.personColumn||generalGetColumnList(groupKey,column).some(r=>!r.name.trim()));
+      const canReceiveGeneralMove=!!generalMoveState&&(groupKey===generalMoveState.personSheet&&column===generalMoveState.personColumn||generalGetColumnList(groupKey,column).some(r=>!r.name.trim())||!!value.trim()); // v026: 満員でも名前ありは入れ替えで選べる
       const isGeneralMovePickable=!!generalMoveState&&((generalMoveState.phase==="selectPerson"&&!!value.trim())||(generalMoveState.phase==="selectDest"&&!isGeneralMovePerson&&canReceiveGeneralMove));
       const isGeneralMoveDest=generalMoveState&&generalMoveState.phase==="confirm"&&!generalMoveState.destBottom&&generalMoveState.destSheet===groupKey&&generalMoveState.destColumn===column&&generalMoveState.destIndex===rowIndex;
       const isGeneralMoveDestBottom=generalMoveState&&generalMoveState.phase==="confirm"&&!!generalMoveState.destBottom&&generalMoveState.destSheet===groupKey&&generalMoveState.destColumn===column&&rowIndex===g.rows.length-1&&!isGeneralMovePerson;
@@ -2494,23 +2549,23 @@ function positionGeneralInsertBanner(){
 }
 function renderGeneralMoveBanner(){
   const b=document.getElementById("generalMoveBanner"); if(!b) return;
-  const btn=document.getElementById("generalMoveBtn"); if(btn){btn.className="action-btn move-btn action-tile tile-move"+(generalMoveState?" move-btn--active":""); btn.textContent=generalMoveState?"移すのをやめる":"⇄ 移す"; btn.disabled=!!generalInsertMode||!!generalPending;}
+  const btn=document.getElementById("generalMoveBtn"); if(btn){btn.className="action-btn move-btn action-tile tile-move"+(generalMoveState?" move-btn--active":""); btn.textContent=generalMoveState?"移動させるのをやめる":"⇄ 移動させる"; btn.disabled=!!generalInsertMode||!!generalPending;}
   const add=document.getElementById("generalAddPersonBtn");if(add){add.disabled=!!generalMoveState||!!generalInsertMode||!!generalPending;add.setAttribute("aria-pressed",String(!!generalInsertMode||!!generalPending));}
   document.getElementById("generalInsertGuide").hidden=!generalInsertMode;
   if(!generalMoveState){b.style.display="none"; b.innerHTML=""; return;}
   b.style.display="flex"; b.className="move-banner";
   const sheetLabel=s=>GROUP_META[s].title;
   const colLabel=c=>c==="left"?"左":"右";
-   const _short=(s)=>{s=String(s||""); return s.length>8?s.slice(0,8)+"…":s;}; let _main="",_sub="";
-   if(generalMoveState.phase==="selectPerson"){ _main="移す人を選んでください"; _sub="移す人の名前を押してください"; }
-   else if(generalMoveState.phase==="selectDest"){ _main=`「${_short(generalMoveState.personName)}さん」の移す先を選んでください`; _sub="同じ列では空いた枠は上へ詰まります"; }
-   else if(generalMoveState.phase==="confirm"){ const from=`${sheetLabel(generalMoveState.personSheet)} ${colLabel(generalMoveState.personColumn)}`; const toBase=`${sheetLabel(generalMoveState.destSheet)} ${colLabel(generalMoveState.destColumn)}`; const to=generalMoveState.destBottom?`${toBase}の一番下`:generalMoveState.destWasFilled?`${toBase}の${_short(generalMoveState.destName)}さん`:`${toBase}の空き枠`; _main=`「${_short(generalMoveState.personName)}さん」を${to}へ移しますか？`; const _parts=[`${from}から移動します。`]; const isSameCol=(generalMoveState.destSheet===generalMoveState.personSheet&&generalMoveState.destColumn===generalMoveState.personColumn); if(isSameCol) _parts.push("同じ列では空いた枠は上へ詰まります。"); if(generalMoveState.destWasFilled&&!generalMoveState.destBottom) _parts.push(`${generalMoveState.destName}さんは下に下がります。`); _sub=_parts.join(""); }
+   const _short=(s)=>{s=String(s||""); return s.length>8?s.slice(0,8)+"…":s;}; let _main="",_sub=""; const _canSwapGeneral=generalMoveState.phase==="confirm"&&!!generalMoveState.destWasFilled&&!generalMoveState.destBottom; const _destFullGeneral=_canSwapGeneral&&!(generalMoveState.destSheet===generalMoveState.personSheet&&generalMoveState.destColumn===generalMoveState.personColumn)&&!generalGetColumnList(generalMoveState.destSheet,generalMoveState.destColumn).some(r=>!r.name.trim());
+   if(generalMoveState.phase==="selectPerson"){ _main="移動させる人を選んでください"; _sub="移動させる人の名前を押してください"; }
+   else if(generalMoveState.phase==="selectDest"){ _main=`「${_short(generalMoveState.personName)}さん」の移動先を選んでください`; _sub="同じ列では空いた枠は上へ詰まります"; }
+    else if(generalMoveState.phase==="confirm"){ const from=`${sheetLabel(generalMoveState.personSheet)} ${colLabel(generalMoveState.personColumn)}`; const toBase=`${sheetLabel(generalMoveState.destSheet)} ${colLabel(generalMoveState.destColumn)}`; if(_canSwapGeneral){ _main=`「${_short(generalMoveState.personName)}さん ⇄ ${_short(generalMoveState.destName)}さん」をどうしますか？`; _sub=_destFullGeneral?`${toBase}はいっぱいなので移動させることはできません。入れ替えだけできます。`:`→ 移動させる：${generalMoveState.destName}さんを含めて下の人が1つずつ下にずれます。⇄ 入れ替える：2人の場所だけが入れ替わります。他の人は動きません。`; } else { const to=generalMoveState.destBottom?`${toBase}の一番下`:generalMoveState.destWasFilled?`${toBase}の${_short(generalMoveState.destName)}さん`:`${toBase}の空き枠`; _main=`「${_short(generalMoveState.personName)}さん」を${to}へ移動させますか？`; const _parts=[`${from}から移動します。`]; const isSameCol=(generalMoveState.destSheet===generalMoveState.personSheet&&generalMoveState.destColumn===generalMoveState.personColumn); if(isSameCol) _parts.push("同じ列では空いた枠は上へ詰まります。"); if(generalMoveState.destWasFilled&&!generalMoveState.destBottom) _parts.push(`${generalMoveState.destName}さんを含めて下の人が1つずつ下にずれます。`); _sub=_parts.join(""); } }
    b.innerHTML=`<div class="move-banner-main"><span class="move-banner-msg">${_main}</span><span class="move-banner-actions"></span></div><div class="move-banner-sub">${_sub}</div><div class="move-banner-sub move-banner-bottoms" style="display:none"></div>`;
    const actions=b.querySelector(".move-banner-actions"); const bottoms=b.querySelector(".move-banner-bottoms");
    const mkBtn=(txt,fn,cls)=>{const el=document.createElement("button"); el.type="button"; el.textContent=txt; el.className="move-banner-btn"+(cls?" "+cls:""); el.onclick=fn; actions.appendChild(el); return el;};
    const mkBottomBtn=(txt,fn)=>{const el=document.createElement("button"); el.type="button"; el.textContent=txt; el.className="move-banner-btn"; el.onclick=fn; bottoms.appendChild(el); return el;};
-   if(generalMoveState.phase==="selectDest"){ bottoms.style.display="flex"; bottoms.style.gap="8px"; bottoms.style.flexWrap="wrap"; bottoms.style.alignItems="center"; const _lab=document.createElement("span"); _lab.textContent="一番下へ移す："; bottoms.appendChild(_lab); ["monThu","tueFri"].forEach(sh=>{ ["left","right"].forEach(col=>{ mkBottomBtn(`${sheetLabel(sh)} ${colLabel(col)}の一番下`,()=>handleGeneralMoveToBottom(sh,col)); }); }); mkBtn("選び直す",()=>reselectGeneralPerson()); mkBtn("やめる",()=>cancelGeneralMove(),"cancel"); }
-   else if(generalMoveState.phase==="confirm"){ mkBtn("確定",()=>confirmGeneralMove(),"primary"); mkBtn("選び直す",()=>reselectGeneralPerson()); mkBtn("やめる",()=>cancelGeneralMove(),"cancel"); }
+    if(generalMoveState.phase==="selectDest"){ bottoms.style.display="none"; mkBtn("選び直す",()=>reselectGeneralPerson()); mkBtn("やめる",()=>cancelGeneralMove(),"cancel"); } // v028: 一般浴の「一番下へ移す」4ボタンは削除。空きマスを選べば一番下へ移せる。
+    else if(generalMoveState.phase==="confirm"){ if(_destFullGeneral){ mkBtn("⇄ 入れ替える",()=>confirmGeneralSwap(),"swap"); } else if(_canSwapGeneral){ mkBtn("→ 移動させる",()=>confirmGeneralMove(),"primary"); mkBtn("⇄ 入れ替える",()=>confirmGeneralSwap(),"swap"); } else { mkBtn("→ 移動させる",()=>confirmGeneralMove(),"primary"); } mkBtn("選び直す",()=>reselectGeneralPerson()); mkBtn("やめる",()=>cancelGeneralMove(),"cancel"); }
    else { mkBtn("やめる",()=>cancelGeneralMove(),"cancel"); }
   if(generalMoveError){const e=document.createElement("span"); e.style.color="#9b3a3a"; e.textContent=generalMoveError; b.appendChild(e);}
 }
@@ -2607,7 +2662,7 @@ function render(){
   // confirm bar
   const cb=document.getElementById("confirmBar"); if(confirm){cb.style.display="flex"; cb.innerHTML=`<span>${confirm==="clear"?"機械浴・一般浴の名前とフロア、オムツのサイズとパットを全部消します。文字の大きさはそのままです。":"表と文字の大きさを、はじめの状態に戻します。"}</span><button class="action-btn danger" id="confirmYes">${confirm==="clear"?"全部消す":"はじめに戻す"}</button><button class="action-btn" id="confirmNo">やめる</button>`; document.getElementById("confirmYes").onclick=()=>{confirm==="clear"?clearAll():resetAll()}; document.getElementById("confirmNo").onclick=()=>{confirm=null; render();};} else cb.style.display="none";
   // move banner
-   const mb=document.getElementById("moveBanner"); if(moveState){mb.style.display="flex"; const _short=(s)=>{s=String(s||""); return s.length>8?s.slice(0,8)+"…":s;}; const _p=_short(moveState.personName); let _main="",_sub=""; if(moveState.phase==="selectPerson"){ _main="移す人を選んでください"; _sub="移す人の名前を押してください"; } else if(moveState.phase==="selectDest"){ _main=`「${_p}さん」の移す先を選んでください`; _sub="同じ列では空いた枠は上へ詰まります"; if(moveFullError) _sub+="　"+moveFullError; } else { const _dest=moveState.destBottom?GROUP_META[moveState.destGroup].title+"の一番下":moveState.destWasFilled?GROUP_META[moveState.destGroup].title+"の"+_short(moveState.destName)+"さん":GROUP_META[moveState.destGroup].title+"の空き枠"; _main=`「${_p}さん」を${_dest}へ移しますか？`; const _parts=[`${GROUP_META[moveState.personGroup].title}から移動します。`]; if(moveState.destGroup===moveState.personGroup) _parts.push("同じ列では空いた枠は上へ詰まります。"); if(moveState.destWasFilled&&!moveState.destBottom) _parts.push(`${moveState.destName}さんは下に下がります。`); _sub=_parts.join(""); } const _btns=moveState.phase==="selectPerson"?`<button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`:moveState.phase==="selectDest"?`<button class="move-banner-btn" id="mbReselect">選び直す</button><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`:`<button class="move-banner-btn primary" id="mbConfirm">確定</button><button class="move-banner-btn" id="mbReselect">選び直す</button><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`; mb.innerHTML=`<div class="move-banner-main"><span class="move-banner-msg">${_main}</span><span class="move-banner-actions">${_btns}</span></div><div class="move-banner-sub">${_sub}</div>`; const c=document.getElementById("mbCancel"); if(c) c.onclick=cancelMove; const r=document.getElementById("mbReselect"); if(r) r.onclick=reselectPerson; const cf=document.getElementById("mbConfirm"); if(cf) cf.onclick=confirmMove; } else mb.style.display="none";
+   const mb=document.getElementById("moveBanner"); if(moveState){mb.style.display="flex"; const _short=(s)=>{s=String(s||""); return s.length>8?s.slice(0,8)+"…":s;}; const _p=_short(moveState.personName); let _main="",_sub=""; const _canSwap=moveState.phase==="confirm"&&!!moveState.destWasFilled&&!moveState.destBottom; const _destFull=moveState.phase==="confirm"&&moveState.destGroup!==moveState.personGroup&&filledCountFor(moveState.destGroup,schedule)>=16; if(moveState.phase==="selectPerson"){ _main="移動させる人を選んでください"; _sub="移動させる人の名前を押してください"; } else if(moveState.phase==="selectDest"){ _main=`「${_p}さん」の移動先を選んでください`; _sub="同じ列では空いた枠は上へ詰まります"; if(moveFullError) _sub+="　"+moveFullError; } else if(_canSwap){ _main=`「${_p}さん ⇄ ${_short(moveState.destName)}さん」をどうしますか？`; _sub=_destFull?`${GROUP_META[moveState.destGroup].title}はいっぱいなので移動させることはできません。入れ替えだけできます。`:`→ 移動させる：${moveState.destName}さんを含めて下の人が1つずつ下にずれます。⇄ 入れ替える：2人の場所だけが入れ替わります。他の人は動きません。`; } else { const _dest=moveState.destBottom?GROUP_META[moveState.destGroup].title+"の一番下":moveState.destWasFilled?GROUP_META[moveState.destGroup].title+"の"+_short(moveState.destName)+"さん":GROUP_META[moveState.destGroup].title+"の空き枠"; _main=`「${_p}さん」を${_dest}へ移動させますか？`; const _parts=[`${GROUP_META[moveState.personGroup].title}から移動します。`]; if(moveState.destGroup===moveState.personGroup) _parts.push("同じ列では空いた枠は上へ詰まります。"); if(moveState.destWasFilled&&!moveState.destBottom) _parts.push(`${moveState.destName}さんを含めて下の人が1つずつ下にずれます。`); _sub=_parts.join(""); } const _btns=moveState.phase==="selectPerson"?`<button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`:moveState.phase==="selectDest"?`<button class="move-banner-btn" id="mbReselect">選び直す</button><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`:_canSwap&&_destFull?`<button class="move-banner-btn swap" id="mbSwap">⇄ 入れ替える</button>`:_canSwap?`<button class="move-banner-btn primary" id="mbConfirm">→ 移動させる</button><button class="move-banner-btn swap" id="mbSwap">⇄ 入れ替える</button><button class="move-banner-btn" id="mbReselect">選び直す</button><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`:`<button class="move-banner-btn primary" id="mbConfirm">→ 移動させる</button><button class="move-banner-btn" id="mbReselect">選び直す</button><button class="move-banner-btn cancel" id="mbCancel">キャンセル</button>`; mb.innerHTML=`<div class="move-banner-main"><span class="move-banner-msg">${_main}</span><span class="move-banner-actions">${_btns}</span></div><div class="move-banner-sub">${_sub}</div>`; const c=document.getElementById("mbCancel"); if(c) c.onclick=cancelMove; const r=document.getElementById("mbReselect"); if(r) r.onclick=reselectPerson; const cf=document.getElementById("mbConfirm"); if(cf) cf.onclick=confirmMove; const sw=document.getElementById("mbSwap"); if(sw) sw.onclick=confirmSwap; } else mb.style.display="none";
   // groups
   const left=document.getElementById("leftTables"); const right=document.getElementById("rightTable"); left.innerHTML=""; right.innerHTML="";
   const _maxRows=Math.max(0,...GROUP_KEYS.map(k=>schedule.groups[k].rows.length));
@@ -2635,7 +2690,7 @@ function render(){
       const isPlaceholder=row.id===placeholderId, isPendingRow=row.id===pendingId, isYellow=isPlaceholder||isPendingRow;
       const showGuide=((isInsertGroup&&!isPlaceholder)||(isPendingGroup&&!isPendingRow))&&insertHover===i;
       const isMovePerson=row.id===movePersonId;
-      const canReceiveMove=!!moveState&&(key===moveState.personGroup||filledCountFor(key,schedule)<16);
+      const canReceiveMove=!!moveState&&(key===moveState.personGroup||filledCountFor(key,schedule)<16||!!row.name.trim()); // v025: 満員でも名前ありは入れ替えで選べる
       const isMovePickable=!!moveState&&(moveState.phase==="selectPerson"?!!row.name.trim():moveState.phase==="selectDest"?row.id!==movePersonId&&canReceiveMove:false);
       const isReselectCandidate=moveState?.phase==="selectDest"&&!!row.name.trim()&&key===moveState.personGroup&&row.id!==movePersonId;
       const isMoveDest=moveState?.phase==="confirm"&&!moveState.destBottom&&key===moveState.destGroup&&i===moveState.destIndex;
@@ -2691,7 +2746,7 @@ function render(){
     });
     for(let pi=group.rows.length; pi<_maxRows; pi++){ const pad=document.createElement("div"); pad.className="row row--pad"; pad.setAttribute("aria-hidden","true"); pad.innerHTML='<div class="floor-cell"></div><div class="row-inner"><div class="cell name-cell"></div></div>'; rowsDiv.appendChild(pad); }
     sec.appendChild(rowsDiv);
-    if(isMoveDestPhase){const b=document.createElement("button"); b.className="move-bottom-btn"; b.type="button"; b.textContent="この曜日の一番下に移す"; b.onclick=()=>handleMoveToBottom(key); sec.appendChild(b);}
+    if(isMoveDestPhase){const b=document.createElement("button"); b.className="move-bottom-btn"; b.type="button"; b.textContent="この曜日の一番下に移動させる"; b.onclick=()=>handleMoveToBottom(key); sec.appendChild(b);}
     else if(moveState?.phase==="confirm"&&moveState.destBottom&&key===moveState.destGroup){const b=document.createElement("button"); b.className="move-bottom-btn move-dest"; b.type="button"; b.textContent="ここに移します（一番下）"; b.style.cursor="default"; b.onclick=()=>{}; sec.appendChild(b);}
     if(key==="wedSat") right.appendChild(sec); else left.appendChild(sec);
   });
@@ -2955,6 +3010,6 @@ window.addEventListener("afterprint",()=>{try{delete document.body.dataset.print
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
-<div class="version-label">v024</div>
+<div class="version-label">v029</div>
 </body>
 </html>
