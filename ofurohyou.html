@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>機械浴の表・オムツ表・一般浴の表</title>
 <style>
-:root{--surface:#eef2f5;--paper:#fff;--ink:#17233a;--muted:#607083;--line:#9aaabb;--accent:#27689f;--accent-soft:#e7f0f7;--header:#dbe4ec;--danger:#a53f3f}
+:root{--surface:#f8faf9;--paper:#fff;--ink:#203247;--muted:#607181;--line:#9aaabb;--accent:#117b75;--accent-soft:#e8f5f2;--header:#dceeea;--danger:#b84f50}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;color:var(--ink);background:var(--surface)}
@@ -882,6 +882,57 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 #generalPage > .stage .general-name-cell.general-move-pickable:focus-within .general-name-input,
 #generalPage > .stage .general-name-cell.general-move-guide .general-name-input{background:#F5B8D0!important}
 
+/* v031: 色とボタンの形は編集画面だけ。印刷用の白い表と罫線は維持する。 */
+@media screen{
+  .toolbar-card,.settings-page-card{border-color:#dce6e5;box-shadow:0 8px 25px rgba(32,50,71,.08)}
+  .toolbar-card>.toolbar-row:first-child{margin:-2px -4px 14px;padding:12px 16px;border-radius:10px;background:#203247;color:#fff}
+  .toolbar-card>.toolbar-row:first-child .toolbar-title{color:#fff}
+  .toolbar-card>.toolbar-row:first-child .toolbar-sub{color:#d5e5ea}
+  .toolbar-card>.toolbar-row:first-child .save-status{padding:6px 10px;border-radius:999px;background:#24634e;color:#fff;font-weight:700}
+  .toolbar-card>.toolbar-row:first-child .dot{background:#83dfa6;box-shadow:0 0 0 3px rgba(131,223,166,.18)}
+  .toolbar-card>.toolbar-row:first-child .dot.busy{background:#f2bc62;box-shadow:0 0 0 3px rgba(242,188,98,.2)}
+  .toolbar-card>.toolbar-row:first-child .dot.error{background:#fa9898;box-shadow:0 0 0 3px rgba(250,152,152,.2)}
+  .page-tab{border-color:#d3dfde;background:#e9efee;color:#31465a}
+  .page-tab.active,.page-tab.active:hover{background:#117b75;border-color:#117b75;color:#fff;box-shadow:0 4px 12px rgba(17,123,117,.18)}
+  .diaper-switcher{background:#f5faf8;border-color:#d5e7e2}
+  .diaper-week-tab.active,.font-preset.active{background:#117b75;border-color:#117b75;color:#fff}
+  #mainPage>.stage .left-tables>.roster:first-child .roster-head{background:#e6f5f2}
+  #mainPage>.stage .left-tables>.roster:nth-child(2) .roster-head{background:#fff3df}
+  #mainPage>.stage .right-table .roster-head{background:#e8f1fb}
+  #diaperPage>.stage .diaper-head-row{background:#edf7f4}
+  #generalPage>.stage #generalSheetMonThu .general-weekday-box{background:#e6f5f2}
+  #generalPage>.stage #generalSheetTueFri .general-weekday-box{background:#fff3df}
+  .output-panel{border-color:#dce6e5;background:#fbfdfc}
+  .toolbar .action-btn,.settings-page .action-btn,.a4-preview-header .action-btn,.a5-combo-header .action-btn{
+    min-height:44px;border:1px solid #aab9c5;border-radius:10px;background:#fff;color:#203247;
+    box-shadow:0 2px 0 #c4cfd5,0 5px 10px rgba(32,50,71,.12);
+    transition:transform .14s ease,box-shadow .14s ease,background-color .14s ease;
+  }
+  .toolbar .action-btn:not(:disabled):hover,.settings-page .action-btn:not(:disabled):hover,.a4-preview-header .action-btn:not(:disabled):hover,.a5-combo-header .action-btn:not(:disabled):hover{background:#f1f8f6;box-shadow:0 3px 0 #b9c9ce,0 7px 13px rgba(32,50,71,.15)}
+  .toolbar .action-btn:not(:disabled):active,.settings-page .action-btn:not(:disabled):active,.a4-preview-header .action-btn:not(:disabled):active,.a5-combo-header .action-btn:not(:disabled):active{transform:translateY(2px);box-shadow:0 0 0 #c4cfd5,0 2px 5px rgba(32,50,71,.12)}
+  .toolbar .output-panel .action-btn.primary{background:#fff;border-color:#93aab5;color:#203247}
+  .toolbar .output-panel .action-btn.primary:hover{background:#f1f8f6}
+  .settings-page .action-btn.primary{background:#117b75;border-color:#075a55;color:#fff}
+  .settings-page .action-btn.primary:not(:disabled):hover{background:#096e68}
+  .toolbar .main-row .action-btn.action-tile{height:52px!important;min-height:52px!important;max-height:52px!important;padding:8px 14px!important;border:1px solid transparent!important;border-radius:10px!important;font-size:16px!important;line-height:1.2!important;transform:none;box-shadow:0 3px 0 var(--tile-base),0 8px 13px rgba(32,50,71,.18),inset 0 1px 0 rgba(255,255,255,.2)!important}
+  .toolbar .main-row .action-btn.action-tile.tile-add{--tile-face:#117b75;--tile-base:#075a55}
+  .toolbar .main-row .action-btn.action-tile.tile-move{--tile-face:#3169a8;--tile-base:#244f80}
+  .toolbar .main-row .action-btn.action-tile:not(:disabled):hover{filter:brightness(1.06);box-shadow:0 4px 0 var(--tile-base),0 10px 17px rgba(32,50,71,.2)!important}
+  .toolbar .main-row .action-btn.action-tile:not(:disabled):active,.toolbar .main-row .action-btn.action-tile.tile-press{transform:translateY(3px);box-shadow:0 0 0 var(--tile-base),0 3px 5px rgba(32,50,71,.13),inset 0 2px 4px rgba(0,0,0,.12)!important}
+  .toolbar .main-row .action-btn.action-tile.move-btn--active,.toolbar .main-row .action-btn.action-tile[aria-pressed="true"]{transform:translateY(2px);box-shadow:0 1px 0 var(--tile-base),inset 0 2px 5px rgba(0,0,0,.17)!important}
+  .toolbar .action-btn:focus-visible,.settings-page .action-btn:focus-visible,.page-tab:focus-visible,.diaper-week-tab:focus-visible{outline:3px solid #117b75;outline-offset:3px}
+  .toolbar .action-btn.danger,.settings-page .action-btn.danger{border-color:#cb6665;color:#a6383a}
+  .machine-insert-banner,.insert-banner{background:#fff5df;border-color:#d69d36;color:#584219}
+  .move-banner{background:#eaf2fb;border-color:#4479b9;color:#203d61}
+  .move-banner-sub,.move-banner-btn{color:#203d61}
+  .move-banner-btn{border-color:#4479b9}
+  .move-banner-btn.primary{background:#3169a8;border-color:#244f80;color:#fff}
+  .row.move-guide,.general-name-cell.general-move-guide{background:#dbeaf8!important;box-shadow:inset 0 0 0 3px #4479b9!important}
+  #mainPage>.stage .row.insert-guide{background:#fff0cf!important;box-shadow:inset 0 0 0 3px #d69d36!important}
+  #generalPage>.stage .general-name-cell.general-move-guide,#generalPage>.stage .general-name-cell.general-move-guide .general-name-wrap,#generalPage>.stage .general-name-cell.general-move-guide .general-name-input{background:#dbeaf8!important}
+  #generalPage>.stage .general-name-cell.general-insert-guide,#generalPage>.stage .general-name-cell.general-insert-guide .general-name-wrap,#generalPage>.stage .general-name-cell.general-insert-guide .general-name-input{background:#fff0cf!important}
+}
+@media(prefers-reduced-motion:reduce){.toolbar .action-btn,.settings-page .action-btn,.a4-preview-header .action-btn,.a5-combo-header .action-btn{transition:none!important}}
 </style>
 </head>
 <body data-page="main">
@@ -1162,7 +1213,12 @@ function scheduleSave(){
   firstSave=false;
   if(saveTimer) clearTimeout(saveTimer);
   setSaveState("saving");
-  saveTimer=setTimeout(()=>{try{localStorage.setItem("kikaiboku-schedule-v1",JSON.stringify(schedule)); setSaveState("saved");}catch(e){setSaveState("error");}},800);
+  saveTimer=setTimeout(flushScheduleSave,800);
+}
+function flushScheduleSave(){
+  if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
+  try{localStorage.setItem("kikaiboku-schedule-v1",JSON.stringify(schedule));setSaveState("saved");}
+  catch(e){setSaveState("error");}
 }
 function syncBathDateFields(){
   for(const id of ["machineBathDate","generalBathDate"]){const input=document.getElementById(id);if(input&&document.activeElement!==input) input.value=schedule.bathDate||"";}
@@ -1173,7 +1229,8 @@ function refreshAutoBathDate(){
   if(schedule.bathDate===today) return false;
   schedule.bathDate=today;syncBathDateFields();scheduleSave();return true;
 }
-document.addEventListener("visibilitychange",()=>{if(!document.hidden) refreshAutoBathDate();});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(saveTimer) flushScheduleSave();}else refreshAutoBathDate();});
+window.addEventListener("pagehide",()=>{if(saveTimer) flushScheduleSave();});
 function setSaveState(v){saveState=v; const dot=document.getElementById("saveDot"); const txt=document.getElementById("saveText"); const map={saved:"保存できました",saving:"保存しています…",error:"保存できませんでした",offline:"保存はできません"}; txt.textContent=map[v]; dot.className="dot"+(v==="saving"?" busy":v==="saved"?"":v==="error"?" error":""); const dDot=document.getElementById("diaperSaveDot"); const dTxt=document.getElementById("diaperSaveText"); if(dDot&&dTxt){dTxt.textContent=map[v]; dDot.className="dot"+(v==="saving"?" busy":v==="saved"?"":v==="error"?" error":"");} const gDot=document.getElementById("generalSaveDot"); const gTxt=document.getElementById("generalSaveText"); if(gDot&&gTxt){gTxt.textContent=map[v]; gDot.className="dot"+(v==="saving"?" busy":v==="saved"?"":v==="error"?" error":"");} }
 function setSchedule(fn){schedule=fn(schedule); scheduleSave(); render();}
 function groupPosFor(group){const pos={}; group.rows.forEach((r,idx)=>{if(!r.name.trim()||!r.floor){pos[idx]="none";return} const prev=group.rows[idx-1],next=group.rows[idx+1]; const prevSame=!!prev&&!!prev.name.trim()&&prev.floor===r.floor; const nextSame=!!next&&!!next.name.trim()&&next.floor===r.floor; pos[idx]=!prevSame&&!nextSame?"single":!prevSame?"top":!nextSame?"end":"middle";}); return pos;}
@@ -1305,6 +1362,21 @@ function clearAll(){pushHistory("全部消す前の状態"); insertMode=null; pe
 function resetAll(){pushHistory("はじめに戻す前の状態"); insertMode=null; pending=null; insertHover=null; schedule=defaultSchedule(); firstSave=false; scheduleSave(); confirm=null; render();}
 function exportData(){try{const payload={app:"kikaiboku",version:1,savedAt:new Date().toISOString(),schedule:JSON.parse(JSON.stringify(schedule))}; const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="機械浴_曜日別利用者表_データ.json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); dataMessage="データを出しました";}catch(e){dataMessage="データを出せませんでした";} render();}
 function importDataFromText(text){try{const parsed=JSON.parse(text); const rawSched=parsed&&parsed.schedule?parsed.schedule:parsed; if(!rawSched||typeof rawSched!=="object"||!rawSched.groups) throw new Error("bad"); const next=normalize(rawSched); pushHistory("読み込み前の状態"); schedule=next; firstSave=false; scheduleSave(); dataMessage="データを読み込みました";}catch(e){dataMessage="読み込めませんでした。データを出したときのファイルを選んでください";} render();}
+// Excel は利用者IDを持たない。名前が一意に一致する人のIDを引き継ぎ、オムツ設定との対応を保つ。
+function preserveMachinePersonIds(oldRows,newRows){
+  const oldByName=new Map(),newCounts=new Map(),used=new Set();
+  for(const row of oldRows){const name=String(row.name||"").trim();if(name){const matches=oldByName.get(name)||[];matches.push(row);oldByName.set(name,matches);}}
+  for(const row of newRows){const name=String(row.name||"").trim();if(name)newCounts.set(name,(newCounts.get(name)||0)+1);}
+  return newRows.map((row,index)=>{
+    const name=String(row.name||"").trim();if(!name)return row;
+    const matches=oldByName.get(name)||[];
+    let old=matches.length===1&&newCounts.get(name)===1?matches[0]:null;
+    // 同姓同名は移動先を推測せず、同じ行に同じ名前が残った場合のみ引き継ぐ。
+    if(!old&&oldRows[index]&&String(oldRows[index].name||"").trim()===name)old=oldRows[index];
+    if(!old||used.has(old.id))return row;
+    used.add(old.id);return {...row,id:old.id};
+  });
+}
 
 function colLettersToNum(letters){let n=0; for(let i=0;i<letters.length;i++){n=n*26+(letters.charCodeAt(i)-64);} return n;}
 function cellRefToPos(ref){const m=/^([A-Z]+)(\d+)$/.exec(ref||""); if(!m) return null; return {col:colLettersToNum(m[1]), row:parseInt(m[2],10)};}
@@ -1885,7 +1957,8 @@ function applyImportPreview(){
     for(const key of GROUP_KEYS){
       const list=pendingImport.mech.result[key];
       if(list){
-        const rows=list.map(function(r){ return {id:uid(), name:r.name, floor:r.floor||""}; });
+        const importedRows=list.map(function(r){ return {id:uid(), name:r.name, floor:r.floor||""}; });
+        const rows=preserveMachinePersonIds(schedule.groups[key].rows,importedRows);
         while(rows.length<16) rows.push({id:uid(), name:"", floor:""});
         nextGroups[key]={rows};
         counts.push("機械浴 "+GROUP_META[key].title+" "+list.length+"人");
@@ -2794,13 +2867,13 @@ for(const id of ["machineBathDate","generalBathDate"]){
 }
 document.querySelectorAll(".bath-date-today").forEach(button=>{button.onclick=()=>{schedule.bathDateMode="auto";schedule.bathDate=currentJapaneseBathDate();syncBathDateFields();scheduleSave();};});
 document.getElementById("generalMoveBtn").onclick=toggleGeneralMove;
-  document.getElementById("generalPrintBtn").onclick=()=>{printA4Preview();};
+  document.getElementById("generalPrintBtn").onclick=()=>{openA4Preview();printA4Preview();};
 document.getElementById("generalExcelBtn").onclick=exportGeneralExcel;
 document.getElementById("generalAddPersonBtn").onclick=()=>generalStartInsert();
 document.getElementById("generalInsertCancelBtn").onclick=generalCancelInsert;
   (function(){const dt=document.getElementById("diaperDataNoteToggle"); const dp=document.getElementById("diaperDataNotePanel"); if(dt&&dp){dt.onclick=()=>{const open=dp.style.display!=="block"; dp.style.display=open?"block":"none"; dt.textContent=`つかいかた ${open?"▲":"▼"}`;};} const gt=document.getElementById("generalDataNoteToggle"); const gp=document.getElementById("generalDataNotePanel"); if(gt&&gp){gt.onclick=()=>{const open=gp.style.display!=="block"; gp.style.display=open?"block":"none"; gt.textContent=`つかいかた ${open?"▲":"▼"}`;};}})();
 document.querySelectorAll(".diaper-week-tab").forEach(b=>{b.onclick=()=>switchDiaperGroup(b.getAttribute("data-diaper-group"));});
-document.getElementById("diaperPrintBtn").onclick=()=>{printA4Preview();};
+document.getElementById("diaperPrintBtn").onclick=()=>{openA4Preview();printA4Preview();};
 
 function cloneForA5Combo(src){
   const clone=src.cloneNode(true); clone.removeAttribute("id");
@@ -2993,6 +3066,7 @@ function printA4Preview(){
     if(refreshAutoBathDate()){closeA4Preview();openA4Preview();}
     let srcContent=document.getElementById("a4PreviewContent");
     if(srcContent&&!srcContent.firstElementChild) openA4Preview();
+    srcContent=document.getElementById("a4PreviewContent");
     const clone=srcContent?.firstElementChild?.cloneNode(true);
     if(!clone) return;
     const area=document.getElementById("a4PreviewPrintArea"); if(!area) return; area.innerHTML=""; area.appendChild(clone);
@@ -3003,13 +3077,13 @@ function printA4Preview(){
   window.print();
 }
 function closeA4Preview(){const ov=document.getElementById("a4PreviewOverlay"); if(ov) ov.classList.remove("open"); const c=document.getElementById("a4PreviewContent"); if(c) c.innerHTML=""; try{const pp=document.querySelector(".a4-preview-paper"); if(pp) pp.style.zoom=""; const nn=document.getElementById("a4PreviewOverflowNote"); if(nn) nn.classList.remove("show"); window.__a4FitMode="fit";}catch(e){} try{document.body.style.overflow="";}catch(e){}}
-(function(){const b=document.getElementById("a4PreviewCloseBtn"); if(b) b.onclick=()=>{closeA4Preview();}; const pb=document.getElementById("a4PreviewPrintBtn"); if(pb) pb.onclick=()=>{printA4Preview();}; const fb=document.getElementById("a4PreviewFitBtn"); if(fb) fb.onclick=()=>{try{const paper=document.querySelector(".a4-preview-paper"); const scroll=document.querySelector(".a4-preview-scroll"); if(!paper||!scroll) return; if(window.__a4FitMode==="fit"){window.__a4FitMode="full"; paper.style.zoom=""; fb.textContent="全体表示";}else{window.__a4FitMode="fit"; const w=paper.offsetWidth; paper.style.zoom=""; const w2=paper.offsetWidth; const avail=scroll.clientWidth-24; if(w2>0&&avail>0){paper.style.zoom=String(Math.min(1,avail/w2));} fb.textContent="拡大表示";}}catch(e){}}; const ov=document.getElementById("a4PreviewOverlay"); if(ov) ov.onclick=(e)=>{if(e&&e.target&&e.target.id==="a4PreviewOverlay") closeA4Preview();}; document.addEventListener("keydown",(e)=>{if(e&&e.key==="Escape"){const o=document.getElementById("a4PreviewOverlay"); if(o&&o.classList.contains("open")) closeA4Preview(); const o5=document.getElementById("a5ComboOverlay"); if(o5&&o5.classList.contains("open")) closeA5Combo();}}); const mp=document.getElementById("mainPreviewBtn"); if(mp) mp.onclick=()=>{openA4Preview();}; const a5b=document.getElementById("a5ComboBtn"); if(a5b) a5b.onclick=()=>{openA5Combo();}; const a5c=document.getElementById("a5ComboCloseBtn"); if(a5c) a5c.onclick=()=>{closeA5Combo();}; const a5p=document.getElementById("a5ComboPrintBtn"); if(a5p) a5p.onclick=()=>{printA5Combo();}; const a5ov=document.getElementById("a5ComboOverlay"); if(a5ov) a5ov.onclick=(e)=>{if(e&&e.target&&e.target.id==="a5ComboOverlay") closeA5Combo();}; const mprint=document.getElementById("mainPrintBtn"); if(mprint) mprint.onclick=()=>{printA4Preview();}; const dp=document.getElementById("diaperPreviewBtn"); if(dp) dp.onclick=()=>{openA4Preview();}; const gp=document.getElementById("generalPreviewBtn"); if(gp) gp.onclick=()=>{openA4Preview();}; closeA4Preview();})();
+(function(){const b=document.getElementById("a4PreviewCloseBtn"); if(b) b.onclick=()=>{closeA4Preview();}; const pb=document.getElementById("a4PreviewPrintBtn"); if(pb) pb.onclick=()=>{printA4Preview();}; const fb=document.getElementById("a4PreviewFitBtn"); if(fb) fb.onclick=()=>{try{const paper=document.querySelector(".a4-preview-paper"); const scroll=document.querySelector(".a4-preview-scroll"); if(!paper||!scroll) return; if(window.__a4FitMode==="fit"){window.__a4FitMode="full"; paper.style.zoom=""; fb.textContent="全体表示";}else{window.__a4FitMode="fit"; const w=paper.offsetWidth; paper.style.zoom=""; const w2=paper.offsetWidth; const avail=scroll.clientWidth-24; if(w2>0&&avail>0){paper.style.zoom=String(Math.min(1,avail/w2));} fb.textContent="拡大表示";}}catch(e){}}; const ov=document.getElementById("a4PreviewOverlay"); if(ov) ov.onclick=(e)=>{if(e&&e.target&&e.target.id==="a4PreviewOverlay") closeA4Preview();}; document.addEventListener("keydown",(e)=>{if(e&&e.key==="Escape"){const o=document.getElementById("a4PreviewOverlay"); if(o&&o.classList.contains("open")) closeA4Preview(); const o5=document.getElementById("a5ComboOverlay"); if(o5&&o5.classList.contains("open")) closeA5Combo();}}); const mp=document.getElementById("mainPreviewBtn"); if(mp) mp.onclick=()=>{openA4Preview();}; const a5b=document.getElementById("a5ComboBtn"); if(a5b) a5b.onclick=()=>{openA5Combo();}; const a5c=document.getElementById("a5ComboCloseBtn"); if(a5c) a5c.onclick=()=>{closeA5Combo();}; const a5p=document.getElementById("a5ComboPrintBtn"); if(a5p) a5p.onclick=()=>{printA5Combo();}; const a5ov=document.getElementById("a5ComboOverlay"); if(a5ov) a5ov.onclick=(e)=>{if(e&&e.target&&e.target.id==="a5ComboOverlay") closeA5Combo();}; const mprint=document.getElementById("mainPrintBtn"); if(mprint) mprint.onclick=()=>{openA4Preview();printA4Preview();}; const dp=document.getElementById("diaperPreviewBtn"); if(dp) dp.onclick=()=>{openA4Preview();}; const gp=document.getElementById("generalPreviewBtn"); if(gp) gp.onclick=()=>{openA4Preview();}; closeA4Preview();})();
 
 window.addEventListener("beforeprint",()=>{try{if(document.body.dataset.printMode!=="a5combo") document.body.dataset.printPage=currentPage;}catch(e){}});
 window.addEventListener("afterprint",()=>{try{delete document.body.dataset.printPage;delete document.body.dataset.printMode; const st=document.getElementById("a5ComboPageStyle");if(st) st.textContent="";const pa=document.getElementById("a4PreviewPrintArea");if(pa) pa.innerHTML="";const st2=document.getElementById("a4PreviewPageStyle");if(st2) st2.textContent="";}catch(e){}});
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
 </script>
-<div class="version-label">v029</div>
+<div class="version-label">v031</div>
 </body>
 </html>
