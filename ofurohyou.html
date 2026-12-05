@@ -754,6 +754,10 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-weekday-box{paddi
   body[data-print-mode="a4preview"] #a4PreviewPrintArea .diaper-print-pages .diaper-sheet{width:285mm!important;min-height:0!important;height:auto!important;break-inside:avoid!important;page-break-inside:avoid!important}
   body[data-print-mode="a4preview"] #a4PreviewPrintArea .diaper-print-pages .diaper-sheet+.diaper-sheet{break-before:page!important;page-break-before:always!important}
 }
+/* オムツ表：プレビュー/印刷では1ページ（A4横・余白6mm）の中で見出しと表をまとめて上下の真ん中に置き、上下の空白を同じにする */
+.a4-preview-paper .diaper-print-pages .diaper-sheet,
+body[data-print-mode="a4preview"] #a4PreviewPrintArea .diaper-print-pages .diaper-sheet{display:flex!important;flex-direction:column!important;justify-content:center!important;height:197mm!important;min-height:0!important;padding:0!important;box-sizing:border-box!important}
+.a4-preview-paper .diaper-print-pages .diaper-sheet:last-child{margin-bottom:0!important;border-bottom:0!important}
 
 /* A4横の印刷とプレビューだけに適用。中央で折る構成は保持する。 */
 .a4-preview-paper .sheet .right-table .roster,
