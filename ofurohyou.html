@@ -668,6 +668,12 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .roster-head{
 .a4-preview-paper .sheet .roster-head-title,
 body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .roster-head-title{
   grid-column:2!important;width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important}
+/* 機械浴 曜日枠：プレビュー/印刷では一般浴と同じ大きさ（文字幅＋左右3em、高さは一般浴の行の高さ） */
+.a4-preview-paper .sheet .roster-head,
+body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .roster-head{height:auto!important}
+.a4-preview-paper .sheet .roster-head-title,
+body[data-print-mode="a4preview"] #a4PreviewPrintArea .sheet .roster-head-title{
+  width:max-content!important;max-width:100%!important;justify-self:center!important;padding:4px 3em!important;min-height:var(--weekday-h,var(--row-h))!important;white-space:nowrap!important}
 
 
 /* ===== v2026.12.04-13 修正：プレビュー下線切れ・一般浴ボタン縦表示 ===== */
@@ -1119,6 +1125,7 @@ function applyA4PrintLayout(clone,page){
     // 最後の名前より下の空欄は印刷用には不要。16人入れば16行を残す。
     const count=Math.max(1,...GROUP_KEYS.map(k=>schedule.groups[k].rows.reduce((last,row,i)=>row.name.trim()?i+1:last,0)));
     clone.style.setProperty("--row-h",machinePrintRowHeight(count,schedule.nameFontSize)+"px");
+    clone.style.setProperty("--weekday-h",generalPrintRowHeight(generalPrintRowCount(schedule),schedule.nameFontSize)+"px");
     clone.querySelectorAll(".roster .rows").forEach(rows=>{
       Array.from(rows.children).forEach((row,i)=>{if(i>=count) row.remove();});
     });
