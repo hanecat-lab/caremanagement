@@ -3474,7 +3474,9 @@ function buildFloorDef(prefix, from, to) {
     if (s.includes('4') || s.includes('9')) continue;
     const num = parseInt(s.slice(-2) || s);
     let beds, type;
-    if (num === 7) { beds = 1; type = '1人'; }
+    if (n === 306) { beds = 1; type = '1人'; }
+    else if (n === 307) { beds = 4; type = '4人'; }
+    else if (num === 7) { beds = 1; type = '1人'; }
     else if ((num >= 2 && num <= 6) || n === 316 || n === 301 || n === 212 || n === 213) { beds = 2; type = '2人'; }
     else { beds = 4; type = '4人'; }
     rooms.push({ room: String(n), beds, type });
