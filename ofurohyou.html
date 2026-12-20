@@ -3010,7 +3010,7 @@ function fitA5ComboHalf(id,minRows){
   const names=Array.from(sheet.querySelectorAll(".name-cell .a4-preview-text,.general-name-cell .a4-preview-text"));
   names.forEach(sp=>{sp.style.whiteSpace="nowrap";sp.style.overflow="hidden";});
   let fs=Math.floor(rowH*.64);
-  const setFs=v=>names.forEach(sp=>{sp.style.fontSize=v+"px";sp.style.lineHeight="1";});
+  const setFs=v=>names.forEach(sp=>{sp.style.fontSize=v+"px";sp.style.lineHeight="normal";});
   setFs(fs);
   while(fs>10&&names.some(sp=>sp.textContent.trim()&&sp.scrollWidth>sp.clientWidth+1)){fs--; setFs(fs);}
 }
