@@ -299,6 +299,7 @@
   .grid td.req-n::before, .grid td.req-d::before { position: absolute; top: 1px; left: 2px; font-size: 9px; font-weight: 700; line-height: 1; }
   .grid td.req-n::before { content: '夜×'; color: #6b3fb0; } .grid td.req-d::before { content: '日×'; color: #b5561c; }
   .grid td.req-n { box-shadow: inset 0 0 0 2px #cdb8ec; } .grid td.req-d { box-shadow: inset 0 0 0 2px #f1c7a6; }
+  .grid td.akebad { background: #ffc7ce !important; color: #9c0006; font-weight: 700; }
   .grid td.ngbad { background: #ffc7ce !important; color: #9c0006; font-weight: 700; }
   .lg-n { color: #6b3fb0; font-weight: 700; border: 1px solid #cdb8ec; padding: 0 3px; border-radius: 3px; }
   .lg-d { color: #b5561c; font-weight: 700; border: 1px solid #f1c7a6; padding: 0 3px; border-radius: 3px; }
@@ -1802,9 +1803,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         var rq = isNurse ? '' : reqOf(r, d);
         if (rq === 'F') cls += ' locked'; else if (rq === 'N') cls += ' req-n'; else if (rq === 'D') cls += ' req-d';
         if (!isNurse && violates(r, d, v)) cls += ' ngbad';
+        // 明けの「×」なのに前日が当ではない（1日目は前月末の記号が分かるときだけ）
+        var akeBad = !isNurse && v === '×' && j >= 1 && !isNight(seq[j - 1]) && (i > 0 || seq[j - 1] !== '');
+        if (akeBad) cls += ' akebad';
         if ((!opt.compact || opt.showRange) && inRange(r, d) && !(sel && sel.r === r && sel.d === d)) cls += ' insel';
         var td = el('td', { 'class': cls, text: v, 'data-r': String(r), 'data-d': String(d),
-          title: (rq ? '希望：' + REQ[rq].long + (violates(r, d, v) ? '（合っていません）' : '') + ' ' : '') + ((!isNurse && run > 0) ? run + '連勤目' : '') });
+          title: (rq ? '希望：' + REQ[rq].long + (violates(r, d, v) ? '（合っていません）' : '') + ' ' : '') + ((!isNurse && run > 0) ? run + '連勤目' : '') + (akeBad ? ' 前日が当ではありません' : '') });
         if (opt.onDown) {
           td.addEventListener('mousedown', function (e) { e.preventDefault(); blurField(); opt.onDown(r, d, e); });
           td.addEventListener('mouseenter', function () { if (opt.onEnter) opt.onEnter(r, d); });
