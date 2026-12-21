@@ -1460,25 +1460,27 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   function setHl(v) { hlSym = v; hlDay = 0; renderGrid(); if (fsOpen) renderFs(); }
   // マウスを乗せた列（日）だけ、選んだ記号のマスとその人の名前を光らせる
-  var hlDay = 0;
+  var hlDay = 0, hoverSym = '';  // hoverSym：記号を選んでいないとき、マウスを乗せたマスの記号
   function paintHl(box) {
     Array.prototype.forEach.call(box.querySelectorAll('.hl, .hlname'), function (x) { x.classList.remove('hl'); x.classList.remove('hlname'); });
-    if (!hlSym || !hlDay) { if (hlSym && box.id === 'gridwrap') $('hlCount').textContent = '日の列にマウスを乗せてください'; return; }
+    var sym = hlSym || hoverSym;
+    if (!sym || !hlDay) { if (hlSym && box.id === 'gridwrap') $('hlCount').textContent = '日の列にマウスを乗せてください'; return; }
     var n = 0;
     Array.prototype.forEach.call(box.querySelectorAll('td.cell[data-d="' + hlDay + '"]'), function (td) {
-      if (td.textContent !== hlSym) return;
+      if (td.textContent !== sym) return;
       n++; td.classList.add('hl');
       var nm = td.parentNode.querySelector('.nm'); if (nm) nm.classList.add('hlname');
     });
-    if (box.id === 'gridwrap') $('hlCount').textContent = hlDay + '日：' + n + '人';
+    if (hlSym && box.id === 'gridwrap') $('hlCount').textContent = hlDay + '日：' + n + '人';
   }
   ['gridwrap', 'fsBody'].forEach(function (id) {
     var box = $(id);
     box.addEventListener('mouseover', function (e) {
-      var td = e.target.closest && e.target.closest('td.cell'); if (!td || !hlSym) return;
-      var d = +td.getAttribute('data-d'); if (d !== hlDay) { hlDay = d; paintHl(box); }
+      var td = e.target.closest && e.target.closest('td.cell'); if (!td) return;
+      var d = +td.getAttribute('data-d'), hs = hlSym ? '' : td.textContent.trim();
+      if (d !== hlDay || hs !== hoverSym) { hlDay = d; hoverSym = hs; paintHl(box); }
     });
-    box.addEventListener('mouseleave', function () { if (hlDay) { hlDay = 0; paintHl(box); } });
+    box.addEventListener('mouseleave', function () { if (hlDay) { hlDay = 0; hoverSym = ''; paintHl(box); } });
   });
 
   // 1日ずつ見る：その日がまだ空いている次の人（最後まで行ったら上に戻る）
