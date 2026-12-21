@@ -301,6 +301,7 @@
   .grid td.req-n { box-shadow: inset 0 0 0 2px #cdb8ec; } .grid td.req-d { box-shadow: inset 0 0 0 2px #f1c7a6; }
   .grid td.hl { background: #ffe58a !important; box-shadow: inset 0 0 0 2px #e0a800; font-weight: 700; }
   .grid td.nm.hlname { background: #ffe58a !important; color: #3a2b00 !important; box-shadow: inset 0 0 0 2px #e0a800; }
+  .grid tbody tr:has(td.cell:hover) td.nm.hlname { background: var(--accent) !important; color: #fff !important; box-shadow: none; }   /* 選んでいる人の名前は緑のまま */
   .shortlist { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 13px; }
   .shortlist .sl-h { font-weight: 700; color: #b3261e; }
   .shortlist .okmsg { color: #2f6b5a; font-weight: 600; }
