@@ -106,6 +106,7 @@
   .grid td.prev.ren, .grid td.prev.ake { color: #9c0006; }
   .dayt .runinfo { font-size: 11px; color: var(--sub); display: block; }
   .grid td.low { background: #ffc7ce; color: #9c0006; font-weight: 700; }
+  .grid td small.half { display: block; font-size: 9px; line-height: 1; font-weight: 700; }
   .grid .sum { min-width: 46px; font-size: 12px; color: var(--sub); background: #fbfaf6; }
   .grid .sum.bad { background: #ffc7ce; color: #9c0006; font-weight: 700; }
   .grid thead th.sum { background: #efebe2; }
@@ -672,7 +673,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var checks = [];
     for (var cr = nurseRow + 1; cr <= nurseRow + 15; cr++) {
       var m = /^([23])階(日中|夜勤)の人数$/.exec(norm(main.get('B' + cr)));
-      if (m) { var mv = main.get(colName(noteCol) + cr); checks.push({ floor: m[1], group: m[2], label: m[1] + '階 ' + m[2], min: typeof mv === 'number' ? mv : null }); }
+      if (m) { var mv = main.get(colName(noteCol) + cr); checks.push({ floor: m[1], group: m[2], label: m[1] + '階 ' + m[2], min: typeof mv === 'number' ? mv : null, row: cr }); }
     }
     var usage = {};
     staff.forEach(function (s) { for (var c = DAY_FIRST; c <= DAY_LAST; c++) { var v = s.cells[c]; if (v !== '' && v != null) usage[v] = (usage[v] || 0) + 1; } });
@@ -785,6 +786,17 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       sym.set('E' + rr, sy && sy.min !== '' && sy.min != null && Number(sy.min) > 0 ? Number(sy.min) : '');
     }
     for (i = 0; i < NURSE_COUNT; i++) sym.set('F' + (NURSE_FIRST + i), d.nurses[i] || '');
+    // 日中の人数の式：AM・BM（午前）、PM・PM´（午後）の半日は0.5人で数える
+    (d.checks || []).forEach(function (ck) {
+      if (ck.group !== '日中' || !ck.row) return;
+      for (var c = DAY_FIRST; c <= DAY_LAST; c++) {
+        var cell = main.cells[colName(c) + ck.row], f = cell && kids(cell, 'f')[0];
+        if (!f) continue;
+        var t = f.textContent, mm = /記号設定!\$A\$(\d+):\$A\$(\d+)/.exec(t);
+        if (!mm || t.indexOf('ISNUMBER(MATCH(') >= 0 || !/^SUMPRODUCT\(.*="日中"\)\)$/.test(t)) continue;
+        f.textContent = t.slice(0, -1) + '*(1-0.5*ISNUMBER(MATCH(記号設定!$B$' + mm[1] + ':$B$' + mm[2] + ',{"AM","AM/有","BM","PM","PM´"},0))))';
+      }
+    });
     // Excelで開いたときに全部計算し直す
     var wb = model.wbDoc, calc = wb.getElementsByTagNameNS(NS, 'calcPr')[0];
     if (!calc) {
@@ -1293,7 +1305,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     batch.push({ r: r, d: d, v: old, nv: v }); cells[k] = v;
   }
   function recountShifts() { data.staff.forEach(function (s) { var n = 0; for (var c = DAY0; c < DAY0 + 31; c++) if (s.cells[c] !== '' && s.cells[c] != null) n++; s.shifts = n; }); }
-  function symInfo() { var m = {}; data.symbols.forEach(function (s) { m[s.sym] = { group: data.catGroup[s.cat] || '', floor: String(s.floor || '') }; }); return m; }
+  function symInfo() { var m = {}; data.symbols.forEach(function (s) { m[s.sym] = { group: data.catGroup[s.cat] || '', floor: String(s.floor || ''), half: AM_CAT[s.cat] ? 'am' : PM_CAT[s.cat] ? 'pm' : '' }; }); return m; }
+  // 日中の人数：半日（午前だけ・午後だけ）は0.5人。足りるかは午前・午後それぞれで見る
+  var AM_CAT = { 'AM': 1, 'AM/有': 1, 'BM': 1 }, PM_CAT = { 'PM': 1, 'PM´': 1 };
+  function dayCount(d, floor, si) {
+    var am = 0, pm = 0;
+    data.staff.forEach(function (s, i) { var x = si[getV(i, d)]; if (x && x.floor === floor && x.group === '日中') { if (x.half !== 'pm') am++; if (x.half !== 'am') pm++; } });
+    return { am: am, pm: pm, total: (am + pm) / 2 };
+  }
+  function dayShort(dc, min) { return min != null && (dc.am < min || dc.pm < min); }
+  function fmtN(n) { return n % 1 ? n.toFixed(1) : String(n); }
 
   // 1日ずつ見る：その日がまだ空いている次の人（最後まで行ったら上に戻る）
   function nextEmpty(r, d) {
@@ -1752,6 +1773,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (showTail) for (var k = 0; k < TN; k++) tr.appendChild(el('td', { 'class': 'prev' + (k === TN - 1 ? ' last' : '') }));
       for (var d = 1; d <= N; d++) {
         var n = 0;
+        if (!c.sym && c.group === '日中') {
+          var dc = dayCount(d, c.floor, si), bad0 = dayShort(dc, c.min), kids0 = [document.createTextNode(fmtN(dc.total))];
+          if (bad0 && dc.am !== dc.pm) kids0.push(el('small', { 'class': 'half', text: dc.am < c.min && dc.pm < c.min ? '' : dc.am < c.min ? '午前' : '午後' }));
+          tr.appendChild(el('td', { 'class': bad0 ? 'low' : '', title: '午前' + dc.am + '人・午後' + dc.pm + '人' }, kids0));
+          continue;
+        }
         if (c.sym) n = countSym(d, c.sym);
         else data.staff.forEach(function (s, i) { var v = getV(i, d), x = si[v]; if (x && x.floor === c.floor && x.group === c.group) n++; });
         var bad = c.min != null && (c.sym ? n !== c.min : n < c.min);
@@ -1948,6 +1975,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (symMins().some(function (m) { return countSym(d, m.sym) !== m.min; })) return true;
     return (data.checks || []).some(function (c) {
       if (c.min == null) return false;
+      if (c.group === '日中') return dayShort(dayCount(d, c.floor, si), c.min);
       var n = 0; data.staff.forEach(function (s, i) { var x = si[getV(i, d)]; if (x && x.floor === c.floor && x.group === c.group) n++; });
       return n < c.min;
     });
@@ -1987,8 +2015,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (!g && !must) return;
       var n = g ? g.list.length : 0, min = mins[key];
       var label = g ? g.c.label : (key.indexOf('day') === 0 ? key.slice(3) + '階 日中' : key.slice(5) + '階 夜勤');
-      var low = min != null && n < min;
-      var head = el('h3', {}, [el('span', { text: label }), el('span', { 'class': 'n', text: n + '人' + (min != null ? '／基準' + min : '') })]);
+      var low = min != null && n < min, ntext = n + '人';
+      if (/^day[23]$/.test(key)) {   // 日中は半日を0.5人で数え、午前・午後それぞれで足りるかを見る
+        var dc = dayCount(d, key.slice(3), si); low = dayShort(dc, min);
+        ntext = fmtN(dc.total) + '人' + (dc.am !== dc.pm ? '（午前' + dc.am + '・午後' + dc.pm + '）' : '');
+      }
+      var head = el('h3', {}, [el('span', { text: label }), el('span', { 'class': 'n', text: ntext + (min != null ? '／基準' + min : '') })]);
       var chips = el('div', { 'class': 'chips' });
       (g ? g.list : []).forEach(function (p) {
         var ch = el('span', { 'class': 'chip ' + g.c.kind + (sel.r === p.i ? ' on' : '') });
