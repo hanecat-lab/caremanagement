@@ -100,6 +100,7 @@
   .grid tfoot td, .grid tfoot .nm { background: #fbfaf6; font-size: 12px; height: 26px; }
   .grid tfoot tr:first-child td, .grid tfoot tr:first-child .nm { border-top: 2px solid #d9d2c3; }
   .grid tfoot tr.symrow .nm { padding-left: 16px; font-weight: 500; }
+  .grid tbody tr:has(td.cell:hover) .nm { background: var(--accent); color: #fff; }   /* マスにカーソルを合わせると、その人の名前の色が変わる */
   .grid th.prev, .grid td.prev { background: #ecebe7 !important; color: #8a857b; font-size: 11px; min-width: 30px; cursor: default; }
   .grid thead th.prev { background: #e2e0da !important; }
   .grid th.prev.last, .grid td.prev.last { border-right: 2px solid #b8b2a5; }
