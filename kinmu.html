@@ -2287,8 +2287,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (ake) curCell.appendChild(el('span', { 'class': 'warn o', text: '明け→すぐ夜勤' }));
       if (run >= 6 && !noRun(i)) curCell.appendChild(el('span', { 'class': 'warn', text: run + '連勤目' }));
       else if (run >= 1) curCell.appendChild(el('span', { 'class': 'runinfo', text: run + '連勤目' }));
+      // 前日の連勤日数（当日が未記入でも、何連勤の続きか分かるように）
+      var prevCell = el('td', {}, [pill(pv, 'pv')]), prun = pv === null ? 0 : runAt(i, d - 1);
+      if (prun >= 6 && !noRun(i)) prevCell.appendChild(el('span', { 'class': 'warn', text: prun + '連勤目' }));
+      else if (prun >= 1) prevCell.appendChild(el('span', { 'class': 'runinfo', text: prun + '連勤目' }));
       var tr = el('tr', { 'class': (sel.r === i ? 'on' : '') + (flashSet[i + '_' + d] ? ' flash' : '') }, [
-        el('td', { text: s.name || '（名前なし）' }), el('td', {}, [pill(pv, 'pv')]), curCell, el('td', {}, [pill(nv, 'pv')])
+        el('td', { text: s.name || '（名前なし）' }), prevCell, curCell, el('td', {}, [pill(nv, 'pv')])
       ]);
       tr.addEventListener('click', function () { sel = { r: i, d: d }; renderGrid(); });
       tb.appendChild(tr);
