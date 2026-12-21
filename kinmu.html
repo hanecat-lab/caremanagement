@@ -255,6 +255,8 @@
   .pop { position: absolute; z-index: 70; background: #fff; border: 1px solid #cfc8b8; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 10px; width: 360px; max-width: calc(100vw - 24px); }
   .pop .ph { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--sub); margin-bottom: 8px; gap: 8px; }
   .pop .ph b { color: var(--ink); }
+  .pop .ph .popclose { background: #d93a2b; border-color: #b52d20; color: #fff; font-weight: 700; font-size: 18px; box-shadow: 0 2px 0 #9e2519; }
+  .pop .ph .popclose:active { transform: translateY(2px); box-shadow: none; }
   .pop .keys { display: flex; flex-wrap: wrap; gap: 5px; }
   .pop .key { min-width: 48px; padding: 8px 6px; font-size: 15px; font-weight: 600; }
   .pop .key.now { outline: 2px solid var(--accent); }
@@ -1970,7 +1972,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
     var box = el('div', { 'class': 'pop' }, [
       el('div', { 'class': 'ph' }, [el('span', {}, [el('b', { text: who.replace(/[\s　]+/g, '') }), document.createTextNode('　' + data.month + '/' + d + '（' + wlabel(d) + '）')]),
-        el('button', { 'class': 'btn icon', text: '×', title: '閉じる', on: { click: closePop } })]),
+        el('button', { 'class': 'btn icon popclose', text: '×', title: '閉じる', on: { click: closePop } })]),
       keys
     ]);
     body.appendChild(box);
