@@ -1405,8 +1405,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function unAke(r, d, oldV, newV, batch, skip) {
     if (r === 'n' || !$('autoAke').checked || !isNight(oldV) || isNight(newV)) return false;
     var nd = d + 1; if (nd > daysIn() || (skip && skip[r + '_' + nd])) return false;
-    if (getV(r, nd) !== '×' || isLocked(r, nd)) return false;
-    setV(r, nd, '', batch); return true;   // 前日が当でなくなった「×」は空欄にする
+    if (getV(r, nd) !== '×') return false;
+    setV(r, nd, '', batch); return true;   // 前日が当でなくなった「×」は空欄にする（固定のマスも、固定は残して記号だけ消す）
   }
   function applySymbol(v) {
     if (!sel) return;
