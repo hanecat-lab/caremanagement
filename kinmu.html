@@ -428,7 +428,7 @@
       <div class="shiftbar">
         <span class="ym" id="shiftYm"></span>
         <span class="seg" id="viewSeg"><button data-v="grid" class="on">表で見る</button><button data-v="day">1日ずつ見る</button></span>
-        <label class="check" style="margin:0"><input type="checkbox" id="autoAke" checked><span>夜勤（当）を入れたら翌日に「×」、外したら「／」にする</span></label>
+        <label class="check" style="margin:0"><input type="checkbox" id="autoAke" checked><span>夜勤（当）を入れたら翌日に「×」、当でなくなったら翌日の「×」を空欄にする</span></label>
         <label class="btn" id="tailBtn" style="margin-left:auto" title="前の月の勤務表から、最後の7日分を読み込みます">前月の最後の7日を読み込む（連勤チェック用）<input id="tailFile" type="file" accept=".xlsx" class="hidden"></label>
         <button class="btn" id="undo">↶ 元に戻す</button>
         <button class="btn" id="holBtn" title="祝日・正月休みなどの日を設定します">祝日の設定</button>
@@ -1391,6 +1391,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var nv = getV(r, d + 1);
     if (nv === '×' || isLocked(r, d + 1)) return false;
     setV(r, d + 1, '×', batch);
+    if (isNight(nv)) unAke(r, d + 1, nv, '×', batch, tgt);   // 翌日の夜勤が「×」に変わったら、その次の日の「×」も空欄に
     return nv === '' ? true : { d: d + 1, old: nv };
   }
   function akeWarn(list) {
@@ -1400,11 +1401,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       : '注意：夜勤の翌日 ' + list.length + 'か所を明けの「×」に変えました（元の記号は上書き）', null, null, 5000);
     return true;
   }
+  // 夜勤（当）でなくなったら、翌日の「×」を空欄にする
   function unAke(r, d, oldV, newV, batch, skip) {
     if (r === 'n' || !$('autoAke').checked || !isNight(oldV) || isNight(newV)) return false;
     var nd = d + 1; if (nd > daysIn() || (skip && skip[r + '_' + nd])) return false;
     if (getV(r, nd) !== '×' || isLocked(r, nd)) return false;
-    setV(r, nd, '／', batch); return true;
+    setV(r, nd, '', batch); return true;   // 前日が当でなくなった「×」は空欄にする
   }
   function applySymbol(v) {
     if (!sel) return;
@@ -1429,7 +1431,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (v && viewMode === 'day') { if (sel.r !== 'n') { var nx = nextEmpty(sel.r, sel.d); if (nx != null) sel = { r: nx, d: sel.d }; } }
     else if (v) sel = { r: sel.r, d: Math.min(N, sel.d + step) };
     followSel = true; recountShifts(); renderGrid();
-    if (!akeWarn([akw]) && unaked) toast('夜勤を外したので、翌日の「×」を「／」にしました');
+    if (!akeWarn([akw]) && unaked) toast('夜勤を外したので、翌日の「×」を空欄にしました');
   }
 
   /* ---------- 希望休（固定） ---------- */
@@ -1506,7 +1508,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     recountShifts(); renderGrid();
     if (akeWarn(akw)) { /* 注意表示を優先 */ }
     else if (skip || ng) toast('変更しなかったマス：' + [skip ? '固定 ' + skip + 'か所' : '', ng ? '希望に合わない ' + ng + 'か所' : ''].filter(Boolean).join('・'));
-    else if (un) toast('夜勤を外したので、翌日の「×」' + un + 'か所を「／」にしました');
+    else if (un) toast('夜勤を外したので、翌日の「×」' + un + 'か所を空欄にしました');
   }
   function copyRange() {
     if (!sel) return;
@@ -2003,7 +2005,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var un2 = unAke(r, d, o2, v, batch);
     if (batch.length) { pushUndo(batch); markDirty(); }
     recountShifts(); closePop(); renderFs();
-    if (!akeWarn([akw2]) && un2) toast('夜勤を外したので、翌日の「×」を「／」にしました');
+    if (!akeWarn([akw2]) && un2) toast('夜勤を外したので、翌日の「×」を空欄にしました');
   }
   // 表を動かしたら小窓を閉じる（少しの揺れでは閉じない）
   $('fsBody').addEventListener('scroll', function () {
