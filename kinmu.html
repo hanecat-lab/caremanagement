@@ -255,6 +255,8 @@
   .pop { position: absolute; z-index: 70; background: #fff; border: 1px solid #cfc8b8; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 10px; width: 360px; max-width: calc(100vw - 24px); }
   .pop .ph { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--sub); margin-bottom: 8px; gap: 8px; }
   .pop .ph b { color: var(--ink); }
+  .pop .ph .popclose { background: #d93a2b; border-color: #b52d20; color: #fff; font-weight: 700; font-size: 18px; box-shadow: 0 2px 0 #9e2519; }
+  .pop .ph .popclose:active { transform: translateY(2px); box-shadow: none; }
   .pop .keys { display: flex; flex-wrap: wrap; gap: 5px; }
   .pop .key { min-width: 48px; padding: 8px 6px; font-size: 15px; font-weight: 600; }
   .pop .key.now { outline: 2px solid var(--accent); }
@@ -1941,6 +1943,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
   function closePop() { if (pop) { pop.el.remove(); if (pop.td) pop.td.classList.remove('editing'); pop = null; } }
   function openPop(r, d, td) {
+    if (pop && pop.r === r && pop.d === d) { closePop(); return; }   // 同じマスをもう一度押すと閉じる
     closePop();
     var body = $('fsBody'), cur = getV(r, d), W = '日月火水木金土';
     var who = r === 'n' ? '当直看護師' : (data.staff[r].name || '（名前なし）');
@@ -1970,7 +1973,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
     var box = el('div', { 'class': 'pop' }, [
       el('div', { 'class': 'ph' }, [el('span', {}, [el('b', { text: who.replace(/[\s　]+/g, '') }), document.createTextNode('　' + data.month + '/' + d + '（' + wlabel(d) + '）')]),
-        el('button', { 'class': 'btn icon', text: '×', title: '閉じる', on: { click: closePop } })]),
+        el('button', { 'class': 'btn icon popclose', text: '×', title: '閉じる', on: { click: closePop } })]),
       keys
     ]);
     body.appendChild(box);
@@ -1982,7 +1985,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     left = Math.max(body.scrollLeft + 8, Math.min(left, maxLeft));
     if (cr.bottom + box.offsetHeight + 8 > br.bottom) top = cr.top - br.top + body.scrollTop - box.offsetHeight - 4;
     box.style.left = left + 'px'; box.style.top = Math.max(body.scrollTop + 4, top) + 'px';
-    pop = { el: box, td: td };
+    pop = { el: box, td: td, r: r, d: d, sx: body.scrollLeft, sy: body.scrollTop };
   }
   // 全画面ではブラウザ標準の確認を出すと全画面が閉じてしまうため、画面の中に確認を出す
   async function setFromPop(r, d, v) {
@@ -2002,6 +2005,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     recountShifts(); closePop(); renderFs();
     if (!akeWarn([akw2]) && un2) toast('夜勤を外したので、翌日の「×」を「／」にしました');
   }
+  // 表を動かしたら小窓を閉じる（少しの揺れでは閉じない）
+  $('fsBody').addEventListener('scroll', function () {
+    var b = $('fsBody');
+    if (pop && (Math.abs(b.scrollLeft - pop.sx) > 12 || Math.abs(b.scrollTop - pop.sy) > 12)) closePop();
+  });
   $('fsBody').addEventListener('click', function (e) {
     if (pop && !pop.el.contains(e.target) && !(e.target.closest && e.target.closest('td.cell'))) closePop();
   });
