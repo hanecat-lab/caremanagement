@@ -1762,7 +1762,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var showTail = hasTail(), PD = prevMonthDays(), TN = data.tailN || 0;
     if (showTail) for (var k = 0; k < TN; k++) {
       var pd = PD - TN + 1 + k, pth = el('th', { 'class': 'prev' + (k === TN - 1 ? ' last' : ''), title: '前月 ' + pd + '日' });
-      pth.appendChild(document.createTextNode(String(pd))); pth.appendChild(el('small', { text: '前月' })); hr.appendChild(pth);
+      pth.appendChild(document.createTextNode(String(pd))); pth.appendChild(el('small', { text: (Number(data.year) && Number(data.month)) ? '日月火水木金土'[new Date(Number(data.year), Number(data.month) - 2, pd).getDay()] : '前月' })); hr.appendChild(pth);   // 前月分も曜日で表示
     }
     for (var d = 1; d <= N; d++) {
       var w = wday(d), th = el('th', { 'class': dayCls(d) + (sel && sel.d === d ? ' colsel' : '') + (opt.onDay ? ' dayhead' : ''), title: opt.onDay ? 'タップでこの日を「1日ずつ見る」で開く' : '' });
