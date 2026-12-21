@@ -1348,10 +1348,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   var undoStack = [];
   function daysIn() { var y = Number(data.year), m = Number(data.month); return (y && m) ? new Date(y, m, 0).getDate() : 31; }
   function wday(d) { return new Date(Number(data.year), Number(data.month) - 1, d).getDay(); }
-  // 祝日（正月休みなども）：日曜と同じ色で表示し、曜日の代わりに「祝」
+  // 祝日（正月休みなども）：日曜と同じ色で表示する（曜日の文字はそのまま）
   function isHol(d) { return (data.holidays || []).indexOf(d) >= 0; }
   function dayCls(d) { var w = wday(d); return (w === 0 || isHol(d)) ? 'sun' : w === 6 ? 'sat' : ''; }
-  function wlabel(d) { return isHol(d) ? '祝' : '日月火水木金土'[wday(d)]; }
+  function wlabel(d) { return '日月火水木金土'[wday(d)]; }
   function rowCells(r) { return r === 'n' ? data.nurseCells : data.staff[r].cells; }
   function getV(r, d) { var v = rowCells(r)[DAY0 + d - 1]; return v == null ? '' : String(v); }
   function setV(r, d, v, batch) {
