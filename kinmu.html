@@ -1478,6 +1478,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     box.addEventListener('mouseover', function (e) {
       var td = e.target.closest && e.target.closest('td.cell'); if (!td) return;
       var d = +td.getAttribute('data-d'), hs = hlSym ? '' : td.textContent.trim();
+      if (hs === '／' || hs === '×') hs = '';  // 休み・明けは人数が多いので光らせない
       if (d !== hlDay || hs !== hoverSym) { hlDay = d; hoverSym = hs; paintHl(box); }
     });
     box.addEventListener('mouseleave', function () { if (hlDay) { hlDay = 0; hoverSym = ''; paintHl(box); } });
