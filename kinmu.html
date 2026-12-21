@@ -299,6 +299,22 @@
   .grid td.req-n::before, .grid td.req-d::before { position: absolute; top: 1px; left: 2px; font-size: 9px; font-weight: 700; line-height: 1; }
   .grid td.req-n::before { content: '夜×'; color: #6b3fb0; } .grid td.req-d::before { content: '日×'; color: #b5561c; }
   .grid td.req-n { box-shadow: inset 0 0 0 2px #cdb8ec; } .grid td.req-d { box-shadow: inset 0 0 0 2px #f1c7a6; }
+  .grid td.hl { background: #ffe58a !important; box-shadow: inset 0 0 0 2px #e0a800; font-weight: 700; }
+  .shortlist { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 13px; }
+  .shortlist .sl-h { font-weight: 700; color: #b3261e; }
+  .shortlist .okmsg { color: #2f6b5a; font-weight: 600; }
+  .shortlist .sldet { width: 100%; }
+  .shortlist summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+  .shortlist .sl-days { color: #7a1d16; font-size: 12px; }
+  .shortlist .sl-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .shortlist .sday { border: 1px solid #f0b4b0; background: #fff1f0; color: #7a1d16; border-radius: 8px; padding: 3px 8px; font-size: 13px; cursor: pointer; }
+  .shortlist .sday b { margin-right: 2px; }
+  .hlpick { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
+  .hlpick select { width: auto; }
+  #hlCount { color: var(--sub); font-size: 12px; min-width: 2em; }
+  .cands { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #e3b9b5; }
+  .cands .ch { font-size: 12px; color: #7a1d16; font-weight: 700; margin-bottom: 4px; }
+  .chip.k-cand { background: #fff; border: 1px solid #7fb8a4 !important; color: #2f6b5a; }
   .grid td.akebad { background: #ffc7ce !important; color: #9c0006; font-weight: 700; }
   .grid td.ngbad { background: #ffc7ce !important; color: #9c0006; font-weight: 700; }
   .lg-n { color: #6b3fb0; font-weight: 700; border: 1px solid #cdb8ec; padding: 0 3px; border-radius: 3px; }
@@ -432,9 +448,11 @@
         <label class="check" style="margin:0"><input type="checkbox" id="autoAke" checked><span>夜勤（当）を入れたら翌日に「×」、当でなくなったら翌日の「×」を空欄にする</span></label>
         <label class="btn" id="tailBtn" style="margin-left:auto" title="前の月の勤務表から、最後の7日分を読み込みます">前月の最後の7日を読み込む（連勤チェック用）<input id="tailFile" type="file" accept=".xlsx" class="hidden"></label>
         <button class="btn" id="undo">↶ 元に戻す</button>
+ <label class="hlpick">記号を探す<select id="hlSym" title="選んだ記号のマスを黄色で強調します"></select><span id="hlCount"></span></label>
         <button class="btn" id="holBtn" title="祝日・正月休みなどの日を設定します">祝日の設定</button>
         <button class="btn primary" id="fsOpen">⛶ 全画面で見る</button>
       </div>
+      <div class="shortlist" id="shortList"></div>
       <div class="legend"><span class="li"><span class="lg lg-f">／</span>固定</span><span class="li"><span class="lg-n">夜×</span>夜勤NG</span><span class="li"><span class="lg-d">日×</span>日中NG</span><span class="li"><span class="lg" style="background:#ecebe7">前月</span>前月末（参考）</span><span class="li"><span class="lg" style="background:#f8cbad">　</span>明けの翌日に夜勤</span><span class="li"><span class="lg" style="background:#ffc7ce">　</span>基準外（6連勤目以降・人数や回数）</span></div>
       <details class="howto"><summary>？ 使い方</summary>
         <p class="note">マスを選んで、下の記号を押すと入ります（表では次の日へ、1日ずつ見るではその日がまだ空いている次の人へ進みます）。</p>
@@ -481,6 +499,7 @@
     <button class="btn fsrangebtn" id="fsRange" title="オンの間、始めのマスと終わりのマスを押すと範囲になります">▢ 範囲を選ぶ</button>
     <button class="btn hidden" id="fsCopy">コピー</button>
     <button class="btn hidden" id="fsPaste">貼り付け</button>
+    <label class="fszoom">記号を探す<select id="fsHl" title="選んだ記号のマスを黄色で強調します"></select></label>
     <label class="fszoom">拡大<select id="fsZoom" title="表の大きさ"><option value="100">100%</option><option value="120">120%</option><option value="150">150%</option><option value="200">200%</option><option value="250">250%</option></select></label>
     <button class="btn icon" id="fsHelp" title="使い方">？</button>
     <button class="btn primary" id="fsClose">通常表示に戻す</button>
@@ -728,7 +747,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         lastSaved: String(main.get(colName(SAVED_COL) + headRow) || ''),
         tailFirst: TAIL_FIRST, tailN: TAIL_N, lockCol: LOCK_COL, noRunCol: NORUN_COL, tailMonth: main.get(colName(TAIL_FIRST) + (headRow - 1)) === TAIL_LABEL ? String(main.get(colName(TAIL_FIRST + TAIL_N) + (headRow - 1))) : '',
         origYear: yCol ? main.get(colName(yCol) + yRow) : '', origMonth: mCol ? main.get(colName(mCol) + mRow) : '',
-        symCapacity: SYM_COUNT, nurseCapacity: NURSE_COUNT, holidays: holidays, kouBase: kouBase
+        symCapacity: SYM_COUNT, nurseCapacity: NURSE_COUNT, holidays: holidays, kouBase: kouBase, apCol: apCol || 0
       }
     };
   }
@@ -1373,6 +1392,73 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   function dayShort(dc, min) { return min != null && (dc.am < min || dc.pm < min); }
   function fmtN(n) { return n % 1 ? n.toFixed(1) : String(n); }
+  // その人の今月の公休数（Excelと同じ：個別の公休数があればそれ、なければ全員共通の公休数＝基本＋祝日）
+  function kouQuota(r) {
+    var ind = data.apCol ? data.staff[r].cells[data.apCol] : '';
+    if (ind !== '' && ind != null && !isNaN(Number(ind))) return Number(ind);
+    return typeof data.kouBase === 'number' ? data.kouBase + (data.holidays || []).length : null;
+  }
+  // その日に足りない所（例：「2階 日中 午後」「3階 夜勤」「２Ａ´」）
+  function shortOf(d, si) {
+    var out = [];
+    (data.checks || []).forEach(function (c) {
+      if (c.min == null) return;
+      if (c.group === '日中') {
+        var dc = dayCount(d, c.floor, si);
+        if (dc.am < c.min && dc.pm < c.min) out.push(c.label); else if (dc.am < c.min) out.push(c.label + ' 午前'); else if (dc.pm < c.min) out.push(c.label + ' 午後');
+      } else {
+        var n = 0; data.staff.forEach(function (s, i) { var x = si[getV(i, d)]; if (x && x.floor === c.floor && x.group === c.group) n++; });
+        if (n < c.min) out.push(c.label);
+      }
+    });
+    symMins().forEach(function (m) { var n = countSym(d, m.sym); if (n !== m.min) out.push(m.sym + (n < m.min ? '' : '（多い）')); });
+    return out;
+  }
+  function goDay(d) {
+    if (fsOpen) closeFs();
+    viewMode = 'day'; selEnd = null;
+    Array.prototype.forEach.call($('viewSeg').children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === 'day'); });
+    sel = { r: (sel && sel.r !== 'n') ? sel.r : 0, d: d }; renderGrid();
+    window.scrollTo(0, $('dayview').getBoundingClientRect().top + window.scrollY - 70);
+  }
+  // B：人数が足りない日の一覧（押すとその日の「1日ずつ見る」へ）
+  var shortOpen = false;
+  function renderShort() {
+    var box = $('shortList'), si = symInfo(), W = '日月火水木金土', items = [];
+    for (var d = 1; d <= daysIn(); d++) { var sh = shortOf(d, si); if (sh.length) items.push({ d: d, sh: sh }); }
+    box.innerHTML = '';
+    if (!items.length) { box.appendChild(el('span', { 'class': 'okmsg', text: '✓ 人数が足りない日はありません' })); return; }
+    // 多いときは日付だけ並べて折りたたむ（開いた状態は覚えておく）
+    var det = el('details', { 'class': 'sldet' }), sum = el('summary', {});
+    if (shortOpen || items.length <= 6) det.open = true;
+    det.addEventListener('toggle', function () { shortOpen = det.open; });
+    sum.appendChild(el('span', { 'class': 'sl-h', text: '人数が足りない日（' + items.length + '日）' }));
+    sum.appendChild(el('span', { 'class': 'sl-days', text: items.map(function (it) { return it.d; }).join('・') + '日' }));
+    det.appendChild(sum); var list = el('div', { 'class': 'sl-list' }); det.appendChild(list); box.appendChild(det);
+    items.forEach(function (it) {
+      list.appendChild(el('button', { 'class': 'sday', title: 'この日を「1日ずつ見る」で開く', on: { click: function () { goDay(it.d); } } },
+        [el('b', { text: it.d + '日（' + W[wday(it.d)] + '）' }), document.createTextNode(' ' + it.sh.join('・'))]));
+    });
+  }
+  // C：選んだ記号のマスを強調
+  var hlSym = '';
+  function renderHlOpts() {
+    var syms = data.symbols.map(function (s) { return s.sym; }).filter(Boolean);
+    if (hlSym && syms.indexOf(hlSym) < 0) hlSym = '';
+    ['hlSym', 'fsHl'].forEach(function (id) {
+      var sel0 = $(id); if (!sel0) return;
+      var want = [''].concat(syms).join('\u0001');
+      if (sel0.getAttribute('data-k') !== want) {
+        sel0.innerHTML = ''; sel0.appendChild(el('option', { value: '', text: 'なし' }));
+        syms.forEach(function (v) { sel0.appendChild(el('option', { value: v, text: v })); });
+        sel0.setAttribute('data-k', want);
+      }
+      sel0.value = hlSym;
+    });
+    var cnt = 0; if (hlSym) data.staff.forEach(function (s, i) { for (var d = 1; d <= daysIn(); d++) if (getV(i, d) === hlSym) cnt++; });
+    $('hlCount').textContent = hlSym ? cnt + 'か所' : '';
+  }
+  function setHl(v) { hlSym = v; renderGrid(); if (fsOpen) renderFs(); }
 
   // 1日ずつ見る：その日がまだ空いている次の人（最後まで行ったら上に戻る）
   function nextEmpty(r, d) {
@@ -1773,7 +1859,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (opt.onDay) (function (d) { th.addEventListener('click', function () { opt.onDay(d); }); })(d);
       hr.appendChild(th);
     }
-    ['夜勤', '公休', '明け翌日の夜勤', '最大連勤'].forEach(function (h) { hr.appendChild(el('th', { 'class': 'sum', text: h, title: h === '明け翌日の夜勤' ? '明けの翌日にまた夜勤が入った回数' : '' })); });
+    ['夜勤', '公休', '公休の残り', '明け翌日の夜勤', '最大連勤'].forEach(function (h) { hr.appendChild(el('th', { 'class': 'sum', text: h, title: h === '明け翌日の夜勤' ? '明けの翌日にまた夜勤が入った回数' : h === '公休の残り' ? '公休数（個別の公休数、なければ全員共通の公休数）から入れた公休を引いた数。0が正' : '' })); });
     thead.appendChild(hr); t.appendChild(thead);
     var tb = el('tbody');
     function makeRow(r, name, isNurse) {
@@ -1803,6 +1889,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         var rq = isNurse ? '' : reqOf(r, d);
         if (rq === 'F') cls += ' locked'; else if (rq === 'N') cls += ' req-n'; else if (rq === 'D') cls += ' req-d';
         if (!isNurse && violates(r, d, v)) cls += ' ngbad';
+        if (hlSym && v === hlSym) cls += ' hl';
         // 明けの「×」なのに前日が当ではない（1日目は前月末の記号が分かるときだけ）
         var akeBad = !isNurse && v === '×' && j >= 1 && !isNight(seq[j - 1]) && (i > 0 || seq[j - 1] !== '');
         if (akeBad) cls += ' akebad';
@@ -1815,10 +1902,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         } else td.addEventListener('click', function () { opt.onCell(r, d, td); });
         tr.appendChild(td);
       });
-      if (isNurse) { for (var k = 0; k < 4; k++) tr.appendChild(el('td', { 'class': 'sum' })); }
+      if (isNurse) { for (var k = 0; k < 5; k++) tr.appendChild(el('td', { 'class': 'sum' })); }
       else {
         tr.appendChild(el('td', { 'class': 'sum' + (lim.nightMax != null && nights > lim.nightMax ? ' bad' : ''), text: String(nights) }));
         tr.appendChild(el('td', { 'class': 'sum', text: String(kou), title: '公休（AM・PMなどは0.5日）' }));
+        var quota = kouQuota(r), left = quota == null ? null : quota - kou;
+        tr.appendChild(el('td', { 'class': 'sum' + (left != null && left !== 0 ? ' bad' : ''), text: left == null ? '' : fmtN(left), title: quota == null ? '' : '公休数 ' + quota + ' − 公休 ' + kou }));
         tr.appendChild(el('td', { 'class': 'sum' + (lim.akeMax != null && ake > lim.akeMax ? ' bad' : ''), text: String(ake) }));
         tr.appendChild(el('td', { 'class': 'sum' + (maxRun >= 6 && !noRun(r) ? ' bad' : ''), text: maxRun + '日' + (noRun(r) ? '*' : ''), title: noRun(r) ? 'この人は連勤チェックをしない設定です' : '月の中でいちばん長い連続勤務（前月末からの続きも含む）' }));
       }
@@ -1847,7 +1936,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         var bad = c.min != null && (c.sym ? n !== c.min : n < c.min);
         tr.appendChild(el('td', { 'class': bad ? 'low' : '', text: String(n) }));
       }
-      for (var k = 0; k < 4; k++) tr.appendChild(el('td', { 'class': 'sum' }));
+      for (var k = 0; k < 5; k++) tr.appendChild(el('td', { 'class': 'sum' }));
       tf.appendChild(tr);
     });
     t.appendChild(tf);
@@ -1861,6 +1950,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (sel && viewMode === 'day' && sel.r === 'n') sel = data.staff.length ? { r: data.staff.length - 1, d: sel.d } : null;
     $('gridwrap').classList.toggle('hidden', viewMode === 'day'); $('dayview').classList.toggle('hidden', viewMode !== 'day');
     { var yy = Number(data.year); $('shiftYm').textContent = (yy >= 2019 ? '令和' + (yy - 2018) + '年 ' : '') + data.month + '月'; }
+    renderShort(); renderHlOpts();
     if (viewMode === 'day') { renderDay(); return; }
     var N = daysIn(), si = symInfo(), lim = data.limits || {};
     var y = Number(data.year);
@@ -2049,6 +2139,33 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       return n < c.min;
     });
   }
+  // D：人数が足りないときに「この日に入れられる人」（その日が空欄・固定でない・希望NGでない・明けでない・6連勤にならない。夜勤は翌日も空いている人）
+  function candidates(d, night) {
+    var N = daysIn(), out = [];
+    data.staff.forEach(function (s, i) {
+      if (getV(i, d) !== '' || isLocked(i, d)) return;
+      var rq = reqOf(i, d); if ((night && rq === 'N') || (!night && rq === 'D')) return;
+      var tv = tailVals(i), prev = d > 1 ? getV(i, d - 1) : (tv.length ? tv[tv.length - 1] : '');
+      if (isNight(prev)) return;
+      if (night && d < N) { var nx = getV(i, d + 1); if ((nx !== '' && nx !== '×') || (isLocked(i, d + 1) && nx !== '×')) return; }
+      var seq = tv.concat((function () { var a = []; for (var k = 1; k <= N; k++) a.push(getV(i, k)); return a; })()), j = tv.length + d - 1, run = 1;
+      for (var b = j - 1; b >= 0 && isWork(seq[b]); b--) run++;
+      for (var f = j + 1; f < seq.length && isWork(seq[f]); f++) run++;
+      if (run >= 6 && !noRun(i)) return;
+      out.push({ i: i, name: s.name || '（名前なし）' });
+    });
+    return out;
+  }
+  function candBox(d, night) {
+    var list = candidates(d, night), chips = el('div', { 'class': 'chips' });
+    list.forEach(function (p) {
+      var ch = el('span', { 'class': 'chip k-cand' + (sel.r === p.i ? ' on' : ''), text: p.name.replace(/[\s　]+/g, '') });
+      ch.addEventListener('click', function () { sel = { r: p.i, d: d }; renderGrid(); });
+      chips.appendChild(ch);
+    });
+    if (!list.length) chips.appendChild(el('span', { 'class': 'note', text: 'いません' }));
+    return el('div', { 'class': 'cands' }, [el('div', { 'class': 'ch', text: '入れられる人（押すと選択）' }), chips]);
+  }
   function renderDay() {
     var box = $('dayview'), N = daysIn(), si = symInfo(), catOf = {};
     var oldList = box.querySelector('.daylist'), keepTop = oldList ? oldList.scrollTop : 0, winY = window.scrollY;
@@ -2098,7 +2215,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         ch.addEventListener('click', function () { sel = { r: p.i, d: d }; renderGrid(); });
         chips.appendChild(ch);
       });
-      gwrap.appendChild(el('div', { 'class': 'grp' + (low ? ' low' : '') + (n > 8 ? ' wide' : ''), 'data-key': key }, [head, chips]));
+      var kids2 = [head, chips];
+      if (low && /^(day|night)[23]$/.test(key)) kids2.push(candBox(d, key.indexOf('night') === 0));
+      gwrap.appendChild(el('div', { 'class': 'grp' + (low ? ' low' : '') + (n > 8 ? ' wide' : ''), 'data-key': key }, kids2));
     });
     var mins = symMins();
     if (mins.length) {
@@ -2293,6 +2412,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     document.addEventListener('keydown', esc, true);
   }
   $('holBtn').addEventListener('click', openHolidays);
+  $('hlSym').addEventListener('change', function (e) { setHl(e.target.value); });
+  $('fsHl').addEventListener('change', function (e) { setHl(e.target.value); });
   async function newMonth() {
     if (!model) return;
     var y = Number(data.year), m = Number(data.month);
