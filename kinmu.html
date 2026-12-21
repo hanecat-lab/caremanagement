@@ -106,6 +106,7 @@
   .grid td.prev.ren, .grid td.prev.ake { color: #9c0006; }
   .dayt .runinfo { font-size: 11px; color: var(--sub); display: block; }
   .grid td.low { background: #ffc7ce; color: #9c0006; font-weight: 700; }
+  .grid td small.half { display: block; font-size: 9px; line-height: 1; font-weight: 700; }
   .grid .sum { min-width: 46px; font-size: 12px; color: var(--sub); background: #fbfaf6; }
   .grid .sum.bad { background: #ffc7ce; color: #9c0006; font-weight: 700; }
   .grid thead th.sum { background: #efebe2; }
@@ -271,6 +272,12 @@
   .modal { position: fixed; inset: 0; z-index: 100; background: rgba(36,35,31,.45); display: flex; align-items: center; justify-content: center; padding: 16px; }
   .mbox { background: #fff; border-radius: 16px; padding: 20px; max-width: 520px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
   .mbox h3 { margin: 0 0 10px; font-size: 17px; }
+  .holcal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 0 0 12px; }
+  .holcal .wh { text-align: center; font-size: 12px; color: var(--sub); }
+  .holcal button { height: 40px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 15px; cursor: pointer; }
+  .holcal button.sun { color: #c0392b; } .holcal button.sat { color: #2d6cdf; }
+  .holcal button.on { background: #c0392b; border-color: #c0392b; color: #fff; font-weight: 700; }
+  .holsum { font-size: 14px; margin: 0 0 14px; font-weight: 600; }
   .mbox p { margin: 0 0 16px; white-space: pre-line; line-height: 1.7; font-size: 14px; color: #3b3a35; }
   .mbtns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
   .grid td.locked { color: #0047b3; font-weight: 700; background: #e3eeff; position: relative; }
@@ -421,6 +428,7 @@
         <label class="check" style="margin:0"><input type="checkbox" id="autoAke" checked><span>夜勤（当）を入れたら翌日に「×」、外したら「／」にする</span></label>
         <label class="btn" id="tailBtn" style="margin-left:auto" title="前の月の勤務表から、最後の7日分を読み込みます">前月の最後の7日を読み込む（連勤チェック用）<input id="tailFile" type="file" accept=".xlsx" class="hidden"></label>
         <button class="btn" id="undo">↶ 元に戻す</button>
+        <button class="btn" id="holBtn" title="祝日・正月休みなどの日を設定します">祝日の設定</button>
         <button class="btn primary" id="fsOpen">⛶ 全画面で見る</button>
       </div>
       <div class="legend"><span class="li"><span class="lg lg-f">／</span>固定</span><span class="li"><span class="lg-n">夜×</span>夜勤NG</span><span class="li"><span class="lg-d">日×</span>日中NG</span><span class="li"><span class="lg" style="background:#ecebe7">前月</span>前月末（参考）</span><span class="li"><span class="lg" style="background:#f8cbad">　</span>明けの翌日に夜勤</span><span class="li"><span class="lg" style="background:#ffc7ce">　</span>基準外（6連勤目以降・人数や回数）</span></div>
@@ -507,7 +515,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   var NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
   var NS_R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
   var MAIN_SHEET = '勤務表　介護士';
-  var SYMBOL_SHEET = '記号設定';
+  var SYMBOL_SHEET = '記号設定', KOU_SHEET = '公休計算シート';
+  var HOL_LABEL = '祝日（日付）';
   var SYM_FIRST = 4, SYM_COUNT = 40;      // 記号設定 A4:C43
   var NURSE_FIRST = 4, NURSE_COUNT = 20;  // 記号設定 F4:F23
   var CAT_FIRST = 4, CAT_LAST = 18;       // 記号設定 H4:H18（区分の一覧）
@@ -632,6 +641,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var mainPath = sheets[MAIN_SHEET] || sheets.__first, symPath = sheets[SYMBOL_SHEET];
     if (!symPath) throw new Error('「記号設定」シートが見つかりません。改良版の勤務表ファイルを選んでください。');
     var main = new Sheet(await xml(mainPath), sst), sym = new Sheet(await xml(symPath), sst);
+    var kouPath = sheets[KOU_SHEET], kou = kouPath ? new Sheet(await xml(kouPath), sst) : null;
 
     // --- 勤務表の構造を見つける ---
     var nurseRow = main.findInCol(2, '当直看護師', 1, 500);
@@ -646,6 +656,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       var c1 = main.findInRow(r, '年(西暦)', noteCol + 1, 80); if (c1) { yCol = c1 + 1; yRow = r; }
       var c2 = main.findInRow(r, '月', noteCol + 1, 80); if (c2) { mCol = c2 + 1; mRow = r; }
     }
+    // 祝日：年(西暦)の右に「祝日（日付）」と日付の一覧（例 1,2,3）。全員共通の公休数＝基本＋祝日の数
+    var holRef = yCol ? colName(yCol + 2) + yRow : null, holidays = [];
+    if (holRef) String(main.get(holRef)).split(/[,\s、]+/).forEach(function (x) { var n = parseInt(x, 10); if (n >= 1 && n <= 31 && holidays.indexOf(n) < 0) holidays.push(n); });
+    holidays.sort(function (a, b) { return a - b; });
+    var kouRef = null, kouBase = null;
+    if (kou) for (var kr = 1; kr <= 3 && !kouRef; kr++) { var kc = kou.findInRow(kr, '全員共通の公休数→', 1, 60) || kou.findInRow(kr, '全員共通の公休数', 1, 60); if (kc) kouRef = colName(kc + 1) + kr; }
+    if (kouRef && typeof kou.get(kouRef) === 'number') kouBase = kou.get(kouRef) - holidays.length;
     var moveCols = [];
     for (var c = DAY_FIRST; c <= noteCol; c++) moveCols.push(c);
     if (apCol) moveCols.push(apCol); if (aqCol) moveCols.push(aqCol);
@@ -672,7 +689,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var checks = [];
     for (var cr = nurseRow + 1; cr <= nurseRow + 15; cr++) {
       var m = /^([23])階(日中|夜勤)の人数$/.exec(norm(main.get('B' + cr)));
-      if (m) { var mv = main.get(colName(noteCol) + cr); checks.push({ floor: m[1], group: m[2], label: m[1] + '階 ' + m[2], min: typeof mv === 'number' ? mv : null }); }
+      if (m) { var mv = main.get(colName(noteCol) + cr); checks.push({ floor: m[1], group: m[2], label: m[1] + '階 ' + m[2], min: typeof mv === 'number' ? mv : null, row: cr }); }
     }
     var usage = {};
     staff.forEach(function (s) { for (var c = DAY_FIRST; c <= DAY_LAST; c++) { var v = s.cells[c]; if (v !== '' && v != null) usage[v] = (usage[v] || 0) + 1; } });
@@ -698,8 +715,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     for (r = NURSE_FIRST; r < NURSE_FIRST + NURSE_COUNT; r++) { var nv = sym.get('F' + r); if (nv !== '') nurses.push(String(nv)); }
 
     return {
-      zip: zip, wbDoc: wbDoc, main: main, sym: sym, mainPath: mainPath, symPath: symPath, deps: deps,
-      layout: { headRow: headRow, start: start, nurseRow: nurseRow, capacity: nurseRow - start, moveCols: moveCols, yRef: yCol ? colName(yCol) + yRow : null, mRef: mCol ? colName(mCol) + mRow : null },
+      zip: zip, wbDoc: wbDoc, main: main, sym: sym, mainPath: mainPath, symPath: symPath, kou: kou, kouPath: kouPath, deps: deps,
+      layout: { holRef: holRef, kouRef: kouRef, headRow: headRow, start: start, nurseRow: nurseRow, capacity: nurseRow - start, moveCols: moveCols, yRef: yCol ? colName(yCol) + yRow : null, mRef: mCol ? colName(mCol) + mRow : null },
       data: {
         year: yCol ? main.get(colName(yCol) + yRow) : '', month: mCol ? main.get(colName(mCol) + mRow) : '',
         staff: staff, capacity: nurseRow - start, symbols: symbols, categories: cats, nurses: nurses, usage: usage,
@@ -707,7 +724,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         lastSaved: String(main.get(colName(SAVED_COL) + headRow) || ''),
         tailFirst: TAIL_FIRST, tailN: TAIL_N, lockCol: LOCK_COL, noRunCol: NORUN_COL, tailMonth: main.get(colName(TAIL_FIRST) + (headRow - 1)) === TAIL_LABEL ? String(main.get(colName(TAIL_FIRST + TAIL_N) + (headRow - 1))) : '',
         origYear: yCol ? main.get(colName(yCol) + yRow) : '', origMonth: mCol ? main.get(colName(mCol) + mRow) : '',
-        symCapacity: SYM_COUNT, nurseCapacity: NURSE_COUNT
+        symCapacity: SYM_COUNT, nurseCapacity: NURSE_COUNT, holidays: holidays, kouBase: kouBase
       }
     };
   }
@@ -785,6 +802,50 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       sym.set('E' + rr, sy && sy.min !== '' && sy.min != null && Number(sy.min) > 0 ? Number(sy.min) : '');
     }
     for (i = 0; i < NURSE_COUNT; i++) sym.set('F' + (NURSE_FIRST + i), d.nurses[i] || '');
+    // 日中の人数の式：AM・BM（午前）、PM・PM´（午後）の半日は0.5人で数える
+    (d.checks || []).forEach(function (ck) {
+      if (ck.group !== '日中' || !ck.row) return;
+      for (var c = DAY_FIRST; c <= DAY_LAST; c++) {
+        var cell = main.cells[colName(c) + ck.row], f = cell && kids(cell, 'f')[0];
+        if (!f) continue;
+        var t = f.textContent, mm = /記号設定!\$A\$(\d+):\$A\$(\d+)/.exec(t);
+        if (!mm || t.indexOf('ISNUMBER(MATCH(') >= 0 || !/^SUMPRODUCT\(.*="日中"\)\)$/.test(t)) continue;
+        f.textContent = t.slice(0, -1) + '*(1-0.5*ISNUMBER(MATCH(記号設定!$B$' + mm[1] + ':$B$' + mm[2] + ',{"AM","AM/有","BM","PM","PM´"},0))))';
+      }
+    });
+    // 祝日：一覧を書き、全員共通の公休数＝基本＋祝日の数、曜日の欄の色、土日の休みの式に祝日を含める
+    var hols = (d.holidays || []).slice().sort(function (a, b) { return a - b; });
+    if (L.holRef) {
+      var hp = splitRef(L.holRef), holAbs = '$' + colName(hp.col) + '$' + hp.row;
+      if (hols.length || main.get(L.holRef) !== '') { main.set(colName(hp.col - 1) + hp.row, HOL_LABEL); main.set(L.holRef, hols.join(',')); }
+      if (model.kou && L.kouRef && typeof d.kouBase === 'number') model.kou.set(L.kouRef, d.kouBase + hols.length);
+      var dRow = L.headRow, D1 = colName(DAY_FIRST), D2 = colName(DAY_LAST);
+      var isHolF = function (dateRef) { return 'ISNUMBER(FIND(","&' + dateRef + '&",",","&' + holAbs + '&","))'; };
+      var wkOld = '(($' + D1 + '$' + (dRow + 1) + ':$' + D2 + '$' + (dRow + 1) + '="土")+($' + D1 + '$' + (dRow + 1) + ':$' + D2 + '$' + (dRow + 1) + '="日"))';
+      Object.keys(main.cells).forEach(function (ref) {
+        var f = kids(main.cells[ref], 'f')[0]; if (!f) return;
+        var t = f.textContent; if (t.indexOf(wkOld) < 0 || t.indexOf(holAbs) >= 0) return;
+        f.textContent = t.replace(wkOld, '((' + wkOld.slice(1, -1) + '+' + isHolF('$' + D1 + '$' + dRow + ':$' + D2 + '$' + dRow) + ')>0)');
+      });
+      // 曜日の欄（日付の下の行）を日曜と同じ色に
+      var doc = main.doc, cfs = doc.getElementsByTagNameNS(NS, 'conditionalFormatting'), sunDxf = null, maxPri = 0, lastCf = null, done = false;
+      Array.prototype.forEach.call(cfs, function (cf) {
+        lastCf = cf;
+        kids(cf, 'cfRule').forEach(function (rule) {
+          maxPri = Math.max(maxPri, +rule.getAttribute('priority') || 0);
+          var fx = kids(rule, 'formula')[0], ft = fx ? fx.textContent : '';
+          if (sunDxf == null && ft === D1 + '$' + (dRow + 1) + '="日"') sunDxf = rule.getAttribute('dxfId');
+          if (ft.indexOf(holAbs) >= 0) done = true;
+        });
+      });
+      if (!done && sunDxf != null && lastCf) {
+        var cf = doc.createElementNS(NS, 'conditionalFormatting'), rule = doc.createElementNS(NS, 'cfRule'), fm = doc.createElementNS(NS, 'formula');
+        cf.setAttribute('sqref', D1 + (dRow + 1) + ':' + D2 + (dRow + 1));
+        rule.setAttribute('type', 'expression'); rule.setAttribute('dxfId', sunDxf); rule.setAttribute('priority', String(maxPri + 1));
+        fm.appendChild(doc.createTextNode('AND(' + holAbs + '<>"",' + D1 + '$' + dRow + '<>"",' + isHolF(D1 + '$' + dRow) + ')'));
+        rule.appendChild(fm); cf.appendChild(rule); lastCf.parentNode.insertBefore(cf, lastCf.nextSibling);
+      }
+    }
     // Excelで開いたときに全部計算し直す
     var wb = model.wbDoc, calc = wb.getElementsByTagNameNS(NS, 'calcPr')[0];
     if (!calc) {
@@ -798,6 +859,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     function out(doc) { var x = S.serializeToString(doc); return x.indexOf('<?xml') === 0 ? x : head + x; }
     model.zip.file(model.mainPath, out(main.doc));
     model.zip.file(model.symPath, out(sym.doc));
+    if (model.kou && model.kouPath) model.zip.file(model.kouPath, out(model.kou.doc));
     model.zip.file('xl/workbook.xml', out(wb));
     return model.zip.generateAsync({ type: opt.type || 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   }
@@ -1285,6 +1347,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   var undoStack = [];
   function daysIn() { var y = Number(data.year), m = Number(data.month); return (y && m) ? new Date(y, m, 0).getDate() : 31; }
   function wday(d) { return new Date(Number(data.year), Number(data.month) - 1, d).getDay(); }
+  // 祝日（正月休みなども）：日曜と同じ色で表示し、曜日の代わりに「祝」
+  function isHol(d) { return (data.holidays || []).indexOf(d) >= 0; }
+  function dayCls(d) { var w = wday(d); return (w === 0 || isHol(d)) ? 'sun' : w === 6 ? 'sat' : ''; }
+  function wlabel(d) { return isHol(d) ? '祝' : '日月火水木金土'[wday(d)]; }
   function rowCells(r) { return r === 'n' ? data.nurseCells : data.staff[r].cells; }
   function getV(r, d) { var v = rowCells(r)[DAY0 + d - 1]; return v == null ? '' : String(v); }
   function setV(r, d, v, batch) {
@@ -1293,7 +1359,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     batch.push({ r: r, d: d, v: old, nv: v }); cells[k] = v;
   }
   function recountShifts() { data.staff.forEach(function (s) { var n = 0; for (var c = DAY0; c < DAY0 + 31; c++) if (s.cells[c] !== '' && s.cells[c] != null) n++; s.shifts = n; }); }
-  function symInfo() { var m = {}; data.symbols.forEach(function (s) { m[s.sym] = { group: data.catGroup[s.cat] || '', floor: String(s.floor || '') }; }); return m; }
+  function symInfo() { var m = {}; data.symbols.forEach(function (s) { m[s.sym] = { group: data.catGroup[s.cat] || '', floor: String(s.floor || ''), half: AM_CAT[s.cat] ? 'am' : PM_CAT[s.cat] ? 'pm' : '' }; }); return m; }
+  // 日中の人数：半日（午前だけ・午後だけ）は0.5人。足りるかは午前・午後それぞれで見る
+  var AM_CAT = { 'AM': 1, 'AM/有': 1, 'BM': 1 }, PM_CAT = { 'PM': 1, 'PM´': 1 };
+  function dayCount(d, floor, si) {
+    var am = 0, pm = 0;
+    data.staff.forEach(function (s, i) { var x = si[getV(i, d)]; if (x && x.floor === floor && x.group === '日中') { if (x.half !== 'pm') am++; if (x.half !== 'am') pm++; } });
+    return { am: am, pm: pm, total: (am + pm) / 2 };
+  }
+  function dayShort(dc, min) { return min != null && (dc.am < min || dc.pm < min); }
+  function fmtN(n) { return n % 1 ? n.toFixed(1) : String(n); }
 
   // 1日ずつ見る：その日がまだ空いている次の人（最後まで行ったら上に戻る）
   function nextEmpty(r, d) {
@@ -1687,8 +1762,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       pth.appendChild(document.createTextNode(String(pd))); pth.appendChild(el('small', { text: '前月' })); hr.appendChild(pth);
     }
     for (var d = 1; d <= N; d++) {
-      var w = wday(d), th = el('th', { 'class': (w === 0 ? 'sun' : w === 6 ? 'sat' : '') + (sel && sel.d === d ? ' colsel' : '') + (opt.onDay ? ' dayhead' : ''), title: opt.onDay ? 'タップでこの日を「1日ずつ見る」で開く' : '' });
-      th.appendChild(document.createTextNode(String(d))); th.appendChild(el('small', { text: '日月火水木金土'[w] }));
+      var w = wday(d), th = el('th', { 'class': dayCls(d) + (sel && sel.d === d ? ' colsel' : '') + (opt.onDay ? ' dayhead' : ''), title: opt.onDay ? 'タップでこの日を「1日ずつ見る」で開く' : '' });
+      th.appendChild(document.createTextNode(String(d))); th.appendChild(el('small', { text: wlabel(d) }));
       if (opt.onDay) (function (d) { th.addEventListener('click', function () { opt.onDay(d); }); })(d);
       hr.appendChild(th);
     }
@@ -1708,7 +1783,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       });
       if (showTail && !tv.length) for (var k = 0; k < TN; k++) tr.appendChild(el('td', { 'class': 'prev' + (k === TN - 1 ? ' last' : '') }));
       vals.forEach(function (v, i) {
-        var d = i + 1, w = wday(d), cls = 'cell' + (w === 0 ? ' sun' : w === 6 ? ' sat' : ''), j = off0 + i;
+        var d = i + 1, w = wday(d), cls = 'cell' + (dayCls(d) ? ' ' + dayCls(d) : ''), j = off0 + i;
         if (!isNurse) {
           run = isWork(v) ? run + 1 : 0; if (run > maxRun) maxRun = run;
           if (v.indexOf('当') >= 0) nights++;
@@ -1752,6 +1827,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (showTail) for (var k = 0; k < TN; k++) tr.appendChild(el('td', { 'class': 'prev' + (k === TN - 1 ? ' last' : '') }));
       for (var d = 1; d <= N; d++) {
         var n = 0;
+        if (!c.sym && c.group === '日中') {
+          var dc = dayCount(d, c.floor, si), bad0 = dayShort(dc, c.min), kids0 = [document.createTextNode(fmtN(dc.total))];
+          if (bad0 && dc.am !== dc.pm) kids0.push(el('small', { 'class': 'half', text: dc.am < c.min && dc.pm < c.min ? '' : dc.am < c.min ? '午前' : '午後' }));
+          tr.appendChild(el('td', { 'class': bad0 ? 'low' : '', title: '午前' + dc.am + '人・午後' + dc.pm + '人' }, kids0));
+          continue;
+        }
         if (c.sym) n = countSym(d, c.sym);
         else data.staff.forEach(function (s, i) { var v = getV(i, d), x = si[v]; if (x && x.floor === c.floor && x.group === c.group) n++; });
         var bad = c.min != null && (c.sym ? n !== c.min : n < c.min);
@@ -1887,7 +1968,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       }, cur0 || null);
     }
     var box = el('div', { 'class': 'pop' }, [
-      el('div', { 'class': 'ph' }, [el('span', {}, [el('b', { text: who.replace(/[\s　]+/g, '') }), document.createTextNode('　' + data.month + '/' + d + '（' + W[wday(d)] + '）')]),
+      el('div', { 'class': 'ph' }, [el('span', {}, [el('b', { text: who.replace(/[\s　]+/g, '') }), document.createTextNode('　' + data.month + '/' + d + '（' + wlabel(d) + '）')]),
         el('button', { 'class': 'btn icon', text: '×', title: '閉じる', on: { click: closePop } })]),
       keys
     ]);
@@ -1948,6 +2029,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (symMins().some(function (m) { return countSym(d, m.sym) !== m.min; })) return true;
     return (data.checks || []).some(function (c) {
       if (c.min == null) return false;
+      if (c.group === '日中') return dayShort(dayCount(d, c.floor, si), c.min);
       var n = 0; data.staff.forEach(function (s, i) { var x = si[getV(i, d)]; if (x && x.floor === c.floor && x.group === c.group) n++; });
       return n < c.min;
     });
@@ -1966,7 +2048,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var nextB = iconBtn('▶', '次の日', function () { sel = { r: sel.r, d: d + 1 }; renderGrid(); }, d >= N);
     var strip = el('div', { 'class': 'daystrip' });
     for (var k = 1; k <= N; k++) (function (k) {
-      var w = wday(k), c = el('div', { 'class': 'daychip' + (w === 0 ? ' sun' : w === 6 ? ' sat' : '') + (k === d ? ' on' : '') + (dayLow(k, si) ? ' bad' : ''), title: dayLow(k, si) ? '人数が基準より少ない日' : '' });
+      var w = wday(k), c = el('div', { 'class': 'daychip' + (dayCls(k) ? ' ' + dayCls(k) : '') + (k === d ? ' on' : '') + (dayLow(k, si) ? ' bad' : ''), title: dayLow(k, si) ? '人数が基準より少ない日' : '' });
       c.appendChild(document.createTextNode(String(k))); c.appendChild(el('small', { text: W[w] }));
       c.addEventListener('click', function () { sel = { r: sel.r, d: k }; renderGrid(); });
       strip.appendChild(c);
@@ -1987,8 +2069,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (!g && !must) return;
       var n = g ? g.list.length : 0, min = mins[key];
       var label = g ? g.c.label : (key.indexOf('day') === 0 ? key.slice(3) + '階 日中' : key.slice(5) + '階 夜勤');
-      var low = min != null && n < min;
-      var head = el('h3', {}, [el('span', { text: label }), el('span', { 'class': 'n', text: n + '人' + (min != null ? '／基準' + min : '') })]);
+      var low = min != null && n < min, ntext = n + '人';
+      if (/^day[23]$/.test(key)) {   // 日中は半日を0.5人で数え、午前・午後それぞれで足りるかを見る
+        var dc = dayCount(d, key.slice(3), si); low = dayShort(dc, min);
+        ntext = fmtN(dc.total) + '人' + (dc.am !== dc.pm ? '（午前' + dc.am + '・午後' + dc.pm + '）' : '');
+      }
+      var head = el('h3', {}, [el('span', { text: label }), el('span', { 'class': 'n', text: ntext + (min != null ? '／基準' + min : '') })]);
       var chips = el('div', { 'class': 'chips' });
       (g ? g.list : []).forEach(function (p) {
         var ch = el('span', { 'class': 'chip ' + g.c.kind + (sel.r === p.i ? ' on' : '') });
@@ -2024,9 +2110,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     box.appendChild(gwrap);
     // 全員の前日・当日・翌日
     var t = el('table', { 'class': 'dayt' });
-    var ph = d > 1 ? (d - 1) + '日（' + W[wday(d - 1)] + '）' : (hasTail() ? '前月' + prevMonthDays() + '日' : '前日');
-    var nh = d < N ? (d + 1) + '日（' + W[wday(d + 1)] + '）' : '翌日';
-    t.appendChild(el('thead', {}, [el('tr', {}, [el('th', { text: '名前' }), el('th', { text: ph }), el('th', { text: d + '日（' + W[wday(d)] + '）' }), el('th', { text: nh })])]));
+    var ph = d > 1 ? (d - 1) + '日（' + wlabel(d - 1) + '）' : (hasTail() ? '前月' + prevMonthDays() + '日' : '前日');
+    var nh = d < N ? (d + 1) + '日（' + wlabel(d + 1) + '）' : '翌日';
+    t.appendChild(el('thead', {}, [el('tr', {}, [el('th', { text: '名前' }), el('th', { text: ph }), el('th', { text: d + '日（' + wlabel(d) + '）' }), el('th', { text: nh })])]));
     var tb = el('tbody');
     data.staff.forEach(function (s, i) {
       var tvi = tailVals(i), pv = d > 1 ? getV(i, d - 1) : (tvi.length && tvi.some(function (x) { return x !== ''; }) ? tvi[tvi.length - 1] : null), cv = getV(i, d), nv = d < N ? getV(i, d + 1) : null;
@@ -2159,6 +2245,39 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       var primary = row.querySelector('.primary'); if (primary) primary.focus();
     });
   }
+  // 祝日・正月休みの設定（カレンダーで日付を押して切り替え）
+  function openHolidays() {
+    if (!model) return;
+    if (!data.holidays) data.holidays = [];
+    var ov = el('div', { 'class': 'modal' }), box = el('div', { 'class': 'mbox', role: 'dialog', 'aria-modal': 'true' });
+    var cal = el('div', { 'class': 'holcal' }), sum = el('div', { 'class': 'holsum' });
+    function close() { ov.remove(); document.removeEventListener('keydown', esc, true); }
+    function esc(e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } }
+    function draw() {
+      cal.innerHTML = '';
+      '日月火水木金土'.split('').forEach(function (w) { cal.appendChild(el('div', { 'class': 'wh', text: w })); });
+      for (var k = 0; k < wday(1); k++) cal.appendChild(el('div', {}));
+      for (var d = 1; d <= daysIn(); d++) (function (d) {
+        var w = wday(d);
+        cal.appendChild(el('button', { 'class': (w === 0 ? 'sun' : w === 6 ? 'sat' : '') + (isHol(d) ? ' on' : ''), text: String(d), on: { click: function () {
+          var i = data.holidays.indexOf(d); if (i >= 0) data.holidays.splice(i, 1); else data.holidays.push(d);
+          data.holidays.sort(function (a, b) { return a - b; });
+          markDirty(); draw(); renderGrid();
+        } } }));
+      })(d);
+      var n = data.holidays.length;
+      sum.textContent = typeof data.kouBase === 'number'
+        ? '全員共通の公休数：基本 ' + data.kouBase + '日 ＋ 祝日 ' + n + '日 ＝ ' + (data.kouBase + n) + '日'
+        : '祝日 ' + n + '日（このファイルには「全員共通の公休数」が見つからないため、公休数は変わりません）';
+    }
+    box.appendChild(el('h3', { text: '祝日・正月休みの設定（' + data.month + '月）' }));
+    box.appendChild(el('p', { text: '日付を押すと祝日になります（もう一度押すと外れます）。祝日は日曜と同じ色で表示し、1日ごとに全員共通の公休数が1日増えます。' }));
+    box.appendChild(cal); box.appendChild(sum);
+    box.appendChild(el('div', { 'class': 'mbtns' }, [el('button', { 'class': 'btn primary', text: '閉じる', on: { click: close } })]));
+    ov.appendChild(box); document.body.appendChild(ov); draw();
+    document.addEventListener('keydown', esc, true);
+  }
+  $('holBtn').addEventListener('click', openHolidays);
   async function newMonth() {
     if (!model) return;
     var y = Number(data.year), m = Number(data.month);
@@ -2199,7 +2318,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       });
       for (var c2 = DAY0; c2 < DAY0 + 31; c2++) data.nurseCells[c2] = '';
       data.tailMonth = y + '年' + m + '月';
-      data.year = ny; data.month = nm; data.origYear = ny; data.origMonth = nm;
+      data.year = ny; data.month = nm; data.origYear = ny; data.origMonth = nm; data.holidays = [];
       data.usage = {};
       fileName = '勤務表_' + ny + '年' + nm + '月.xlsx'; isNewUnsaved = true; showFileName(); hideStart();
       sel = { r: 0, d: 1 }; resetUndo(); markDirty(); setFixMode(false);
