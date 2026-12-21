@@ -2061,6 +2061,29 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   $('fsFixTag').addEventListener('click', function () { setFixMode(false); });
   $('fsZoom').addEventListener('change', function (e) { fsZoom = e.target.value; closePop(); renderFs(); });
 
+  // 診断表示（URLに ?diag=1 を付けたときだけ）：全画面でクリックが効かなくなる不具合の観測用
+  if (/[?&]diag=1/.test(location.search)) (function () {
+    var box = document.createElement('div'), log = [], cnt = { down: 0, up: 0, click: 0 };
+    box.style.cssText = 'position:fixed;right:6px;bottom:6px;z-index:9999;max-width:430px;background:rgba(0,0,0,.82);color:#fff;font:11px/1.45 monospace;padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre-wrap;';
+    function nm(x) { if (!x || !x.tagName) return String(x); return x.tagName.toLowerCase() + (x.id ? '#' + x.id : '') + (typeof x.className === 'string' && x.className ? '.' + x.className.trim().split(/\s+/).join('.') : ''); }
+    function rec(type, e) {
+      var top = document.elementFromPoint(e.clientX, e.clientY);
+      log.unshift(new Date().toTimeString().slice(0, 8) + ' ' + type + ' 対象=' + nm(e.target) + (top !== e.target ? ' 最前面=' + nm(top) : '') + (e.defaultPrevented ? ' (prevented)' : ''));
+      if (log.length > 6) log.pop();
+    }
+    window.addEventListener('pointerdown', function (e) { cnt.down++; rec('押す', e); }, true);
+    window.addEventListener('pointerup', function (e) { cnt.up++; }, true);
+    window.addEventListener('click', function (e) { cnt.click++; rec('クリック', e); }, true);
+    setInterval(function () {
+      var host = fsOpen ? $('fs') : document.body; if (box.parentNode !== host) host.appendChild(box);
+      var fe = document.fullscreenElement;
+      box.textContent = '【診断】押す' + cnt.down + ' 離す' + cnt.up + ' クリック' + cnt.click +
+        '\n全画面=' + fsOpen + ' ブラウザ全画面=' + (fe ? nm(fe) : 'なし') + ' 範囲=' + fsRange + ' 2回目待ち=' + fsPending + ' ドラッグ中=' + dragging +
+        '\nポップ=' + (pop ? 'あり' : 'なし') + ' 確認画面=' + document.querySelectorAll('.modal').length + ' シート=' + document.querySelectorAll('.sheetov').length +
+        ' ファイルドロップ表示=' + document.body.classList.contains('dragging') + ' 選択=' + (sel ? sel.r + '/' + sel.d : 'なし') +
+        '\nフォーカス=' + nm(document.activeElement) + '\n' + log.join('\n');
+    }, 300);
+  })();
   function closePop() { if (pop) { pop.el.remove(); if (pop.td) pop.td.classList.remove('editing'); pop = null; } }
   function openPop(r, d, td) {
     if (pop && pop.r === r && pop.d === d) { closePop(); return; }   // 同じマスをもう一度押すと閉じる
