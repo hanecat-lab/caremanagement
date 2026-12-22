@@ -889,12 +889,33 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       root.insertBefore(calc, ref);
     }
     calc.setAttribute('fullCalcOnLoad', '1');
+    // 名前の欄：長い名前でもマスからはみ出さないよう「縮小して全体を表示」にする（書式を複製して名前のマスだけに付ける）
+    var stF = model.zip.file('xl/styles.xml'), stDoc = stF ? new model.deps.DOMParser().parseFromString(await stF.async('string'), 'application/xml') : null;
+    var xfsEl = stDoc ? stDoc.getElementsByTagNameNS(NS, 'cellXfs')[0] : null, stChanged = false;
+    if (xfsEl) {
+      var xfs = kids(xfsEl, 'xf'), shrinkOf = {};
+      for (var ni = 0; ni < L.capacity; ni++) {
+        var nc = main.cells['B' + (L.start + ni)]; if (!nc) continue;
+        var si0 = +(nc.getAttribute('s') || 0), base = xfs[si0]; if (!base) continue;
+        var al0 = kids(base, 'alignment')[0];
+        if (al0 && al0.getAttribute('shrinkToFit') === '1' && al0.getAttribute('wrapText') !== '1') continue;   // もう付いている
+        if (shrinkOf[si0] == null) {
+          var nx = base.cloneNode(true), al = kids(nx, 'alignment')[0];
+          if (!al) { al = stDoc.createElementNS(NS, 'alignment'); var prot = kids(nx, 'protection')[0]; nx.insertBefore(al, prot || null); }
+          al.setAttribute('shrinkToFit', '1'); al.removeAttribute('wrapText'); nx.setAttribute('applyAlignment', '1');
+          xfsEl.appendChild(nx); xfs.push(nx); shrinkOf[si0] = xfs.length - 1; stChanged = true;
+        }
+        nc.setAttribute('s', String(shrinkOf[si0]));
+      }
+      if (stChanged) xfsEl.setAttribute('count', String(xfs.length));
+    }
     var S = new model.deps.XMLSerializer(), head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
     function out(doc) { var x = S.serializeToString(doc); return x.indexOf('<?xml') === 0 ? x : head + x; }
     model.zip.file(model.mainPath, out(main.doc));
     model.zip.file(model.symPath, out(sym.doc));
     if (model.kou && model.kouPath) model.zip.file(model.kouPath, out(model.kou.doc));
     model.zip.file('xl/workbook.xml', out(wb));
+    if (stChanged) model.zip.file('xl/styles.xml', out(stDoc));
     return model.zip.generateAsync({ type: opt.type || 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   }
 
