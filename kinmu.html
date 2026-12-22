@@ -852,23 +852,32 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         var t = f.textContent; if (t.indexOf(wkOld) < 0 || t.indexOf(holAbs) >= 0) return;
         f.textContent = t.replace(wkOld, '((' + wkOld.slice(1, -1) + '+' + isHolF('$' + D1 + '$' + dRow + ':$' + D2 + '$' + dRow) + ')>0)');
       });
-      // 曜日の欄（日付の下の行）を日曜と同じ色に
-      var doc = main.doc, cfs = doc.getElementsByTagNameNS(NS, 'conditionalFormatting'), sunDxf = null, maxPri = 0, lastCf = null, done = false;
-      Array.prototype.forEach.call(cfs, function (cf) {
-        lastCf = cf;
+      // 祝日の列を日曜と同じ色に（日曜の条件付き書式と同じ範囲・同じ書式で、祝日用の規則を足す）
+      var doc = main.doc, sunF = D1 + '$' + (dRow + 1) + '="日"', all = [], sunRules = [], lastCf = null;
+      Array.prototype.slice.call(doc.getElementsByTagNameNS(NS, 'conditionalFormatting')).forEach(function (cf) {
         kids(cf, 'cfRule').forEach(function (rule) {
-          maxPri = Math.max(maxPri, +rule.getAttribute('priority') || 0);
           var fx = kids(rule, 'formula')[0], ft = fx ? fx.textContent : '';
-          if (sunDxf == null && ft === D1 + '$' + (dRow + 1) + '="日"') sunDxf = rule.getAttribute('dxfId');
-          if (ft.indexOf(holAbs) >= 0) done = true;
+          if (ft.indexOf(holAbs) >= 0) { cf.removeChild(rule); return; }   // 以前に足した祝日の規則は作り直す
+          all.push(rule);
+          if (ft === sunF) sunRules.push({ sqref: cf.getAttribute('sqref'), dxf: rule.getAttribute('dxfId'), pri: +rule.getAttribute('priority') || 0 });
         });
+        if (!kids(cf, 'cfRule').length) cf.parentNode.removeChild(cf); else lastCf = cf;
       });
-      if (!done && sunDxf != null && lastCf) {
-        var cf = doc.createElementNS(NS, 'conditionalFormatting'), rule = doc.createElementNS(NS, 'cfRule'), fm = doc.createElementNS(NS, 'formula');
-        cf.setAttribute('sqref', D1 + (dRow + 1) + ':' + D2 + (dRow + 1));
-        rule.setAttribute('type', 'expression'); rule.setAttribute('dxfId', sunDxf); rule.setAttribute('priority', String(maxPri + 1));
-        fm.appendChild(doc.createTextNode('AND(' + holAbs + '<>"",' + D1 + '$' + dRow + '<>"",' + isHolF(D1 + '$' + dRow) + ')'));
-        rule.appendChild(fm); cf.appendChild(rule); lastCf.parentNode.insertBefore(cf, lastCf.nextSibling);
+      if (sunRules.length && lastCf) {
+        // 優先順位：日曜・土曜の規則より前（土曜と重なった祝日も日曜の色にする）。それ以外の規則の順番は変えない
+        all.sort(function (a, b) { return (+a.getAttribute('priority') || 0) - (+b.getAttribute('priority') || 0); });
+        var firstSun = Math.min.apply(null, sunRules.map(function (x) { return x.pri; }));
+        var holRules = sunRules.map(function (x) {
+          var cf = doc.createElementNS(NS, 'conditionalFormatting'), rule = doc.createElementNS(NS, 'cfRule'), fm = doc.createElementNS(NS, 'formula');
+          var tl = x.sqref.split(/[: ]/)[0], col = tl.replace(/[0-9]+$/, '');
+          cf.setAttribute('sqref', x.sqref);
+          rule.setAttribute('type', 'expression'); rule.setAttribute('dxfId', x.dxf);
+          fm.appendChild(doc.createTextNode('AND(' + holAbs + '<>"",' + col + '$' + dRow + '<>"",' + isHolF(col + '$' + dRow) + ')'));
+          rule.appendChild(fm); cf.appendChild(rule); lastCf.parentNode.insertBefore(cf, lastCf.nextSibling); lastCf = cf;
+          return rule;
+        });
+        var k0 = 0; while (k0 < all.length && (+all[k0].getAttribute('priority') || 0) < firstSun) k0++;
+        all.slice(0, k0).concat(holRules, all.slice(k0)).forEach(function (rule, n) { rule.setAttribute('priority', String(n + 1)); });
       }
     }
     // Excelで開いたときに全部計算し直す
