@@ -859,6 +859,8 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 /* 1行空ける・詰める: 名前を追加の下に小さいボタン2つ */
 .gap-row{margin-top:4px;gap:14px;flex-wrap:nowrap}.gap-row .gap-spacer,.gap-row .gap-pair{width:200px;flex:0 0 auto}.gap-pair{display:flex;gap:8px}.gap-pair .gap-btn{flex:1 1 0;min-width:0;padding:6px 4px;font-size:14px;font-weight:800;color:#15564f;border-color:#15564f}.gap-pair .gap-btn[aria-pressed="true"]{background:#F5B8D0;border-color:#96345D;color:#5a1f3a}.gap-pair .gap-btn:disabled{opacity:.5}
 @media(max-width:760px){.gap-row .gap-spacer,.gap-row .gap-pair{flex:1 1 0;width:auto}}
+.gap-row{align-items:stretch}.gap-row .gap-spacer{display:flex}.gap-row .undo-btn{flex:1 1 auto}.undo-btn{font-size:14px;font-weight:800}.undo-btn:disabled{opacity:.45;cursor:not-allowed}
+.person-change-dialog{border:0;border-radius:14px;padding:20px;width:min(380px,calc(100vw - 32px));box-sizing:border-box;color:var(--ink);box-shadow:0 16px 50px rgba(0,0,0,.35)}.person-change-dialog::backdrop{background:rgba(10,20,35,.55)}.person-change-dialog form{display:flex;flex-direction:column;gap:10px}.person-change-title{font-size:18px;font-weight:900}.person-change-name{font-size:17px;font-weight:800}.person-change-info{font-size:14px;color:var(--muted);margin-bottom:4px}.person-change-dialog .action-btn{width:100%;min-height:48px}
 .toolbar .machine-insert-banner{margin:12px 0 0}
 @media(max-width:760px){.main-row .action-tile{flex:1 1 0;width:auto;min-height:68px;font-size:17px!important}}
 @media(prefers-reduced-motion:reduce){.action-btn.action-tile{transition:none}}
@@ -983,17 +985,18 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 <button class="action-btn move-btn action-tile tile-move" id="moveBtn" type="button">⇄ 移動させる</button>
 <button class="action-btn action-tile tile-add" id="machineAddPersonBtn" type="button">＋ 名前を追加</button>
 </div>
-<div class="toolbar-row gap-row"><span class="gap-spacer" aria-hidden="true"></span><span class="gap-pair"><button class="action-btn gap-btn" id="machineGapOpenBtn" type="button">↓ 1行空ける</button><button class="action-btn gap-btn" id="machineGapCloseBtn" type="button">↑ 詰める</button></span></div>
+<div class="toolbar-row gap-row"><span class="gap-spacer"><button class="action-btn undo-btn" type="button" disabled>↶ 元に戻す</button></span><span class="gap-pair"><button class="action-btn gap-btn" id="machineGapOpenBtn" type="button">↓ 1行空ける</button><button class="action-btn gap-btn" id="machineGapCloseBtn" type="button">↑ 詰める</button></span></div>
 <div class="machine-insert-banner" id="machineGapBanner" hidden><div class="move-banner-main"><span class="move-banner-msg" id="machineGapMsg"></span><span class="move-banner-actions"><button class="insert-banner-btn cancel" id="machineGapCancelBtn" type="button">やめる</button></span></div><div class="move-banner-sub" id="machineGapSub"></div></div>
 <div class="machine-insert-banner" id="machineInsertBanner" hidden><div class="move-banner-main"><span class="move-banner-msg">追加する場所を選んでください</span><span class="move-banner-actions"><button class="insert-banner-btn cancel" id="machineInsertCancelBtn" type="button">やめる</button></span></div><div class="move-banner-sub">月・木／火・金／水・土の名前か空欄を押してください。選んだ行に追加します。そこにある名前と、それより下の名前は1行ずつ下へずれます</div></div>
 <div class="output-panel" role="group" aria-label="機械浴の出力"><span class="output-panel-label">出力</span>
 <button class="action-btn primary" id="mainPreviewBtn" type="button">印刷プレビュー</button>
 <button class="action-btn" id="mainPrintBtn" type="button">A4横で印刷</button>
+<button class="action-btn a5-combo-open" type="button">機械浴＋一般浴をA4縦に2枚印刷</button>
 <button class="action-btn excel-btn" id="excelBtn" type="button">機械浴をExcelで出す</button>
 <span class="export-note" id="exportMsg" role="status"></span>
 </div>
 <button class="help-toggle" id="helpToggle" style="margin-top:12px">つかいかた ▼</button>
-<div class="help-box" id="helpBox" style="display:none"><ol class="help-list"><li><strong>名前を入れる：</strong>上の「＋ 名前を追加」を押してください。追加したい行の名前か空欄を押してください。選んだ行が黄色い入力欄になり、そこにある名前と、それより下の名前は1行ずつ下へずれます。黄色い欄に名前を打って「追加する」をおしてください。Enterでも追加を完了できます。</li><li><strong>順番を変える：</strong>上の「⇄ 移動させる」か、行をつまんで動かしてください。</li><li><strong>名前を消す：</strong>消したい名前を全部消してください。空欄になります。</li><li><strong>移動させる：</strong>上の大きな「⇄ 移動させる」をおして、移動させる人を選んでください。次に移動先の行をおして、「→ 移動させる」をおしてください。同じ列では空いた枠は上へ詰まります。キャンセルすると元に戻ります。選び直すときは「選び直す」をおしてください。</li><li><strong>1行空ける・詰める：</strong>「＋ 名前を追加」の下の「↓ 1行空ける」をおして、名前か空欄をおしてください。その行の上に空欄が1行入り、下の名前は1行ずつ下へずれます。「↑ 詰める」をおして、名前と名前の間の空欄をおすと、その空欄がなくなり、下の名前は1行ずつ上へずれます。行の数は変わりません。一番下まで名前が入っているときは空けられません。やめるときは「やめる」をおしてください。</li><li><strong>データを出す・読み込む：</strong>「データ・履歴・設定」タブで「データを出す」をおすと、今の表がファイル（.json）で出ます。別の日や別の機械で「データを読み込む」をおして、そのファイルを選ぶと、表がそのときの状態に戻ります。</li><li><strong>エクセルから読み込む：</strong>「データ・履歴・設定」タブで「エクセルから読み込む（複数シート）」をおして、今あるエクセル（.xlsx）かCSVを選んでください。一般浴→機械浴→オムツ→オムツの順でも、名前で分かる場合でも、シートごとに分けます。オムツは表題の「月・木」「火・金」を優先して曜日を決めます。確認画面でチェックを外したものは入りません。機械浴とオムツは水・土も読み込みます。一般浴の水・土は対象外です。オムツの名前が少し違う場合や同名の人がいる場合は、確認画面で読み込み先を選びます。読み込む前に今の表は履歴に残るので、間違えても「履歴を見る」から戻せます。古い .xls のときは、エクセルで開いて「名前を付けて保存」で .xlsx か .csv にしてから選んでください。</li><li><strong>履歴：</strong>「データ・履歴・設定」タブで「今を履歴に残す」をおすと、今の表がこのアプリの中に残ります。「履歴を見る」で前の表に戻せます。全部消す・はじめに戻す・データを読み込む前にも、自動で履歴に残ります。</li><li><strong>フロア：</strong>名前の左の細い列をおすたびに、空欄 →「2階」→「3階」→ 空欄と変わります。同じフロアが続く所は名前のセルだけが1つの太い黒枠で囲まれます。まとまりの一番上の行に「2階」・「3階」が出ます。同じフロアの間に入れた新しい名前は、上の行と同じフロアになります。</li><li><strong>印刷：</strong>A4横1枚を中央で折って使います。左に月・木と火・金、右に水・土が入ります。印刷前にプレビューで確認してください。</li></ol><p class="help-note">紙にするときは、ブラウザの印刷でA4横・余白6mmにしてください。</p></div>
+<div class="help-box" id="helpBox" style="display:none"><ol class="help-list"><li><strong>名前を入れる：</strong>上の「＋ 名前を追加」を押してください。追加したい行の名前か空欄を押してください。選んだ行が黄色い入力欄になり、そこにある名前と、それより下の名前は1行ずつ下へずれます。黄色い欄に名前を打って「追加する」をおしてください。Enterでも追加を完了できます。</li><li><strong>順番を変える：</strong>上の「⇄ 移動させる」か、行をつまんで動かしてください。</li><li><strong>名前を消す：</strong>消したい名前を全部消してください。空欄になります。オムツ情報も一緒に消えます。</li><li><strong>元に戻す：</strong>「↶ 元に戻す」をおすと、直前の操作を1回ずつ戻せます（30回まで。画面を閉じると戻せなくなります）。</li><li><strong>移動させる：</strong>上の大きな「⇄ 移動させる」をおして、移動させる人を選んでください。次に移動先の行をおして、「→ 移動させる」をおしてください。同じ列では空いた枠は上へ詰まります。キャンセルすると元に戻ります。選び直すときは「選び直す」をおしてください。</li><li><strong>1行空ける・詰める：</strong>「＋ 名前を追加」の下の「↓ 1行空ける」をおして、名前か空欄をおしてください。その行の上に空欄が1行入り、下の名前は1行ずつ下へずれます。「↑ 詰める」をおして、名前と名前の間の空欄をおすと、その空欄がなくなり、下の名前は1行ずつ上へずれます。行の数は変わりません。一番下まで名前が入っているときは空けられません。やめるときは「やめる」をおしてください。</li><li><strong>データを出す・読み込む：</strong>「データ・履歴・設定」タブで「データを出す」をおすと、今の表がファイル（.json）で出ます。別の日や別の機械で「データを読み込む」をおして、そのファイルを選ぶと、表がそのときの状態に戻ります。</li><li><strong>エクセルから読み込む：</strong>「データ・履歴・設定」タブで「エクセルから読み込む（複数シート）」をおして、今あるエクセル（.xlsx）かCSVを選んでください。一般浴→機械浴→オムツ→オムツの順でも、名前で分かる場合でも、シートごとに分けます。オムツは表題の「月・木」「火・金」を優先して曜日を決めます。確認画面でチェックを外したものは入りません。機械浴とオムツは水・土も読み込みます。一般浴の水・土は対象外です。オムツの名前が少し違う場合や同名の人がいる場合は、確認画面で読み込み先を選びます。読み込む前に今の表は履歴に残るので、間違えても「履歴を見る」から戻せます。古い .xls のときは、エクセルで開いて「名前を付けて保存」で .xlsx か .csv にしてから選んでください。</li><li><strong>履歴：</strong>「データ・履歴・設定」タブで「今を履歴に残す」をおすと、今の表がこのアプリの中に残ります。「履歴を見る」で前の表に戻せます。全部消す・はじめに戻す・データを読み込む前にも、自動で履歴に残ります。</li><li><strong>フロア：</strong>名前の左の細い列をおすたびに、空欄 →「2階」→「3階」→ 空欄と変わります。同じフロアが続く所は名前のセルだけが1つの太い黒枠で囲まれます。まとまりの一番上の行に「2階」・「3階」が出ます。同じフロアの間に入れた新しい名前は、上の行と同じフロアになります。</li><li><strong>印刷：</strong>A4横1枚を中央で折って使います。左に月・木と火・金、右に水・土が入ります。印刷前にプレビューで確認してください。</li></ol><p class="help-note">紙にするときは、ブラウザの印刷でA4横・余白6mmにしてください。</p></div>
 <div class="move-banner" id="moveBanner" style="display:none"></div>
 
 <div class="error-note" id="loadNote" style="display:none">保存したものを読んでいます…</div>
@@ -1007,7 +1010,7 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 <div class="save-status"><span class="dot" id="diaperSaveDot"></span><span id="diaperSaveText"></span></div>
 </div>
 <div class="diaper-switcher">
-<div class="diaper-switcher-heading"><span>編集する曜日：<strong id="diaperActiveGroup">月・木</strong></span><button class="diaper-return-btn" id="diaperReturnToMainBtn" type="button">名前・順番を変える → 機械浴表へ</button></div>
+<div class="diaper-switcher-heading"><span>編集する曜日：<strong id="diaperActiveGroup">月・木</strong></span><button class="action-btn undo-btn" type="button" disabled>↶ 元に戻す</button><button class="diaper-return-btn" id="diaperReturnToMainBtn" type="button">名前・順番を変える → 機械浴表へ</button></div>
 <div class="diaper-week-tabs" role="group" aria-label="オムツ表の曜日">
 <button class="diaper-week-tab active" data-diaper-group="monThu" type="button">月・木</button>
 <button class="diaper-week-tab" data-diaper-group="tueFri" type="button">火・金</button>
@@ -1034,12 +1037,13 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 <div class="save-status"><span class="dot" id="generalSaveDot"></span><span id="generalSaveText"></span></div>
 </div>
 <div class="toolbar-row main-row"><button class="action-btn move-btn action-tile tile-move" id="generalMoveBtn" type="button">⇄ 移動させる</button><button class="action-btn action-tile tile-add" id="generalAddPersonBtn" type="button">＋ 名前を追加</button></div>
-<div class="toolbar-row gap-row"><span class="gap-spacer" aria-hidden="true"></span><span class="gap-pair"><button class="action-btn gap-btn" id="generalGapOpenBtn" type="button">↓ 1行空ける</button><button class="action-btn gap-btn" id="generalGapCloseBtn" type="button">↑ 詰める</button></span></div>
+<div class="toolbar-row gap-row"><span class="gap-spacer"><button class="action-btn undo-btn" type="button" disabled>↶ 元に戻す</button></span><span class="gap-pair"><button class="action-btn gap-btn" id="generalGapOpenBtn" type="button">↓ 1行空ける</button><button class="action-btn gap-btn" id="generalGapCloseBtn" type="button">↑ 詰める</button></span></div>
 <div class="machine-insert-banner" id="generalGapBanner" hidden><div class="move-banner-main"><span class="move-banner-msg" id="generalGapMsg"></span><span class="move-banner-actions"><button class="insert-banner-btn cancel" id="generalGapCancelBtn" type="button">やめる</button></span></div><div class="move-banner-sub" id="generalGapSub"></div></div>
 <div class="machine-insert-banner" id="generalInsertGuide" hidden><div class="move-banner-main"><span class="move-banner-msg">追加する場所を選んでください</span><span class="move-banner-actions"><button class="insert-banner-btn cancel" id="generalInsertCancelBtn" type="button">やめる</button></span></div><div class="move-banner-sub">月・木／火・金の名前か空欄を押してください。選んだ行に追加します。そこにある名前と、それより下の名前は1行ずつ下へずれます</div></div>
 <div class="output-panel" role="group" aria-label="一般浴の出力"><span class="output-panel-label">出力</span>
 <button class="action-btn primary" id="generalPreviewBtn" type="button">印刷プレビュー</button>
 <button class="action-btn" id="generalPrintBtn" type="button">A4横で印刷</button>
+<button class="action-btn a5-combo-open" type="button">機械浴＋一般浴をA4縦に2枚印刷</button>
 <button class="action-btn" id="generalExcelBtn" type="button">一般浴をExcelで出す</button>
 <span class="export-note" id="generalExportMsg" role="status"></span>
 </div>
@@ -1048,6 +1052,7 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 <ol class="help-list">
 <li><strong>名前を入れる：</strong>上の「＋ 名前を追加」を押し、入れたい位置の名前か空欄を選びます。選んだ行が黄色い入力欄になり、そこにある名前と、それより下の名前は1行ずつ下へずれます。黄色い欄へ名前を入力し、「追加する」かEnterで完了します。「キャンセル」で取り消せます。</li>
 <li><strong>名前を直す・消す：</strong>名前の欄を押して書き直します。名前を全部消すと空欄になります。</li>
+<li><strong>元に戻す：</strong>「↶ 元に戻す」を押すと、直前の操作を1回ずつ戻せます（30回まで。画面を閉じると戻せなくなります）。</li>
 <li><strong>移動させる：</strong>「⇄ 移動させる」→移動させる人→移動先の順に選び、「→ 移動させる」を押します。月・木と火・金の間や、左右の列をまたいで移せます。「やめる」で元に戻ります。</li>
 <li><strong>1行空ける・詰める：</strong>「＋ 名前を追加」の下の「↓ 1行空ける」を押し、名前か空欄を選ぶと、その行の上に空欄が1行入り、下の名前は1行ずつ下へずれます。「↑ 詰める」を押し、名前と名前の間の空欄を選ぶと、その空欄がなくなり、下の名前は1行ずつ上へずれます。左右の列は別々に動きます。行の数は変わりません。一番下まで名前が入っているときは空けられません。「やめる」で取り消せます。</li>
 <li><strong>フロア：</strong>名前の左の欄を押すと、空欄→2階→3階→空欄と変わります。同じフロアが続く名前は、まとめて太枠で囲まれます。</li>
@@ -1081,6 +1086,13 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 </div><div class="confirm-bar" id="confirmBar" style="display:none"></div></div>
 </div>
 
+<dialog class="person-change-dialog" id="personChangeDialog" aria-labelledby="personChangeTitle"><form method="dialog">
+<div class="person-change-title" id="personChangeTitle">別の人に変えましたか？</div>
+<div class="person-change-name" id="personChangeText"></div><div class="person-change-info" id="personChangeInfo"></div>
+<button class="action-btn primary" value="other">別の人（オムツ情報を消す）</button>
+<button class="action-btn" value="same">同じ人（名前の直しだけ）</button>
+<button class="action-btn" value="revert">やめる（元の名前に戻す）</button>
+</form></dialog>
 <div id="a4PreviewOverlay" class="a4-preview-overlay">
   <div class="a4-preview-panel">
     <div class="a4-preview-header">
@@ -1256,8 +1268,35 @@ let pendingBlurGuard=false, saveTimer=null, firstSave=true;
 const nameInputs={};
 function filledCount(){return GROUP_KEYS.reduce((n,k)=>n+schedule.groups[k].rows.filter(r=>r.name.trim()).length,0)}
 function filledCountFor(g,s){return s.groups[g].rows.filter(r=>r.name.trim()).length}
+// 元に戻す：名前・フロア・順番・オムツ情報だけを対象にする（日付と文字の大きさは含めない）。入力中・追加中は1回分にまとめる。
+const UNDO_MAX=30;
+let undoStack=[], undoTyping=false, undoHold=false;
+function undoKey(){const diapers=Object.fromEntries(Object.entries(schedule.diapers||{}).filter(([,d])=>d&&(d.size||d.pad||d.padFree)).sort(([a],[b])=>a<b?-1:1)); return JSON.stringify({groups:schedule.groups,general:schedule.general,diapers});}
+let undoBase=undoKey();
+function commitUndo(){
+  if(undoTyping||undoHold||pending||generalPending) return;
+  const cur=undoKey();
+  if(cur!==undoBase){undoStack.push(undoBase); if(undoStack.length>UNDO_MAX) undoStack.shift(); undoBase=cur;}
+  updateUndoButtons();
+}
+function undoBlocked(){return !!(insertMode||pending||moveState||gapMode||generalInsertMode||generalPending||generalMoveState||generalGapMode);}
+function updateUndoButtons(){const off=undoBlocked()||(!undoStack.length&&!undoTyping); document.querySelectorAll(".undo-btn").forEach(b=>{b.disabled=off;});}
+function undoLast(){
+  if(undoBlocked()) return;
+  undoTyping=false; commitUndo();
+  if(!undoStack.length) return;
+  const now=JSON.parse(undoBase), prevText=undoStack.pop(), prev=JSON.parse(prevText);
+  const parts=[["groups","機械浴"],["general","一般浴"],["diapers","オムツ"]].filter(([k])=>JSON.stringify(now[k])!==JSON.stringify(prev[k])).map(([,label])=>label);
+  undoBase=prevText; schedule={...schedule,...prev};
+  scheduleSave(); render(); showMoveNotice(`${parts.join("・")}の表を1つ前の状態に戻しました`);
+}
+document.addEventListener("input",e=>{if(e.target.matches?.(".name-cell input,.general-name-input,.diaper-input")){undoTyping=true; updateUndoButtons();}},true);
+document.addEventListener("change",()=>{undoTyping=false;},true);
+document.addEventListener("change",()=>commitUndo());
+document.addEventListener("focusout",()=>{if(undoTyping) setTimeout(()=>{undoTyping=false; commitUndo();},0);});
 function scheduleSave(){
   firstSave=false;
+  commitUndo();
   if(saveTimer) clearTimeout(saveTimer);
   setSaveState("saving");
   saveTimer=setTimeout(flushScheduleSave,800);
@@ -1311,7 +1350,7 @@ function requestCancelGeneralAddition(sheet){
   const row=generalGetColumnList(from,column)[index];
   if(confirmAdditionCancel(row?.name||"",from,sheet))generalCancelPending();
 }
-function cancelPending(){if(!pending) return; pendingBlurGuard=false; const {group,placeholderId}=pending; pending=null; setSchedule(s=>({...s,groups:{...s.groups,[group]:{...s.groups[group],rows:s.groups[group].rows.filter(r=>r.id!==placeholderId)}}})); render();}
+function cancelPending(){if(!pending) return; pendingBlurGuard=false; undoTyping=false; const {group,placeholderId}=pending; pending=null; setSchedule(s=>({...s,groups:{...s.groups,[group]:{...s.groups[group],rows:s.groups[group].rows.filter(r=>r.id!==placeholderId)}}})); render();}
 let additionNoticeTimer=null;
 function showAdditionNotice(name,group){
   const notice=document.getElementById("additionNotice");if(!notice)return;
@@ -1328,7 +1367,7 @@ function showMoveNotice(text){
   notice.hidden=false;
   additionNoticeTimer=setTimeout(()=>{notice.hidden=true;notice.textContent="";additionNoticeTimer=null;},3000);
 }
-function confirmPending(){if(!pending) return; const {group,placeholderId}=pending;const row=schedule.groups[group]?.rows.find(r=>r.id===placeholderId);if(!row?.name.trim()){nameInputs[placeholderId]?.focus();return;} pendingBlurGuard=false; pending=null; render();showAdditionNotice(row.name,group);}
+function confirmPending(){if(!pending) return; const {group,placeholderId}=pending;const row=schedule.groups[group]?.rows.find(r=>r.id===placeholderId);if(!row?.name.trim()){nameInputs[placeholderId]?.focus();return;} pendingBlurGuard=false; pending=null; undoTyping=false; commitUndo(); render();showAdditionNotice(row.name,group);}
 function confirmInsertAt(group,targetIndex){
   if(!insertMode||!GROUP_KEYS.includes(group))return;
   const rows=[...schedule.groups[group].rows];
@@ -1356,6 +1395,28 @@ function movePendingAt(group,targetIndex){
 }
 function removeRow(group,index){setSchedule(s=>{const rows=s.groups[group].rows.filter((_,i)=>i!==index); return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows:rows.length?rows:[{id:uid(),name:"",floor:""}]}}};});}
 function updateRow(group,index,field,value){setSchedule(s=>{const rows=s.groups[group].rows.map((r,i)=>i===index?{...r,[field]:value}:r); return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};});}
+// 名前を消した・別の人に書き換えた行に、前の人のオムツ情報を残さない。
+function hasDiaperInfo(id){const d=getDiaper(id); return !!(d.size||d.pad||d.padFree);}
+function changeMachineName(group,index,oldName,newName){
+  const row=schedule.groups[group].rows[index]; const tidy=v=>String(v||"").replace(/[\s　]/g,"");
+  const from=tidy(oldName), to=tidy(newName);
+  if(!row||from===to||!hasDiaperInfo(row.id)){updateRow(group,index,"name",newName); return;}
+  const id=row.id, kept={...schedule.diapers[id]}, ask=!!from&&!!to;
+  undoHold=ask;
+  setSchedule(s=>{const diapers={...s.diapers}; delete diapers[id]; const rows=s.groups[group].rows.map((r,i)=>i===index?{...r,name:newName}:r); return {...s,diapers,groups:{...s.groups,[group]:{...s.groups[group],rows}}};});
+  if(!ask){if(from) showMoveNotice(`${oldName.trim()}さんのオムツ情報も消しました。「元に戻す」で戻せます`); return;}
+  const dlg=document.getElementById("personChangeDialog");
+  document.getElementById("personChangeText").textContent=`${oldName.trim()} → ${newName.trim()}`;
+  document.getElementById("personChangeInfo").textContent=`${oldName.trim()}さんのオムツ情報：${[kept.size,kept.pad==="自由記入"?kept.padFree:kept.pad].filter(Boolean).join("・")||"自由記入"}`;
+  dlg.returnValue="";
+  dlg.onclose=()=>{
+    const v=dlg.returnValue;
+    if(v!=="other") setSchedule(s=>{const rows=s.groups[group].rows.map(r=>r.id===id&&v!=="same"?{...r,name:oldName}:r); return {...s,diapers:{...s.diapers,[id]:kept},groups:{...s.groups,[group]:{...s.groups[group],rows}}};});
+    undoHold=false; commitUndo();
+    showMoveNotice(v==="other"?`${newName.trim()}さんに変えました。前の人のオムツ情報は消しました`:v==="same"?"名前を直しました。オムツ情報はそのままです":"名前を元に戻しました");
+  };
+  dlg.showModal();
+}
 // move
 function cancelMove(){if(moveSnapshot && JSON.stringify(schedule)!==moveSnapshot){schedule=JSON.parse(moveSnapshot); firstSave=false; scheduleSave();} moveSnapshot=null; moveState=null; moveHover=null; moveFullError=null; render();}
 function toggleMove(){collapseActionHelp("main");if(moveState){cancelMove();return} if(insertMode||pending||gapMode) return; moveSnapshot=JSON.stringify(schedule); moveFullError=null; moveHover=null; moveState={phase:"selectPerson"}; render();}
@@ -2486,14 +2547,15 @@ function generalPickInsert(sheetKey,rowIndex,column){
   generalSetColumnList(sheetKey,column,list);
   setTimeout(()=>{const el=document.querySelector(`[data-general-pending="${sheetKey}-${column}-${rowIndex}"] input`); if(el) el.focus();},50);
 }
-function generalConfirmPending(){if(!generalPending)return;const {sheet,column,index}=generalPending;const row=generalGetColumnList(sheet,column)[index];if(!row?.name.trim()){document.querySelector(`[data-general-pending="${sheet}-${column}-${index}"] input`)?.focus();return;}generalPending=null; render();showAdditionNotice(row.name,sheet);}
+function generalConfirmPending(){if(!generalPending)return;const {sheet,column,index}=generalPending;const row=generalGetColumnList(sheet,column)[index];if(!row?.name.trim()){document.querySelector(`[data-general-pending="${sheet}-${column}-${index}"] input`)?.focus();return;}generalPending=null; undoTyping=false; commitUndo(); render();showAdditionNotice(row.name,sheet);}
 function generalCancelPending(){
   if(!generalPending) return;
   const {sheet,column,index}=generalPending;
   const list=generalGetColumnList(sheet,column);
   if(index>=0&&index<list.length) list.splice(index,1);
-  generalPending=null;
+  undoTyping=false; undoHold=true; generalPending=null;
   generalSetColumnList(sheet,column,list);
+  undoHold=false; undoBase=undoKey(); updateUndoButtons();
 }
 
 function setGeneralCell(groupKey,rowIndex,field,value){const g=schedule.general[groupKey]; if(!g||!g.rows[rowIndex]) return; const v=(field==="leftFloor"||field==="rightFloor")?normalizeGeneralFloor(value):value; g.rows[rowIndex]={...g.rows[rowIndex],[field]:v}; scheduleSave();}
@@ -2839,7 +2901,7 @@ function render(){
         if(e.key==="Escape"&&isPendingRow){e.preventDefault(); cancelPending();}
         else if(e.key==="Escape"&&isPlaceholder){e.preventDefault(); cancelInsert();}
       };
-      inp.onchange=e=>{if(e.target.readOnly)return;if(isPendingRow){row.name=e.target.value;scheduleSave();return;}updateRow(key,i,"name",e.target.value);};
+      const nameAtRender=row.name; inp.onchange=e=>{if(e.target.readOnly)return;if(isPendingRow){row.name=e.target.value;scheduleSave();return;}changeMachineName(key,i,nameAtRender,e.target.value);};
       // iOS: inputイベントでも即反映して太枠を更新
       inp.oninput=e=>{if(e.target.readOnly)return;row.name=e.target.value; schedule.groups[key].rows[i].name=e.target.value; scheduleSave(); const p2=groupPosFor(schedule.groups[key]); const rowsInGroup=schedule.groups[key].rows; for(let j=0;j<rowsInGroup.length;j++){ const rowEl2=rowsDiv.children[j]; if(!rowEl2) continue; const nc2=rowEl2.querySelector(".name-cell"); const fl2=rowEl2.querySelector(".floor-cell"); const pj=p2[j]||"none"; const after2=j>0&&p2[j-1]!=="none"&&(pj==="top"||pj==="single"); if(nc2) nc2.className=`cell name-cell ${pj!=="none"?`group-${pj}${after2?" group-after":""}`:""}`; try{rowEl2.classList.remove("group-single","group-top","group-middle","group-end","group-after"); if(pj!=="none"){rowEl2.classList.add("group-"+pj); if(after2) rowEl2.classList.add("group-after");}}catch(_){} if(fl2){ const rj=rowsInGroup[j]; const lab2=!rj.floor?"":(pj==="top"||pj==="single")?`${rj.floor}階`:""; fl2.textContent=lab2||"—"; fl2.classList.toggle("floor-cell--empty",!rj.floor); } } };
       nameCell.appendChild(inp);
@@ -2858,6 +2920,7 @@ function render(){
   if(focusId){setTimeout(()=>{const el=nameInputs[focusId]; if(el) el.focus(); focusId=null;},0);}
   renderDiaper();
   renderGeneral();
+  updateUndoButtons();
 }
 // toolbar events
 document.getElementById("font-size-all").onchange=e=>{setSchedule(s=>({...s,fontSize:Number(e.target.value)}));};
@@ -2880,6 +2943,8 @@ document.getElementById("importDataFile").onchange=(e)=>{const f=e.target.files&
 document.getElementById("saveHistoryBtn").onclick=()=>{pushHistory("手動で残した状態"); dataMessage="履歴に残しました"; render();};
 document.getElementById("historyToggleBtn").onclick=toggleHistory;
 document.getElementById("moveBtn").onclick=toggleMove;
+document.querySelectorAll(".undo-btn").forEach(b=>{b.onclick=undoLast;});
+document.querySelectorAll(".a5-combo-open").forEach(b=>{b.onclick=openA5Combo;});
 document.getElementById("machineAddPersonBtn").onclick=()=>startInsert();
 document.getElementById("machineInsertCancelBtn").onclick=cancelInsert;
 document.getElementById("machineGapOpenBtn").onclick=()=>startGap("open");
