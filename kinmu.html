@@ -252,6 +252,15 @@
   .fszoom select { padding: 4px 6px; }
   .grid th.dayhead { cursor: pointer; } .grid th.dayhead:hover { background: #cfe5dc !important; }
   .grid td.editing { outline: 2px solid var(--accent); outline-offset: -2px; background: #e4f1ec !important; }
+  /* 未保存のときは保存ボタンをオレンジに */
+  #save.needsave, #fsSave.needsave { background: #e07b00 !important; border-color: #c46a00 !important; color: #fff !important; }
+  /* 右クリックのメニュー */
+  .ctxmenu { position: fixed; z-index: 120; background: #fff; border: 1px solid #cfc8b8; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: 4px; min-width: 190px; -webkit-user-select: none; user-select: none; }
+  .ctxmenu .ch { font-size: 12px; color: var(--sub); padding: 4px 12px 6px; }
+  .ctxmenu button { display: block; width: 100%; text-align: left; padding: 7px 12px; border: 0; background: none; font: inherit; font-size: 14px; border-radius: 6px; cursor: pointer; color: inherit; }
+  .ctxmenu button:hover:not(:disabled) { background: #eef4f1; }
+  .ctxmenu button:disabled { color: #bbb; cursor: default; }
+  .ctxmenu hr { border: 0; border-top: 1px solid #eee7da; margin: 4px 0; }
   .pop { position: absolute; z-index: 70; background: #fff; border: 1px solid #cfc8b8; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 10px; width: 360px; max-width: calc(100vw - 24px); }
   .pop .ph { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--sub); margin-bottom: 8px; gap: 8px; }
   .pop .ph b { color: var(--ink); }
@@ -451,6 +460,7 @@
         <label class="btn" id="tailBtn" style="margin-left:auto" title="前の月の勤務表から、最後の7日分を読み込みます">前月の最後の7日を読み込む（連勤チェック用）<input id="tailFile" type="file" accept=".xlsx" class="hidden"></label>
         <button class="btn" id="undo">↶ 元に戻す</button>
  <label class="hlpick">記号を探す<select id="hlSym" title="マウスを乗せた日の、選んだ記号のマスと名前を黄色で光らせます"></select><span id="hlCount"></span></label>
+        <label class="hlpick">入れたら<select id="advDir" title="記号を入れたあと、次にどのマスへ進むか（固定のマスは飛ばします）"><option value="right">→ 右（次の日）</option><option value="down">↓ 下（次の人）</option><option value="none">進まない</option></select></label>
         <button class="btn" id="holBtn" title="祝日・正月休みなどの日を設定します">祝日の設定</button>
         <button class="btn primary" id="fsOpen">⛶ 全画面で見る</button>
       </div>
@@ -501,6 +511,7 @@
     <button class="btn fsrangebtn" id="fsRange" title="オンの間、始めのマスと終わりのマスを押すと範囲になります">▢ 範囲を選ぶ</button>
     <button class="btn hidden" id="fsCopy">コピー</button>
     <button class="btn hidden" id="fsPaste">貼り付け</button>
+    <label class="fszoom">入れたら<select id="fsAdv" title="記号を入れたあと、次にどのマスへ進むか（固定のマスは飛ばします）"><option value="right">→ 右</option><option value="down">↓ 下</option><option value="none">進まない</option></select></label>
     <label class="fszoom">記号を探す<select id="fsHl" title="マウスを乗せた日の、選んだ記号のマスと名前を黄色で光らせます"></select></label>
     <label class="fszoom">拡大<select id="fsZoom" title="表の大きさ"><option value="100">100%</option><option value="120">120%</option><option value="150">150%</option><option value="200">200%</option><option value="250">250%</option></select></label>
     <button class="btn icon" id="fsHelp" title="使い方">？</button>
@@ -984,7 +995,31 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return e;
   }
   function setStatus(msg, err) { var s = $('status'); s.textContent = msg; s.className = 'status' + (err ? ' err' : ''); }
-  function markDirty() { dirty = true; setStatus('未保存の変更があります'); $('status').classList.add('dirty'); scheduleBackup(); }
+  function markDirty() { dirty = true; updateSaveUI(); scheduleBackup(); }
+  // 未保存の表示：開いた（保存した）時点の勤務と比べて、変わったマスの数を出す。保存ボタンはオレンジにする
+  var baseCells = null;
+  function baseKey(s, i) { return KinmuCore.norm(s.name || '') || ('#' + i); }
+  function snapBase(dd) {
+    var m = {};
+    function row(cells) { var a = []; for (var d = 1; d <= 31; d++) { var v = cells[DAY0 + d - 1]; a.push(v == null ? '' : String(v)); } return a; }
+    dd.staff.forEach(function (s, i) { m[baseKey(s, i)] = row(s.cells); });
+    m['\u0000n'] = row(dd.nurseCells || {});
+    baseCells = m;
+  }
+  function unsavedCount() {
+    if (!baseCells || !data) return 0;
+    var n = 0, N = daysIn();
+    function cmp(r, b) { for (var d = 1; d <= N; d++) if (getV(r, d) !== (b ? b[d - 1] : '')) n++; }
+    data.staff.forEach(function (s, i) { cmp(i, baseCells[baseKey(s, i)]); });
+    if (data.nurseCells) cmp('n', baseCells['\u0000n']);
+    return n;
+  }
+  function updateSaveUI() {
+    var n = dirty ? unsavedCount() : 0;
+    ['save', 'fsSave'].forEach(function (id) { var b = $(id); if (b) b.classList.toggle('needsave', dirty); });
+    $('fsSave').textContent = dirty ? '保存（未保存' + (n ? ' ' + n + 'か所' : '') + '）' : '保存';
+    if (dirty) { setStatus('未保存の変更があります' + (n ? '（勤務 ' + n + 'か所）' : '')); $('status').classList.add('dirty'); }
+  }
   function move(arr, i, d) { var j = i + d; if (j < 0 || j >= arr.length) return; var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
   function iconBtn(label, title, fn, disabled, cls) {
     var b = el('button', { 'class': 'btn icon ' + (cls || ''), title: title, 'aria-label': title, text: label, on: { click: fn } });
@@ -1027,6 +1062,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     try {
       lastBuf = unb64(bk.buf);
       model = await KinmuCore.load(lastBuf, deps);
+      snapBase(model.data);   // 比べる基準は元のファイルの中身
       model.data = bk.data; data = model.data;
       fileName = bk.fileName; isNewUnsaved = !!bk.isNew; sel = { r: 0, d: 1 }; selEnd = null; resetUndo();
       $('pick').classList.add('hidden'); $('bkBanner').classList.add('hidden'); $('editor').classList.remove('hidden'); $('savebar').classList.remove('hidden');
@@ -1047,6 +1083,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       lastBuf = await file.arrayBuffer();
       model = await KinmuCore.load(lastBuf, deps); isNewUnsaved = false;
       data = model.data; fileName = file.name; dirty = false; sel = { r: 0, d: 1 }; resetUndo(); setFixMode(false); ymEditOpen(false);
+      snapBase(data); updateSaveUI();
       data.staff.forEach(function (s) { s.isNew = false; });
       $('pick').classList.add('hidden'); $('editor').classList.remove('hidden'); $('savebar').classList.remove('hidden');
       showFileName();
@@ -1550,6 +1587,17 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (getV(r, nd) !== '×') return false;
     setV(r, nd, '', batch); return true;   // 前日が当でなくなった「×」は空欄にする（固定のマスも、固定は残して記号だけ消す）
   }
+  // 記号を入れたあとに進む先（右＝次の日／下＝次の人／進まない）。固定のマスは飛ばす
+  var ADV = 'kinmu-adv-v1', advDir = 'right';
+  try { var av0 = localStorage.getItem(ADV); if (av0 === 'right' || av0 === 'down' || av0 === 'none') advDir = av0; } catch (e) {}
+  function setAdv(v) { advDir = v; $('advDir').value = v; $('fsAdv').value = v; try { localStorage.setItem(ADV, v); } catch (e) {} }
+  function skipCell(r, d) { return !fixMode && isLocked(r, d) && getV(r, d) !== ''; }
+  function advNext(r, d, step) {
+    var N = daysIn();
+    if (advDir === 'right') { var d2 = d + (step || 1); while (d2 <= N && skipCell(r, d2)) d2++; return d2 <= N ? { r: r, d: d2 } : null; }
+    if (advDir === 'down') { var rows = rowList(), i = rIdx(r) + 1; while (i < rows.length && skipCell(rows[i], d)) i++; return i < rows.length ? { r: rows[i], d: d } : null; }
+    return null;
+  }
   function applySymbol(v) {
     if (!sel) return;
     if (hasRange()) { fillRange(v); return; }
@@ -1571,7 +1619,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var step = (v && v.indexOf('当') >= 0 && $('autoAke').checked && sel.r !== 'n' && sel.d < N && getV(sel.r, sel.d + 1) === '×') ? 2 : 1;
     selEnd = null;
     if (v && viewMode === 'day') { if (sel.r !== 'n') { var nx = nextEmpty(sel.r, sel.d); if (nx != null) sel = { r: nx, d: sel.d }; } }
-    else if (v) sel = { r: sel.r, d: Math.min(N, sel.d + step) };
+    else if (v) { var nx1 = advNext(sel.r, sel.d, step); if (nx1) sel = nx1; }
     followSel = true; recountShifts(); renderGrid();
     if (!akeWarn([akw]) && unaked) toast('夜勤を外したので、翌日の「×」を空欄にしました');
   }
@@ -2012,6 +2060,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var wrap = $('gridwrap'), keepX = wrap.scrollLeft, keepY = wrap.scrollTop;
     var t = buildTable({
       onDown: function (r, d, e) {
+        if (e.button === 2) return;   // 右クリックはメニュー（選び方は contextmenu で決める）
         if (e.shiftKey && sel) selEnd = { r: r, d: d }; else { sel = { r: r, d: d }; selEnd = null; }
         dragging = true; renderGrid();
       },
@@ -2049,7 +2098,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     $('fsYm').textContent = (y >= 2019 ? '令和' + (y - 2018) + '年 ' : '') + data.month + '月';
     var savedSel = sel; if (!fsRange) sel = null;         // 全画面では選択の色を出さない（範囲を選ぶときだけ出す）
     var t = buildTable({ compact: true, showRange: fsRange, onCell: openPop,
-      onDown: fsRange ? function (r, d) {
+      onDown: fsRange ? function (r, d, e) {
+        if (e && e.button === 2) return;   // 右クリックはメニュー
         // 1回目に押したマスが始め、2回目が終わり（パソコンはドラッグでも選べる）
         if (fsPending && !(sel && sel.r === r && sel.d === d)) { selEnd = { r: r, d: d }; fsPending = false; }
         else { sel = { r: r, d: d }; selEnd = null; fsPending = true; }
@@ -2080,6 +2130,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && fsOpen) closeFs(); });
   $('fsOpen').addEventListener('click', openFs);
+  ['advDir', 'fsAdv'].forEach(function (id) { $(id).addEventListener('change', function (e) { setAdv(e.target.value); }); });
+  setAdv(advDir);
   $('fsClose').addEventListener('click', closeFs);
   $('fsHelp').addEventListener('click', function () { $('fsHint').classList.toggle('hidden'); });
   $('fsUndo').addEventListener('click', undo);
@@ -2151,13 +2203,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     ]);
     body.appendChild(box);
     td.classList.add('editing');
-    // セルのすぐ下（入らなければ上）に出す
-    var br = body.getBoundingClientRect(), cr = td.getBoundingClientRect();
-    var left = cr.left - br.left + body.scrollLeft - 20, top = cr.bottom - br.top + body.scrollTop + 4;
-    var maxLeft = body.scrollLeft + body.clientWidth - box.offsetWidth - 8;
-    left = Math.max(body.scrollLeft + 8, Math.min(left, maxLeft));
-    if (cr.bottom + box.offsetHeight + 8 > br.bottom) top = cr.top - br.top + body.scrollTop - box.offsetHeight - 4;
-    box.style.left = left + 'px'; box.style.top = Math.max(body.scrollTop + 4, top) + 'px';
+    // 編集中のマスの行と日付の列を隠さないように、斜め下（右→左→斜め上の順）に出す。どこにも入らなければ従来どおりマスの下か上
+    var br = body.getBoundingClientRect(), cr = td.getBoundingClientRect(), W2 = box.offsetWidth, H2 = box.offsetHeight;
+    var vx0 = body.scrollLeft + 4, vx1 = body.scrollLeft + body.clientWidth - 4, vy0 = body.scrollTop + 4, vy1 = body.scrollTop + body.clientHeight - 4;
+    var cL = cr.left - br.left + body.scrollLeft, cR = cr.right - br.left + body.scrollLeft, cT = cr.top - br.top + body.scrollTop, cB = cr.bottom - br.top + body.scrollTop;
+    var xs = [cR + 6, cL - 6 - W2], ys = [cB + 4, cT - 4 - H2], left = null, top = null;
+    ys.some(function (y) { return xs.some(function (x) {
+      if (x >= vx0 && x + W2 <= vx1 && y >= vy0 && y + H2 <= vy1) { left = x; top = y; return true; } return false; }); });
+    if (left == null) {
+      left = Math.max(vx0 + 4, Math.min(cL - 20, vx1 - W2 - 4)); top = cB + 4;
+      if (cr.bottom + H2 + 8 > br.bottom) top = cT - H2 - 4;
+      top = Math.max(vy0, top);
+    }
+    box.style.left = left + 'px'; box.style.top = top + 'px';
     pop = { el: box, td: td, r: r, d: d, sx: body.scrollLeft, sy: body.scrollTop };
   }
   // 全画面ではブラウザ標準の確認を出すと全画面が閉じてしまうため、画面の中に確認を出す
@@ -2176,7 +2234,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var un2 = unAke(r, d, o2, v, batch);
     if (batch.length) { pushUndo(batch); markDirty(); }
     recountShifts(); closePop(); renderFs();
-    if (!akeWarn([akw2]) && un2) toast('夜勤を外したので、翌日の「×」を空欄にしました');
+    var warned = akeWarn([akw2]);
+    if (!warned && un2) toast('夜勤を外したので、翌日の「×」を空欄にしました');
+    // 入れたら次のマスへ進んで、そのまま小窓を出す
+    if (v) {
+      var step = (v.indexOf('当') >= 0 && $('autoAke').checked && r !== 'n' && d < N && getV(r, d + 1) === '×') ? 2 : 1;
+      var nx = advNext(r, d, step), body = $('fsBody');
+      var ntd = nx && body.querySelector('td.cell[data-r="' + nx.r + '"][data-d="' + nx.d + '"]');
+      // 押したボタンのクリックが表まで届いて小窓を閉じないよう、一呼吸おいて出す
+      if (ntd) { keepIn(body, ntd, 40, 120); setTimeout(function () { if (fsOpen && ntd.isConnected && !pop) openPop(nx.r, nx.d, ntd); }, 0); }
+    }
   }
   // 表を動かしたら小窓を閉じる（少しの揺れでは閉じない）
   $('fsBody').addEventListener('scroll', function () {
@@ -2185,6 +2252,66 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   });
   $('fsBody').addEventListener('click', function (e) {
     if (pop && !pop.el.contains(e.target) && !(e.target.closest && e.target.closest('td.cell'))) closePop();
+  });
+
+  /* ---------- 右クリックのメニュー（パソコン） ---------- */
+  var ctx = null;
+  function closeCtx() {
+    if (!ctx) return;
+    ctx.el.remove(); document.removeEventListener('mousedown', ctx.out, true); document.removeEventListener('keydown', ctx.esc, true);
+    window.removeEventListener('scroll', ctx.close, true); window.removeEventListener('resize', ctx.close); ctx = null;
+  }
+  function openCtx(e, r, d) {
+    closeCtx(); closePop();
+    var single = fsOpen && !fsRange;   // 全画面（範囲を選ぶがオフ）は1マスだけ
+    if (single || !(hasRange() && inRange(r, d))) { sel = { r: r, d: d }; selEnd = null; if (!fsOpen) renderGrid(); else if (fsRange) { fsPending = false; renderFs(); } }
+    var cells = hasRange() && !single ? rangeCells() : [{ r: r, d: d }];
+    var staffCells = cells.filter(function (c) { return c.r !== 'n'; });
+    var allLocked = staffCells.length && staffCells.every(function (c) { return isLocked(c.r, c.d); });
+    var title = cells.length > 1 ? (function () { var bx = rangeBox(); return '範囲：' + (bx.r2 - bx.r1 + 1) + '人 × ' + (bx.d2 - bx.d1 + 1) + '日'; })()
+      : (r === 'n' ? '当直看護師' : (data.staff[r].name || '（名前なし）').replace(/[\s　]+/g, '')) + '　' + data.month + '/' + d + '（' + wlabel(d) + '）';
+    function reqAll(kind, msg) {
+      var b = []; staffCells.forEach(function (c) { setReq(c.r, c.d, kind, b); });
+      if (b.length) { pushUndo(b); markDirty(); }
+      rerender(); toast(b.length ? msg + '（' + b.length + 'マス）' : '変更はありませんでした');
+    }
+    var items = [
+      { t: 'コピー', f: function () { copyRange(); } },
+      { t: '貼り付け', dis: !clip, f: function () { pasteMatrix(clip); } },
+      { t: '消す', f: function () {
+        if (cells.length > 1) { fillRange(''); if (fsOpen) renderFs(); }
+        else if (fsOpen) setFromPop(r, d, ''); else applySymbol('');
+      } },
+      '-',
+      { t: allLocked ? '📌 固定を外す' : '📌 固定する', dis: !staffCells.length, f: function () { reqAll(allLocked ? '' : 'F', allLocked ? '固定を外しました' : '固定しました'); } },
+      { t: '🌙 夜勤NG', dis: !staffCells.length, f: function () { reqAll('N', '夜勤NGにしました'); } },
+      { t: '☀ 日中NG', dis: !staffCells.length, f: function () { reqAll('D', '日中NGにしました'); } },
+      { t: '希望を外す', dis: !staffCells.length, f: function () { reqAll('', '希望を外しました'); } }
+    ];
+    var box = el('div', { 'class': 'ctxmenu', role: 'menu' }, [el('div', { 'class': 'ch', text: title })]);
+    items.forEach(function (it) {
+      if (it === '-') { box.appendChild(el('hr')); return; }
+      var b = el('button', { type: 'button', text: it.t, on: { click: function () { closeCtx(); it.f(); } } });
+      if (it.dis) b.disabled = true; box.appendChild(b);
+    });
+    (fsOpen ? $('fs') : document.body).appendChild(box);
+    var x = Math.min(e.clientX, window.innerWidth - box.offsetWidth - 6), y = e.clientY;
+    if (y + box.offsetHeight > window.innerHeight - 6) y = Math.max(6, e.clientY - box.offsetHeight);
+    box.style.left = Math.max(6, x) + 'px'; box.style.top = y + 'px';
+    ctx = { el: box,
+      out: function (ev) { if (!box.contains(ev.target)) closeCtx(); },
+      esc: function (ev) { if (ev.key === 'Escape') { ev.stopPropagation(); ev.preventDefault(); closeCtx(); } },
+      close: function (ev) { if (!ev || !box.contains(ev.target)) closeCtx(); } };
+    document.addEventListener('mousedown', ctx.out, true); document.addEventListener('keydown', ctx.esc, true);
+    window.addEventListener('scroll', ctx.close, true); window.addEventListener('resize', ctx.close);
+  }
+  ['gridwrap', 'fsBody'].forEach(function (id) {
+    $(id).addEventListener('contextmenu', function (e) {
+      var td = e.target.closest && e.target.closest('td.cell'); if (!td) return;
+      e.preventDefault();
+      var r = td.getAttribute('data-r'); r = r === 'n' ? 'n' : +r;
+      openCtx(e, r, +td.getAttribute('data-d'));
+    });
   });
 
   /* ---------- 1日ずつ見る ---------- */
@@ -2422,6 +2549,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     model = await KinmuCore.load(lastBuf, deps);
     data = model.data; data.staff.forEach(function (s) { s.isNew = false; });
     fileName = outName; isNewUnsaved = false; showFileName(); dirty = false; clearTimeout(bkTimer); clearBackup(); hideStart();
+    snapBase(data); updateSaveUI();
     writeLast(outName, lastBuf);
     renderAll();
   }
