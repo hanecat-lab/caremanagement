@@ -26,27 +26,41 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Stamp version
-        run: |
-          VER=$(date +%Y%m%d-%H%M%S)
-          CHANGED=$(git diff --name-only '${{ github.event.before }}' '${{ github.sha }}' 2>/dev/null || printf 'care-plan-notes.html\ncareplan-manager.html\nmeeting-report.html\novertime.html\nperson-memo.html\ntoromi-calc-v3.html\ntreatment-table.html\n')
-
-          # const APP_VERSION="..."; 形式（care-plan-notes / careplan-manager / meeting-report / overtime / toromi-calc-v3 / treatment-table）
-          for f in care-plan-notes.html careplan-manager.html meeting-report.html overtime.html toromi-calc-v3.html treatment-table.html; do
-            if echo "$CHANGED" | grep -qx "$f"; then
-              sed -i "s/const APP_VERSION=\"[^\"]*\"/const APP_VERSION=\"$VER\"/" "$f"
-            fi
-          done
-
-          # var APP_VERSION = '...'; 形式（person-memo.html）
-          if echo "$CHANGED" | grep -qx 'person-memo.html'; then
-            sed -i "s/var APP_VERSION = '[^']*'/var APP_VERSION = '$VER'/" person-memo.html
-          fi
-
-      - name: Commit if changed
+      - name: Stamp version and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --staged --quiet || git commit -m "chore: auto-stamp version [skip ci]"
-          git push
+
+          CHANGED=$(git diff --name-only '${{ github.event.before }}' '${{ github.sha }}' 2>/dev/null || printf 'care-plan-notes.html\ncareplan-manager.html\nmeeting-report.html\novertime.html\nperson-memo.html\ntoromi-calc-v3.html\ntreatment-table.html\n')
+
+          stamp() {
+            VER=$(date +%Y%m%d-%H%M%S)
+
+            # const APP_VERSION="..."; 形式（care-plan-notes / careplan-manager / meeting-report / overtime / toromi-calc-v3 / treatment-table）
+            for f in care-plan-notes.html careplan-manager.html meeting-report.html overtime.html toromi-calc-v3.html treatment-table.html; do
+              if echo "$CHANGED" | grep -qx "$f"; then
+                sed -i "s/const APP_VERSION=\"[^\"]*\"/const APP_VERSION=\"$VER\"/" "$f"
+              fi
+            done
+
+            # var APP_VERSION = '...'; 形式（person-memo.html）
+            if echo "$CHANGED" | grep -qx 'person-memo.html'; then
+              sed -i "s/var APP_VERSION = '[^']*'/var APP_VERSION = '$VER'/" person-memo.html
+            fi
+          }
+
+          # 番号を付けている間に別の更新が main に入ると push が断られる。
+          # その時は最新の main を取り直し、番号を付け直してからもう一度送る（5回まで）
+          for TRY in 1 2 3 4 5; do
+            stamp
+            git add -A
+            if git diff --staged --quiet; then exit 0; fi
+            git commit -m "chore: auto-stamp version [skip ci]"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "main が先に進んでいたため、取り直します（$TRY 回目）"
+            sleep $((TRY * 2))
+            git fetch origin main
+            git reset --hard origin/main
+          done
+          echo "::error::5回試しても、版の番号を main に送れませんでした"
+          exit 1
