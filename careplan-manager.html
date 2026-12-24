@@ -336,57 +336,45 @@
     box-shadow: 0 2px 8px rgba(61,107,138,0.12);
   }
 
-  .meeting-item-header {
+  /* 会議の切り替えボタン（新しい回が左、横にスクロール） */
+  .meeting-tabs {
+    position: relative;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 12px;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+  }
+  .meeting-tab {
+    flex: 0 0 auto;
+    min-width: 82px;
+    min-height: 44px;
+    font-family: inherit;
+    color: var(--accent);
     background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 8px;
     cursor: pointer;
   }
-
-  .meeting-item.latest .meeting-item-header {
-    background: var(--accent-light);
-    padding: 11px 14px;
-  }
-
-  .meeting-num {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .meeting-item.latest .meeting-num { font-size: 16px; }
-
-  .latest-badge {
-    font-size: 10px;
-    background: var(--accent);
-    color: #fff;
-    padding: 1px 7px;
-    border-radius: 8px;
-    font-weight: 700;
-  }
-
-  .meeting-header-right { display: flex; align-items: center; gap: 8px; }
-  .meeting-date-label { font-size: 12px; color: var(--text-sub); }
-  .meeting-item.latest .meeting-date-label { font-size: 13px; font-weight: 500; color: var(--text); }
+  .meeting-tab-num { font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .meeting-tab-num small { font-size: 10px; font-weight: 700; margin-left: 3px; }
+  .meeting-tab-date { font-size: 11px; color: var(--text-sub); white-space: nowrap; margin: 1px 0 3px; }
+  .meeting-tab .meeting-dots { justify-content: center; }
+  .meeting-tab.active { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .meeting-tab.active .meeting-tab-date { color: #fff; }
+  .meeting-tab.active .meeting-dot { background: rgba(255,255,255,0.35); }
+  .meeting-tab.active .meeting-dot.done { background: #a8dca8; }
 
   .meeting-dots { display: flex; gap: 3px; }
   .meeting-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); }
-  .meeting-item.latest .meeting-dot { width: 9px; height: 9px; }
   .meeting-dot.done { background: var(--green); }
 
   .meeting-item-body {
     padding: 10px 12px;
-    display: none;
-    border-top: 1px solid var(--border);
   }
 
   .meeting-item.latest .meeting-item-body { padding: 14px; }
-  .meeting-item-body.open { display: block; }
 
   .meeting-date-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
   .meeting-date-row label { font-size: 12px; color: var(--text-sub); flex-shrink: 0; }
@@ -442,8 +430,16 @@
   .docs-table tr + tr td { border-top: 1px solid var(--border); }
   .doc-name { font-size: 13px; font-weight: 500; white-space: nowrap; }
 
+  /* カード内の書類記録：スマホ幅でも作成・印刷のチェックまで収める */
+  .docs-table.docs-edit { table-layout: fixed; }
+  .docs-edit th, .docs-edit td { padding-left: 4px; padding-right: 4px; }
+  .docs-edit th:nth-child(1) { width: 27%; }
+  .docs-edit th:nth-child(3), .docs-edit th:nth-child(4) { width: 44px; }
+  .docs-edit .doc-name { white-space: normal; word-break: keep-all; line-height: 1.35; }
+
   .doc-date-input {
     width: 100%;
+    min-width: 0;
     font-family: 'Noto Sans JP', sans-serif;
     font-size: 12px;
     color: var(--text);
@@ -991,6 +987,25 @@
     background: var(--accent);
     padding: 10px 14px;
   }
+  .todo-filter { display: flex; gap: 6px; margin-bottom: 8px; }
+  .todo-filter:last-child { margin-bottom: 14px; }
+  .todo-filter button {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-sub);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 2px;
+    cursor: pointer;
+  }
+  .todo-filter button.active { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .todo-filter button span { display: block; font-size: 11px; font-weight: 500; }
   .todo-row {
     display: flex;
     align-items: center;
@@ -2408,12 +2423,12 @@ function addMeeting(residentId) {
   r.meetings.push(m);
 
   save();
-  if (!openMeetings[residentId]) openMeetings[residentId] = new Set();
-  // 未保存の変更がある会議は開いたままにする
-  const keepOpen = [...openMeetings[residentId]].filter(idx => hasUnsavedMeetingChanges(residentId, idx));
-  openMeetings[residentId] = new Set([...keepOpen, r.meetings.length - 1]);
+  // 追加した会議に切り替える（他の会議の入力途中の値は隠れたまま残る）
+  const newIdx = r.meetings.length - 1;
+  openMeetings[residentId] = new Set([newIdx]);
   openCards.add(residentId);
   render();
+  setTimeout(function() { takeMeetingSnapshot(residentId, newIdx); }, 50);
 }
 
 function deleteMeeting(residentId, origIdx) {
@@ -2625,61 +2640,46 @@ function openUnsavedModal(onSave, onDiscard) {
   modal.classList.add('open');
 }
 
-function toggleMeeting(residentId, mIdx) {
-  if (!openMeetings[residentId]) openMeetings[residentId] = new Set();
-  const isOpen = openMeetings[residentId].has(mIdx);
-
-  if (isOpen) {
-    // 閉じるとき：未保存チェック
-    if (hasUnsavedMeetingChanges(residentId, mIdx)) {
-      openUnsavedModal(
-        function() {
-          // 保存して閉じる（同じ利用者の会議一覧に留まる）
-          saveResident(residentId, true);
-        },
-        function() {
-          // 破棄して閉じる
-          delete meetingSnapshot[residentId + '-' + mIdx];
-          openMeetings[residentId].delete(mIdx);
-          skipFormRestore(residentId, mIdx);
-          render();
-        }
-      );
-      return;
-    }
-    delete meetingSnapshot[residentId + '-' + mIdx];
-    openMeetings[residentId].delete(mIdx);
-  } else {
-    // 他の開いている会議に未保存変更があるか確認
-    var openList = Array.from(openMeetings[residentId] || []);
-    var dirty = openList.filter(function(idx) { return hasUnsavedMeetingChanges(residentId, idx); });
-    if (dirty.length > 0) {
-      openUnsavedModal(
-        function() {
-          // 保存してから新しい会議を開く（同じ利用者の会議一覧に留まる）
-          var rr = residents.find(function(x) { return x.id === residentId; });
-          var targetM = rr ? rr.meetings[mIdx] : null;
-          if (saveResident(residentId, true) === false) return;
-          var newIdx = rr && targetM ? rr.meetings.indexOf(targetM) : mIdx;
-          openMeetings[residentId] = openMeetings[residentId] || new Set();
-          openMeetings[residentId].add(newIdx);
-          render();
-          setTimeout(function() { takeMeetingSnapshot(residentId, newIdx); }, 50);
-        },
-        function() {
-          // 破棄して新しい会議を開く
-          dirty.forEach(function(idx) { delete meetingSnapshot[residentId + '-' + idx]; skipFormRestore(residentId, idx); });
-          openMeetings[residentId].add(mIdx);
-          render();
-          setTimeout(function() { takeMeetingSnapshot(residentId, mIdx); }, 50);
-        }
-      );
-      return;
-    }
-    openMeetings[residentId].add(mIdx);
+// 表示する会議を切り替える
+function selectMeeting(residentId, mIdx) {
+  const current = Array.from(openMeetings[residentId] || []);
+  if (current.includes(mIdx)) return;
+  const show = function(idx) {
+    openMeetings[residentId] = new Set([idx]);
+    render();
+    setTimeout(function() { takeMeetingSnapshot(residentId, idx); }, 50);
+  };
+  // 表示中の会議に未保存変更があるか確認
+  const dirty = current.filter(idx => hasUnsavedMeetingChanges(residentId, idx));
+  if (dirty.length > 0) {
+    openUnsavedModal(
+      function() {
+        // 保存してから切り替える（保存時に会議が並び替わることがあるため、番号を取り直す）
+        const r = residents.find(x => x.id === residentId);
+        const target = r.meetings[mIdx];
+        if (saveResident(residentId, true) === false) return;
+        show(r.meetings.indexOf(target));
+      },
+      function() {
+        // 破棄して切り替える
+        dirty.forEach(idx => { delete meetingSnapshot[residentId + '-' + idx]; skipFormRestore(residentId, idx); });
+        show(mIdx);
+      }
+    );
+    return;
   }
-  render();
-  if (!isOpen) setTimeout(function() { takeMeetingSnapshot(residentId, mIdx); }, 50);
+  current.forEach(idx => { delete meetingSnapshot[residentId + '-' + idx]; });
+  show(mIdx);
+}
+
+// 開いているカードで会議が選ばれていなければ、最新の会議を選ぶ
+function ensureMeetingSelected(id) {
+  const r = residents.find(x => x.id === id);
+  if (!r || !r.meetings || r.meetings.length === 0) return;
+  if (openMeetings[id] && [...openMeetings[id]].some(i => i < r.meetings.length)) return;
+  const idx = r.meetings.length - 1;
+  openMeetings[id] = new Set([idx]);
+  setTimeout(function() { takeMeetingSnapshot(id, idx); }, 50);
 }
 
 function toggleCreated(residentId, mIdx, dIdx) {
@@ -3259,7 +3259,8 @@ function renderMonthCard(r, monthKey) {
   `;
 }
 
-function jumpToRoomEdit(residentId) {
+// mIdx を渡すと、その会議を選んだ状態で会議の欄まで移動する
+function jumpToRoomEdit(residentId, mIdx) {
   const r = residents.find(x => x.id === residentId);
   if (!r) return;
   // 部屋別モードに切り替え
@@ -3273,14 +3274,16 @@ function jumpToRoomEdit(residentId) {
   const alreadyOpen = openCards.has(residentId) && !!cardSnapshot[residentId];
   openRooms = new Set([residentId, ...dirtyIds].map(id => getRoomKey(residents.find(x => x.id === id).bed)));
   openCards = new Set([...dirtyIds, residentId]);
-  openMeetings[residentId] = new Set();
+  openMeetings[residentId] = new Set(mIdx === undefined ? [] : [mIdx]);
+  if (mIdx !== undefined) setTimeout(function() { takeMeetingSnapshot(residentId, mIdx); }, 50);
   switchTab('list');
   render();
   // すでに開いていたカードは、編集前の控えをそのまま使う
   if (!alreadyOpen) setTimeout(function() { takeCardSnapshot(residentId); }, 50);
   // 該当カードへスクロール（renderの描画完了を待つ）
   setTimeout(function() {
-    const el = document.querySelector('[data-resident-id="' + residentId + '"]');
+    const el = (mIdx !== undefined && document.getElementById('meeting-tabs-' + residentId))
+      || document.querySelector('[data-resident-id="' + residentId + '"]');
     if (el) {
       const headerOffset = 120; // 固定ヘッダー分の余白
       const rect = el.getBoundingClientRect();
@@ -3335,6 +3338,8 @@ function setPrintedDate(residentId, mIdx, dIdx, input) {
 // ===== やること =====
 const PRINT_LIMIT_DAYS = 7;  // ケアプランの印刷期限（会議日から）
 const NEXT_MEETING_MONTHS = 2;  // 次回会議の目安（前回会議から）
+var todoKind = 'all';  // 絞り込み：作業（all / print / create / plan）
+var todoDoc = 'all';   // 絞り込み：書類名
 var todoPlanOpen = null;  // 会議日の入力欄を開いている利用者
 var todoLastTap = 0;
 
@@ -3385,9 +3390,34 @@ function getTodoItems() {
   return { print, create, plan };
 }
 
+function setTodoFilter(kind, doc) {
+  todoKind = kind;
+  todoDoc = doc;
+  renderTodo();
+}
+
 function renderTodo() {
-  const { print, create, plan } = getTodoItems();
-  const badge = r => `<div class="bed-badge" onclick="jumpToRoomEdit('${r.id}')">${esc([r.bed, r.initial].filter(x => x).join(' '))}</div>`;
+  const items = getTodoItems();
+  const byDoc = list => list.filter(t => todoDoc === 'all' || t.doc.name === todoDoc);
+  const print = todoKind === 'all' || todoKind === 'print' ? byDoc(items.print) : [];
+  const create = todoKind === 'all' || todoKind === 'create' ? byDoc(items.create) : [];
+  // 書類で絞り込んでいる間は、書類に関係しない会議の予定は出さない
+  const plan = todoKind === 'plan' || (todoKind === 'all' && todoDoc === 'all') ? items.plan : [];
+
+  // 絞り込みボタン。件数は、その作業で残っている数
+  const filterBtn = (kind, doc, active, label, count) =>
+    `<button class="${active ? 'active' : ''}" aria-pressed="${active}" onclick="setTodoFilter('${kind}','${doc}')">${label}<span>${count}件</span></button>`;
+  const kindCounts = { print: items.print.length, create: items.create.length, plan: items.plan.length };
+  const kindRow = [['all', 'すべて'], ['print', '🖨 印刷'], ['create', '✏️ 作成'], ['plan', '📅 会議']].map(([kind, label]) =>
+    filterBtn(kind, kind === 'plan' ? 'all' : todoDoc, todoKind === kind, label,
+      kind === 'all' ? kindCounts.print + kindCounts.create + kindCounts.plan : kindCounts[kind])).join('');
+  const docItems = [...(todoKind === 'create' ? [] : items.print), ...(todoKind === 'print' ? [] : items.create)];
+  const docRowHtml = todoKind === 'plan' ? '' : `<div class="todo-filter">${
+    [['all', '全書類'], ['ケアプラン', 'ケアプラン'], ['担当者会議議事録', '議事録'], ['チェックリスト', 'チェック']].map(([doc, label]) =>
+      filterBtn(todoKind, doc, todoDoc === doc, label, docItems.filter(t => doc === 'all' || t.doc.name === doc).length)).join('')}</div>`;
+  const filterHtml = `<div><div class="todo-filter">${kindRow}</div>${docRowHtml}</div>`;
+
+  const badge = (r, mIdx) => `<div class="bed-badge" onclick="jumpToRoomEdit('${r.id}'${mIdx === undefined ? '' : ',' + mIdx})">${esc([r.bed, r.initial].filter(x => x).join(' '))}</div>`;
   const dueHtml = remain => {
     if (remain === null) return '';
     const text = remain > 0 ? `あと${remain}日` : remain === 0 ? '今日まで' : `${-remain}日超過`;
@@ -3396,7 +3426,7 @@ function renderTodo() {
   const docRow = (t, field, label) => `
     <div class="todo-item">
       <div class="todo-row">
-        ${badge(t.r)}
+        ${badge(t.r, t.mIdx)}
         <div class="todo-main">
           <div class="todo-name">${esc(t.doc.name)}</div>
           <div class="todo-sub">会議 ${esc(fmtDate(t.m.date))}${dueHtml(t.remain)}</div>
@@ -3425,11 +3455,12 @@ function renderTodo() {
       <div class="todo-title">${title}</div>
       ${rows.join('')}
     </div>`;
-  document.getElementById('todo-list').innerHTML =
+  const listHtml =
     section(`🖨 印刷する（${print.length}件）`, print.map(t => docRow(t, 'printed', '印刷した'))) +
     section(`✏️ 作成する（${create.length}件）`, create.map(t => docRow(t, 'created', '作成した'))) +
     section(`📅 会議を予定する（${plan.length}名）`, plan.map(planRow)) ||
-    '<div class="empty-state">いまやることはありません</div>';
+    `<div class="empty-state">${todoKind === 'all' && todoDoc === 'all' ? 'いまやることはありません' : 'この項目でやることはありません'}</div>`;
+  document.getElementById('todo-list').innerHTML = filterHtml + listHtml;
 }
 
 function todoDone(residentId, mIdx, dIdx, field) {
@@ -3545,7 +3576,7 @@ function restoreFormState(entries) {
     const el = document.getElementById(e.id);
     if (!el) {
       // カードが検索で隠れている等：開いている間は持ち越す
-      if (e.idx === null || (openMeetings[e.rid] && openMeetings[e.rid].has(e.idx))) formStash.push(e);
+      formStash.push(e);
       return;
     }
     if (e.checkbox) {
@@ -3607,9 +3638,14 @@ function sortMeetingsByDate(r) {
 
 function render() {
   const formState = captureFormState();
+  openCards.forEach(ensureMeetingSelected);
   renderMain();
   restoreFormState(formState);
   openCards.forEach(id => {
+    // 選んでいる会議のボタンが見える位置まで横スクロールを戻す
+    const tabs = document.getElementById(`meeting-tabs-${id}`);
+    const active = tabs && tabs.querySelector('.active');
+    if (active) tabs.scrollLeft = active.offsetLeft - (tabs.clientWidth - active.offsetWidth) / 2;
     limitBednum(`room-select-${id}`, `bednum-${id}`);
     syncWareki(`lg-start-${id}`);
     syncWareki(`lg-end-${id}`);
@@ -3756,21 +3792,26 @@ function renderMain() {
       if (isOpen) {
         const reversed = [...r.meetings].map((m, i) => ({ m, origIdx: i })).reverse();
 
+        // 会議の切り替えボタン。選んでいない会議も、入力を保つため画面には残して隠しておく
+        const meetingTabsHtml = reversed.length === 0 ? '' : `<div class="meeting-tabs" id="meeting-tabs-${r.id}">${reversed.map(({ m, origIdx }) => {
+          const active = openMeetings[r.id] && openMeetings[r.id].has(origIdx);
+          return `
+            <button class="meeting-tab${active ? ' active' : ''}" aria-pressed="${!!active}" onclick="selectMeeting('${r.id}', ${origIdx})">
+              <div class="meeting-tab-num">第${offset + origIdx}回${origIdx === r.meetings.length - 1 ? '<small>最新</small>' : ''}</div>
+              <div class="meeting-tab-date">${m.date ? esc(fmtDate(m.date)) : '日付未設定'}</div>
+              <div class="meeting-dots">${m.docs.map(d => `<div class="meeting-dot${d.printed ? ' done' : ''}"></div>`).join('')}</div>
+            </button>`;
+        }).join('')}</div>`;
+
         const meetingsHtml = reversed.map(({ m, origIdx }) => {
           const isLatest = origIdx === r.meetings.length - 1;
-          const dispNum = offset + origIdx;
           const mOpen = openMeetings[r.id] && openMeetings[r.id].has(origIdx);
-          const mDots = m.docs.map(d => `<div class="meeting-dot${d.printed ? ' done' : ''}"></div>`).join('');
           // 担当外に切り替えた月以降の会議は書類チェックを対象外にする
           const isExcludedFromChecklist = r.infoOnly && r.infoOnlySince && m.date && m.date >= r.infoOnlySince;
 
-          const sgSummary = (m.shortGoalStart || m.shortGoalEnd)
-            ? `<span style="font-size:11px;color:var(--green);margin-left:4px;">📅 ${fmtDate(m.shortGoalStart)}〜${fmtDate(m.shortGoalEnd)}</span>`
-            : '';
-
           const docsHtml = m.docs.map((doc, dIdx) => `
             <tr${isExcludedFromChecklist ? ' style="opacity:0.4;"' : ''}>
-              <td><div class="doc-name">${doc.name}</div></td>
+              <td><div class="doc-name">${esc(doc.name).replace('担当者会議議事録', '担当者会議<wbr>議事録').replace('チェックリスト', 'チェック<wbr>リスト')}</div></td>
               <td><input type="date" class="doc-date-input" id="dd-${r.id}-${origIdx}-${dIdx}" value="${doc.createdDate}"${isExcludedFromChecklist ? ' disabled' : ''}></td>
               <td>
                 <div class="print-check">
@@ -3789,19 +3830,8 @@ function renderMain() {
             : '';
 
           return `
-            <div class="meeting-item${isLatest ? ' latest' : ''}">
-              <div class="meeting-item-header" onclick="toggleMeeting('${r.id}', ${origIdx})">
-                <div class="meeting-num">
-                  第${dispNum}回
-                  ${isLatest ? '<span class="latest-badge">最新</span>' : ''}
-                  ${!mOpen ? sgSummary : ''}
-                </div>
-                <div class="meeting-header-right">
-                  <div class="meeting-date-label">${m.date ? fmtDate(m.date) : '日付未設定'}</div>
-                  <div class="meeting-dots">${mDots}</div>
-                </div>
-              </div>
-              <div class="meeting-item-body${mOpen ? ' open' : ''}">
+            <div class="meeting-item${isLatest ? ' latest' : ''}"${mOpen ? '' : ' style="display:none;"'}>
+              <div class="meeting-item-body">
                 <div class="meeting-date-row">
                   <label>会議日</label>
                   <input type="date" class="small" id="m-date-${r.id}-${origIdx}" value="${m.date}"
@@ -3823,7 +3853,7 @@ function renderMain() {
                 <hr class="divider">
                 <div class="docs-label">書類記録</div>
                 ${excludedNote}
-                <table class="docs-table">
+                <table class="docs-table docs-edit">
                   <thead>
                     <tr>
                       <th>書類名</th>
@@ -3943,6 +3973,7 @@ function renderMain() {
             ${(r.infoOnly && (!r.meetings || r.meetings.length === 0)) ? '' : `
             <div class="meetings-section">
               <div class="section-label">担当者会議・短期目標・書類記録</div>
+              ${meetingTabsHtml}
               ${meetingsHtml || '<div style="font-size:12px;color:var(--text-sub);margin-bottom:10px;">まだ記録がありません</div>'}
             </div>
             ${!r.infoOnly ? `<button class="btn-add-meeting" onclick="addMeeting('${r.id}')">＋ 担当者会議を追加</button>` : ''}
