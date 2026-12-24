@@ -430,8 +430,16 @@
   .docs-table tr + tr td { border-top: 1px solid var(--border); }
   .doc-name { font-size: 13px; font-weight: 500; white-space: nowrap; }
 
+  /* カード内の書類記録：スマホ幅でも作成・印刷のチェックまで収める */
+  .docs-table.docs-edit { table-layout: fixed; }
+  .docs-edit th, .docs-edit td { padding-left: 4px; padding-right: 4px; }
+  .docs-edit th:nth-child(1) { width: 27%; }
+  .docs-edit th:nth-child(3), .docs-edit th:nth-child(4) { width: 44px; }
+  .docs-edit .doc-name { white-space: normal; word-break: keep-all; line-height: 1.35; }
+
   .doc-date-input {
     width: 100%;
+    min-width: 0;
     font-family: 'Noto Sans JP', sans-serif;
     font-size: 12px;
     color: var(--text);
@@ -3803,7 +3811,7 @@ function renderMain() {
 
           const docsHtml = m.docs.map((doc, dIdx) => `
             <tr${isExcludedFromChecklist ? ' style="opacity:0.4;"' : ''}>
-              <td><div class="doc-name">${doc.name}</div></td>
+              <td><div class="doc-name">${esc(doc.name).replace('担当者会議議事録', '担当者会議<wbr>議事録').replace('チェックリスト', 'チェック<wbr>リスト')}</div></td>
               <td><input type="date" class="doc-date-input" id="dd-${r.id}-${origIdx}-${dIdx}" value="${doc.createdDate}"${isExcludedFromChecklist ? ' disabled' : ''}></td>
               <td>
                 <div class="print-check">
@@ -3845,7 +3853,7 @@ function renderMain() {
                 <hr class="divider">
                 <div class="docs-label">書類記録</div>
                 ${excludedNote}
-                <table class="docs-table">
+                <table class="docs-table docs-edit">
                   <thead>
                     <tr>
                       <th>書類名</th>
