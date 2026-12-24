@@ -998,20 +998,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function markDirty() { dirty = true; updateSaveUI(); scheduleBackup(); }
   // 未保存の表示：開いた（保存した）時点の勤務と比べて、変わったマスの数を出す。保存ボタンはオレンジにする
   var baseCells = null;
-  function baseKey(s, i) { return KinmuCore.norm(s.name || '') || ('#' + i); }
-  function snapBase(dd) {
+  function snapBase(dd) {   // 職員には番号（bid）を付けて対応させる（同じ名前・名前の変更・並べ替えがあっても数がずれない）
     var m = {};
     function row(cells) { var a = []; for (var d = 1; d <= 31; d++) { var v = cells[DAY0 + d - 1]; a.push(v == null ? '' : String(v)); } return a; }
-    dd.staff.forEach(function (s, i) { m[baseKey(s, i)] = row(s.cells); });
-    m['\u0000n'] = row(dd.nurseCells || {});
+    dd.staff.forEach(function (s, i) { s.bid = i; m[i] = row(s.cells); });
+    m.n = row(dd.nurseCells || {});
     baseCells = m;
   }
   function unsavedCount() {
     if (!baseCells || !data) return 0;
     var n = 0, N = daysIn();
     function cmp(r, b) { for (var d = 1; d <= N; d++) if (getV(r, d) !== (b ? b[d - 1] : '')) n++; }
-    data.staff.forEach(function (s, i) { cmp(i, baseCells[baseKey(s, i)]); });
-    if (data.nurseCells) cmp('n', baseCells['\u0000n']);
+    data.staff.forEach(function (s, i) { cmp(i, baseCells[s.bid]); });
+    if (data.nurseCells) cmp('n', baseCells.n);
     return n;
   }
   function updateSaveUI() {
@@ -1064,6 +1063,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       model = await KinmuCore.load(lastBuf, deps);
       snapBase(model.data);   // 比べる基準は元のファイルの中身
       model.data = bk.data; data = model.data;
+      if (bk.isNew) baseCells = {};   // 新しい月は空の表が基準
       fileName = bk.fileName; isNewUnsaved = !!bk.isNew; sel = { r: 0, d: 1 }; selEnd = null; resetUndo();
       $('pick').classList.add('hidden'); $('bkBanner').classList.add('hidden'); $('editor').classList.remove('hidden'); $('savebar').classList.remove('hidden');
       showFileName(); renderAll(); updateUndoBtns(); markDirty();
@@ -1076,12 +1076,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (dirty && !confirm('保存していない変更があります。別のファイルを開きますか？')) return;
     if (!$('bkBanner').classList.contains('hidden')) {
       if (!confirm('前回の保存していない作業が残っています。\nこのファイルを開いて編集すると、前回の作業は消えます。開きますか？')) return;
-      $('bkBanner').classList.add('hidden');
     }
     try {
       setStatus('読み込み中…');
-      lastBuf = await file.arrayBuffer();
-      model = await KinmuCore.load(lastBuf, deps); isNewUnsaved = false;
+      // 読み込めたと分かってから入れ替える（失敗したとき、編集中の作業とバックアップを壊さない）
+      var buf = await file.arrayBuffer(), loaded = await KinmuCore.load(buf, deps);
+      lastBuf = buf; model = loaded; isNewUnsaved = false; $('bkBanner').classList.add('hidden');
       data = model.data; fileName = file.name; dirty = false; sel = { r: 0, d: 1 }; resetUndo(); setFixMode(false); ymEditOpen(false);
       snapBase(data); updateSaveUI();
       data.staff.forEach(function (s) { s.isNew = false; });
@@ -1222,7 +1222,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   var lastStaffOrder = null;
   function renderStaff(focusIndex) {
     var same = lastStaffOrder && lastStaffOrder.length === data.staff.length && data.staff.every(function (s, i) { return s === lastStaffOrder[i]; });
-    if (!same) resetUndo();
+    if (!same) { resetUndo(); selEnd = null; }   // 選んでいた範囲も行番号がずれるので外す
     lastStaffOrder = data.staff.slice();
     var list = $('staffList'); list.innerHTML = '';
     var full = data.staff.length >= data.capacity, narrow = isNarrow(); lastNarrow = narrow;
@@ -1282,8 +1282,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     sel0.value = s.cat; return sel0;
   }
   function symDelete(i) {
-    var s = data.symbols[i], used = s.orig ? (data.usage[s.orig] || 0) : 0;
-    if (used && !confirm('「' + s.orig + '」は勤務表で使われています。\n削除すると選択肢と集計から外れます（勤務表に入っている記号はそのまま残ります）。削除しますか？')) return false;
+    var s = data.symbols[i], used = data.staff.some(function (_, r) {   // いまの表で使われているか
+      for (var d = 1; d <= 31; d++) { var v = getV(r, d); if (v !== '' && (v === s.orig || v === s.sym)) return true; } return false; });
+    if (used && !confirm('「' + (s.orig || s.sym) + '」は勤務表で使われています。\n削除すると選択肢と集計から外れます（勤務表に入っている記号はそのまま残ります）。削除しますか？')) return false;
     data.symbols.splice(i, 1); markDirty(); return true;
   }
   function openSymSheet(i, focusSym) {
@@ -1739,7 +1740,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (!akeWarn(akw)) toast((tile ? 'くり返して貼り付けました' : '貼り付けました') + ((skip || ng) ? '（変更しなかったマス：' + [skip ? '固定 ' + skip + 'か所' : '', ng ? '希望に合わない ' + ng + 'か所' : ''].filter(Boolean).join('・') + '）' : ''));
   }
   document.addEventListener('paste', function (e) {
-    if ((fsOpen && !fsRange) || currentTab !== 'shift' || !model || (viewMode !== 'grid' && !fsOpen)) return;
+    if (dialogOpen() || (fsOpen && !fsRange) || currentTab !== 'shift' || !model || (viewMode !== 'grid' && !fsOpen)) return;
     var tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
     var text = e.clipboardData ? e.clipboardData.getData('text/plain') : '';
     var m = text ? text.replace(/\r/g, '').replace(/\n$/, '').split('\n').map(function (l) { return l.split('\t'); }) : clip;
@@ -2124,6 +2125,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   function closeFs() {
     if (fsRange) setFsRange(false);
+    closeCtx(); if (chooseCancel) chooseCancel();   // 出したままの確認は「やめる」扱いで片付ける
     fsOpen = false; closePop(); $('fs').classList.add('hidden'); document.body.style.overflow = '';
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
     renderGrid();
@@ -2487,7 +2489,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     renderPalette();
   }
 
+  function dialogOpen() { return !!document.querySelector('.modal, .sheetov'); }   // 設定や確認の画面が出ている間は、後ろの表を操作しない
   document.addEventListener('keydown', function (e) {
+    if (dialogOpen()) return;
     if (fsOpen) {
       if (e.key === 'Escape') { if (pop) closePop(); else if (fsRange) setFsRange(false); else closeFs(); e.preventDefault(); }
       else if (fsRange && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'c') { e.preventDefault(); copyRange(); }
@@ -2541,7 +2545,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   // 保存の共通処理（ダウンロードして、保存した内容で開き直す）
   function monthName() { return '勤務表_' + Number(data.year) + '年' + Number(data.month) + '月.xlsx'; }
+  function ymKey() { return Number(data.year) + '-' + Number(data.month); }
   async function doSave(clear, outName) {
+    // 年月を変えて勤務を空にするとき、前の月の祝日は持ち越さない（変えた後の月で設定した祝日は残す）
+    if (clear && (data.holYm || Number(data.origYear) + '-' + Number(data.origMonth)) !== ymKey()) data.holidays = [];
     var blob = await KinmuCore.save(model, data, { renameInGrid: $('renameInGrid').checked, clearShifts: clear });
     var a = el('a', { href: URL.createObjectURL(blob), download: outName });
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
@@ -2553,18 +2560,23 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     writeLast(outName, lastBuf);
     renderAll();
   }
+  // 全画面ではブラウザ標準の警告を出すと全画面が閉じるため、画面の中に出す
+  function notice(title, msg) { if (fsOpen) return choose(title, msg, [{ key: 'ok', label: '閉じる', cls: 'primary' }]); alert(title + '：' + msg); }
   $('save').addEventListener('click', async function () {
-    if (!model) return;
+    if (!model || dialogOpen()) return;
     var v = validate();
-    if (v.errs.length) { alert('保存できません：\n・' + v.errs.join('\n・')); renderAll(); return; }
-    if ($('clearShifts').checked && !confirm('勤務の欄を全員分空にして保存します。よろしいですか？')) return;
+    if (v.errs.length) { renderAll(); await notice('保存できません', '\n・' + v.errs.join('\n・')); return; }
+    if ($('clearShifts').checked) {
+      var cm = '勤務の欄を全員分空にして保存します。よろしいですか？';
+      if (fsOpen ? await choose('勤務の欄を空にします', cm, [{ key: 'cancel', label: 'やめる', cls: 'primary' }, { key: 'ok', label: '空にして保存', cls: 'danger' }]) !== 'ok' : !confirm(cm)) return;
+    }
     try {
       setStatus('保存中…');
       var outName = monthName();
       await doSave($('clearShifts').checked, outName);
       setStatus('「' + outName + '」をダウンロードフォルダに保存しました。Excelで開くと集計が計算し直されます。');
       toast('ダウンロード（iPhoneは「ファイル」アプリ）に「' + outName + '」を保存しました。Excelで開くと印刷できます', null, null, 6000);
-    } catch (e) { alert('保存に失敗しました：' + (e.message || e)); setStatus('保存に失敗しました', true); }
+    } catch (e) { setStatus('保存に失敗しました', true); notice('保存に失敗しました', String(e.message || e)); }
   });
 
   /* ---------- 新しい月を作る ---------- */
@@ -2573,8 +2585,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     $('fbadge').classList.toggle('hidden', !isNewUnsaved);
   }
   // 3択などのボタン付き確認（ブラウザ標準の確認はボタンが2つしかないため）
+  var chooseCancel = null;
   function choose(title, message, buttons) {
-    return new Promise(function (resolve) {
+    return new Promise(function (resolve0) {
+      function resolve(k) { chooseCancel = null; resolve0(k); }
       var ov = el('div', { 'class': 'modal' }), box = el('div', { 'class': 'mbox', role: 'dialog', 'aria-modal': 'true' });
       box.appendChild(el('h3', { text: title }));
       box.appendChild(el('p', { text: message }));
@@ -2585,6 +2599,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       box.appendChild(row); ov.appendChild(box); (fsOpen ? $('fs') : document.body).appendChild(ov);   // 全画面中は全画面の中に出す
       function esc(e) { if (e.key === 'Escape') { e.stopPropagation(); ov.remove(); document.removeEventListener('keydown', esc, true); resolve('cancel'); } }
       document.addEventListener('keydown', esc, true);
+      chooseCancel = function () { ov.remove(); document.removeEventListener('keydown', esc, true); resolve('cancel'); };
       var primary = row.querySelector('.primary'); if (primary) primary.focus();
     });
   }
@@ -2604,7 +2619,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         var w = wday(d);
         cal.appendChild(el('button', { 'class': (w === 0 ? 'sun' : w === 6 ? 'sat' : '') + (isHol(d) ? ' on' : ''), text: String(d), on: { click: function () {
           var i = data.holidays.indexOf(d); if (i >= 0) data.holidays.splice(i, 1); else data.holidays.push(d);
-          data.holidays.sort(function (a, b) { return a - b; });
+          data.holidays.sort(function (a, b) { return a - b; }); data.holYm = ymKey();
           markDirty(); draw(); renderGrid();
         } } }));
       })(d);
@@ -2663,8 +2678,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       });
       for (var c2 = DAY0; c2 < DAY0 + 31; c2++) data.nurseCells[c2] = '';
       data.tailMonth = y + '年' + m + '月';
-      data.year = ny; data.month = nm; data.origYear = ny; data.origMonth = nm; data.holidays = [];
-      data.usage = {};
+      data.year = ny; data.month = nm; data.origYear = ny; data.origMonth = nm; data.holidays = []; data.holYm = '';
+      data.usage = {}; baseCells = {};   // 未保存の数は空の表から数える
       fileName = '勤務表_' + ny + '年' + nm + '月.xlsx'; isNewUnsaved = true; showFileName(); hideStart();
       sel = { r: 0, d: 1 }; resetUndo(); markDirty(); setFixMode(false);
       renderAll();
