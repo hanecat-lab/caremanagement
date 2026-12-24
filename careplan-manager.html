@@ -2391,6 +2391,20 @@ function hasUnsavedCardChanges(id) {
   if (adEl && adEl.value !== (snap.assessmentDate || '')) return true;
   const ioEl = document.getElementById('infoonly-' + id);
   if (ioEl && ioEl.checked !== !!snap.infoOnly) return true;
+  // 会議の入力欄（会議日・短期目標・判定所見・作成日）を保存済みの値と比べる
+  const differs = (elId, saved) => {
+    const el = document.getElementById(elId);
+    return !!el && el.value !== (saved || '').replace(/\r\n?/g, '\n');
+  };
+  const meetingEdited = (r.meetings || []).some((m, mIdx) => {
+    const key = id + '-' + mIdx;
+    return differs('m-date-' + key, m.date)
+      || differs('sg-start-' + key, m.shortGoalStart)
+      || differs('sg-end-' + key, m.shortGoalEnd)
+      || differs('m-assessment-' + key, m.assessment)
+      || m.docs.some((doc, dIdx) => differs('dd-' + key + '-' + dIdx, doc.createdDate));
+  });
+  if (meetingEdited) return true;
   // 会議のチェック状態
   var changed = false;
   (r.meetings || []).forEach(function(m, mIdx) {
