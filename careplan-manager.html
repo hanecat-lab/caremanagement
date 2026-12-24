@@ -1814,14 +1814,14 @@ function exportData() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `careplan_${new Date().toISOString().slice(0,10)}.json`;
+  a.download = `careplan_${todayYMD()}.json`;
   a.click();
   URL.revokeObjectURL(url);
   // LocalStorageにもバックアップを保存
   const backupKey = 'careplan_last_backup';
   localStorage.setItem(backupKey, JSON.stringify({
     data: residents,
-    date: new Date().toISOString().slice(0, 10),
+    date: todayYMD(),
     count: residents.length
   }));
   closeBackupModal();
@@ -4054,7 +4054,7 @@ function autoBackup() {
   if (residents.length === 0) return;
   try {
     const now = new Date();
-    const dateStr = now.toISOString().slice(0, 10);
+    const dateStr = todayYMD();
     const timeStr = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
 
     // 既存の履歴を取得
