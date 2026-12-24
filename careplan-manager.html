@@ -435,6 +435,9 @@
   .docs-edit th, .docs-edit td { padding-left: 4px; padding-right: 4px; }
   .docs-edit th:nth-child(1) { width: 27%; }
   .docs-edit th:nth-child(3), .docs-edit th:nth-child(4) { width: 44px; }
+  /* iPhoneの日付欄は標準の見た目のままだと余白分だけ幅が広がり、作成のチェックに重なる */
+  .docs-edit td:nth-child(2) { overflow: hidden; }
+  .docs-edit .doc-date-input { -webkit-appearance: none; appearance: none; display: block; max-width: 100%; height: 40px; }
   .docs-edit .doc-name { white-space: normal; word-break: keep-all; line-height: 1.35; }
 
   .doc-date-input {
@@ -987,6 +990,12 @@
     background: var(--accent);
     padding: 10px 14px;
   }
+  .check-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); text-align: left; }
+  .check-row-main { flex: 1; min-width: 0; font-size: 13px; line-height: 1.5; }
+  .check-row-sub { font-size: 11px; color: var(--text-sub); }
+  .check-row.reverted .check-row-main { color: var(--text-sub); text-decoration: line-through; }
+  .check-row-done { font-size: 12px; color: var(--text-sub); white-space: nowrap; }
+
   .todo-filter { display: flex; gap: 6px; margin-bottom: 8px; }
   .todo-filter:last-child { margin-bottom: 14px; }
   .todo-filter button {
@@ -1418,6 +1427,18 @@
     <div class="confirm-actions">
       <button class="btn-confirm-cancel" onclick="confirmCancel()">キャンセル</button>
       <button class="btn-confirm-ok" onclick="confirmOk()">削除</button>
+    </div>
+  </div>
+</div>
+
+<!-- 作成・印刷チェックの確認モーダル -->
+<div class="modal-overlay" id="check-modal">
+  <div class="confirm-modal">
+    <p style="margin-bottom:8px;">チェックの変更はこれで<br>よいですか？</p>
+    <div id="check-list" style="max-height:45vh;overflow-y:auto;"></div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+      <button class="btn-primary" id="check-ok-btn">この内容で続ける</button>
+      <button class="btn-cancel" onclick="closeCheckModal()">画面に戻る</button>
     </div>
   </div>
 </div>
@@ -2418,6 +2439,7 @@ function shiftOneYear(dateStr) {
 }
 
 function addMeeting(residentId) {
+  if (askPendingChecks(() => addMeeting(residentId))) return;
   const r = residents.find(r => r.id === residentId);
   const m = newMeeting('');
   r.meetings.push(m);
@@ -2552,6 +2574,7 @@ function hasUnsavedCardChanges(id) {
 
 function toggleCard(id) {
   if (openCards.has(id)) {
+    if (askPendingChecks(() => toggleCard(id))) return;
     // 閉じるとき：未保存チェック
     if (hasUnsavedCardChanges(id)) {
       openUnsavedModal(
@@ -2644,6 +2667,7 @@ function openUnsavedModal(onSave, onDiscard) {
 function selectMeeting(residentId, mIdx) {
   const current = Array.from(openMeetings[residentId] || []);
   if (current.includes(mIdx)) return;
+  if (askPendingChecks(() => selectMeeting(residentId, mIdx))) return;
   const show = function(idx) {
     openMeetings[residentId] = new Set([idx]);
     render();
@@ -2682,11 +2706,85 @@ function ensureMeetingSelected(id) {
   setTimeout(function() { takeMeetingSnapshot(id, idx); }, 50);
 }
 
+// 作成・印刷チェックの誤タップ対策：タップした分を覚えておき、画面を切り替えるときに確認する
+// （チェック自体はタップした時点で保存済み。確認せずにアプリを閉じても消えない）
+var pendingChecks = [];
+
+function getPendingChecks() {
+  // 元に戻したもの、削除された会議や利用者のものは除く
+  pendingChecks = pendingChecks.filter(c =>
+    residents.includes(c.r) && c.r.meetings.includes(c.m) && c.m.docs.includes(c.doc) && !!c.doc[c.field] !== c.before);
+  return pendingChecks;
+}
+
+// チェックを切り替える直前に呼ぶ
+function rememberCheck(r, m, doc, field) {
+  if (getPendingChecks().some(c => c.doc === doc && c.field === field)) return;
+  pendingChecks.push({ r, m, doc, field, before: !!doc[field], beforeDate: doc.printedDate || '' });
+}
+
+// 切り替えた直後に呼ぶ。もう一度タップして元に戻したときは、印刷日も元の日付に戻す
+function restorePrintedDate(doc, field) {
+  if (field !== 'printed') return;
+  const c = pendingChecks.find(x => x.doc === doc && x.field === field);
+  if (c && doc.printed === c.before) doc.printedDate = c.beforeDate;
+}
+
+function closeCheckModal() {
+  document.getElementById('check-modal').classList.remove('open');
+}
+
+// 確認するチェックがあればモーダルを出して true を返す。「続ける」で next を実行する
+function askPendingChecks(next) {
+  const checks = getPendingChecks().slice();
+  if (checks.length === 0) return false;
+  const reverted = new Set();
+  const draw = function() {
+    const listEl = document.getElementById('check-list');
+    listEl.innerHTML = checks.map((c, i) => `
+      <div class="check-row${reverted.has(i) ? ' reverted' : ''}">
+        <div class="check-row-main">
+          <div class="check-row-sub">${esc([c.r.bed, c.r.initial].filter(x => x).join(' '))}　会議 ${c.m.date ? esc(fmtDate(c.m.date)) : '日付未設定'}</div>
+          ${esc(c.doc.name)}　<b style="white-space:nowrap;">${c.field === 'printed' ? '印刷' : '作成'}：${c.before ? '済→未' : '未→済'}</b>
+        </div>
+        ${reverted.has(i) ? '<span class="check-row-done">取り消しました</span>' : `<button class="todo-btn" data-i="${i}">取り消す</button>`}
+      </div>`).join('');
+    listEl.querySelectorAll('button').forEach(btn => {
+      btn.onclick = function() {
+        const i = Number(btn.dataset.i);
+        const c = checks[i];
+        const el = c.field === 'printed' ? 'dp' : 'dc';
+        const mIdx = c.r.meetings.indexOf(c.m);
+        const dIdx = c.m.docs.indexOf(c.doc);
+        toggleDocFlagNow(c.r.id, mIdx, dIdx, c.field, `${el}-${c.r.id}-${mIdx}-${dIdx}`);
+        reverted.add(i);
+        draw();
+      };
+    });
+  };
+  draw();
+  document.getElementById('check-ok-btn').onclick = function() {
+    closeCheckModal();
+    pendingChecks = [];
+    next();
+  };
+  document.getElementById('check-modal').classList.add('open');
+  return true;
+}
+
+function rememberCardCheck(residentId, mIdx, dIdx, field) {
+  const r = residents.find(x => x.id === residentId);
+  const m = r && r.meetings[mIdx];
+  if (m && m.docs[dIdx]) rememberCheck(r, m, m.docs[dIdx], field);
+}
+
 function toggleCreated(residentId, mIdx, dIdx) {
+  rememberCardCheck(residentId, mIdx, dIdx, 'created');
   toggleDocFlagNow(residentId, mIdx, dIdx, 'created', `dc-${residentId}-${mIdx}-${dIdx}`);
 }
 
 function togglePrint(residentId, mIdx, dIdx) {
+  rememberCardCheck(residentId, mIdx, dIdx, 'printed');
   toggleDocFlagNow(residentId, mIdx, dIdx, 'printed', `dp-${residentId}-${mIdx}-${dIdx}`);
 }
 
@@ -2697,6 +2795,7 @@ function toggleDocFlagNow(residentId, mIdx, dIdx, field, elId) {
   if (!doc) return;
   doc[field] = !doc[field];
   if (field === 'printed') doc.printedDate = doc.printed ? todayYMD() : '';
+  restorePrintedDate(doc, field);
   const el = document.getElementById(elId);
   if (el) el.classList.toggle('on', doc[field]);
   const ms = meetingSnapshot[residentId + '-' + mIdx];
@@ -2732,6 +2831,8 @@ function onMeetingDateChange(residentId, mIdx, dateVal) {
 }
 
 function saveResident(id, keepOpen) {
+  // 保存すると月別表示に切り替わるため、その前に確認する
+  if (!keepOpen && askPendingChecks(() => saveResident(id))) return;
   const r = residents.find(r => r.id === id);
   const bedEl = document.getElementById(`bed-${id}`);
   // ベッド位置を変えたときだけ検査する。問題があれば何も保存せず、入力を残したまま中止する
@@ -3086,6 +3187,7 @@ let openYears = new Set();
 let groupMode = 'month'; // 'month' or 'room'
 
 function toggleGroupMode() {
+  if (askPendingChecks(toggleGroupMode)) return;
   groupMode = groupMode === 'month' ? 'room' : 'month';
   const btn = document.getElementById('group-toggle-btn');
   btn.textContent = groupMode === 'month' ? '🏠 部屋別' : '📅 月別';
@@ -3095,6 +3197,7 @@ function toggleGroupMode() {
 }
 
 function toggleYear(yearKey) {
+  if (openYears.has(yearKey) && askPendingChecks(() => toggleYear(yearKey))) return;
   if (openYears.has(yearKey)) openYears.delete(yearKey);
   else openYears.add(yearKey);
   render();
@@ -3141,6 +3244,7 @@ function renderMonthFolder(monthKey, monthResidents, indent) {
 }
 
 function toggleRoom(groupKey) {
+  if (openRooms.has(groupKey) && askPendingChecks(() => toggleRoom(groupKey))) return;
   if (openRooms.has(groupKey)) {
     openRooms.delete(groupKey);
   } else {
@@ -3261,6 +3365,7 @@ function renderMonthCard(r, monthKey) {
 
 // mIdx を渡すと、その会議を選んだ状態で会議の欄まで移動する
 function jumpToRoomEdit(residentId, mIdx) {
+  if (askPendingChecks(() => jumpToRoomEdit(residentId, mIdx))) return;
   const r = residents.find(x => x.id === residentId);
   if (!r) return;
   // 部屋別モードに切り替え
@@ -3297,6 +3402,7 @@ function toggleCreatedMonth(residentId, mIdx, dIdx) {
   const r = residents.find(x => x.id === residentId);
   if (!r || !r.meetings[mIdx]) return;
   const doc = r.meetings[mIdx].docs[dIdx];
+  rememberCheck(r, r.meetings[mIdx], doc, 'created');
   doc.created = !doc.created;
   save();
   render();
@@ -3306,8 +3412,10 @@ function togglePrintMonth(residentId, mIdx, dIdx) {
   const r = residents.find(x => x.id === residentId);
   if (!r || !r.meetings[mIdx]) return;
   const doc = r.meetings[mIdx].docs[dIdx];
+  rememberCheck(r, r.meetings[mIdx], doc, 'printed');
   doc.printed = !doc.printed;
   doc.printedDate = doc.printed ? todayYMD() : '';
+  restorePrintedDate(doc, 'printed');
   save();
   render();
 }
@@ -3470,6 +3578,7 @@ function todoDone(residentId, mIdx, dIdx, field) {
   const r = residents.find(x => x.id === residentId);
   const doc = r && r.meetings[mIdx] && r.meetings[mIdx].docs[dIdx];
   if (!doc || doc[field]) return;
+  rememberCheck(r, r.meetings[mIdx], doc, field);
   toggleDocFlagNow(residentId, mIdx, dIdx, field, `${field === 'printed' ? 'dp' : 'dc'}-${residentId}-${mIdx}-${dIdx}`);
   showToast(`${r.bed} ${doc.name}を${field === 'printed' ? '印刷' : '作成'}済みにしました`);
 }
@@ -4040,6 +4149,9 @@ document.getElementById('uncreated-modal').addEventListener('click', function(e)
   if (e.target === this) closeUncreatedModal();
 });
 
+document.getElementById('check-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeCheckModal();
+});
 document.getElementById('unsaved-modal').addEventListener('click', function(e) {
   if (e.target === this) closeUnsavedModal();
 });
@@ -4082,6 +4194,7 @@ const FLOOR_300 = buildFloorDef(3, 301, 316);
 let currentTab = 'list';
 
 function switchTab(tab) {
+  if (tab !== currentTab && askPendingChecks(() => switchTab(tab))) return;
   currentTab = tab;
   document.getElementById('pane-list').style.display = tab === 'list' ? 'block' : 'none';
   document.getElementById('pane-map').style.display = tab === 'map' ? 'block' : 'none';
