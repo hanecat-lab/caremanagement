@@ -3578,6 +3578,7 @@ function todoDone(residentId, mIdx, dIdx, field) {
   const r = residents.find(x => x.id === residentId);
   const doc = r && r.meetings[mIdx] && r.meetings[mIdx].docs[dIdx];
   if (!doc || doc[field]) return;
+  rememberCheck(r, r.meetings[mIdx], doc, field);
   toggleDocFlagNow(residentId, mIdx, dIdx, field, `${field === 'printed' ? 'dp' : 'dc'}-${residentId}-${mIdx}-${dIdx}`);
   showToast(`${r.bed} ${doc.name}を${field === 'printed' ? '印刷' : '作成'}済みにしました`);
 }
