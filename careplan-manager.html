@@ -991,6 +991,25 @@
     background: var(--accent);
     padding: 10px 14px;
   }
+  .todo-filter { display: flex; gap: 6px; margin-bottom: 8px; }
+  .todo-filter:last-child { margin-bottom: 14px; }
+  .todo-filter button {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-sub);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 2px;
+    cursor: pointer;
+  }
+  .todo-filter button.active { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .todo-filter button span { display: block; font-size: 11px; font-weight: 500; }
   .todo-row {
     display: flex;
     align-items: center;
@@ -3335,6 +3354,8 @@ function setPrintedDate(residentId, mIdx, dIdx, input) {
 // ===== やること =====
 const PRINT_LIMIT_DAYS = 7;  // ケアプランの印刷期限（会議日から）
 const NEXT_MEETING_MONTHS = 2;  // 次回会議の目安（前回会議から）
+var todoKind = 'all';  // 絞り込み：作業（all / print / create / plan）
+var todoDoc = 'all';   // 絞り込み：書類名
 var todoPlanOpen = null;  // 会議日の入力欄を開いている利用者
 var todoLastTap = 0;
 
@@ -3385,8 +3406,33 @@ function getTodoItems() {
   return { print, create, plan };
 }
 
+function setTodoFilter(kind, doc) {
+  todoKind = kind;
+  todoDoc = doc;
+  renderTodo();
+}
+
 function renderTodo() {
-  const { print, create, plan } = getTodoItems();
+  const items = getTodoItems();
+  const byDoc = list => list.filter(t => todoDoc === 'all' || t.doc.name === todoDoc);
+  const print = todoKind === 'all' || todoKind === 'print' ? byDoc(items.print) : [];
+  const create = todoKind === 'all' || todoKind === 'create' ? byDoc(items.create) : [];
+  // 書類で絞り込んでいる間は、書類に関係しない会議の予定は出さない
+  const plan = todoKind === 'plan' || (todoKind === 'all' && todoDoc === 'all') ? items.plan : [];
+
+  // 絞り込みボタン。件数は、その作業で残っている数
+  const filterBtn = (kind, doc, active, label, count) =>
+    `<button class="${active ? 'active' : ''}" aria-pressed="${active}" onclick="setTodoFilter('${kind}','${doc}')">${label}<span>${count}件</span></button>`;
+  const kindCounts = { print: items.print.length, create: items.create.length, plan: items.plan.length };
+  const kindRow = [['all', 'すべて'], ['print', '🖨 印刷'], ['create', '✏️ 作成'], ['plan', '📅 会議']].map(([kind, label]) =>
+    filterBtn(kind, kind === 'plan' ? 'all' : todoDoc, todoKind === kind, label,
+      kind === 'all' ? kindCounts.print + kindCounts.create + kindCounts.plan : kindCounts[kind])).join('');
+  const docItems = [...(todoKind === 'create' ? [] : items.print), ...(todoKind === 'print' ? [] : items.create)];
+  const docRowHtml = todoKind === 'plan' ? '' : `<div class="todo-filter">${
+    [['all', '全書類'], ['ケアプラン', 'ケアプラン'], ['担当者会議議事録', '議事録'], ['チェックリスト', 'チェック']].map(([doc, label]) =>
+      filterBtn(todoKind, doc, todoDoc === doc, label, docItems.filter(t => doc === 'all' || t.doc.name === doc).length)).join('')}</div>`;
+  const filterHtml = `<div><div class="todo-filter">${kindRow}</div>${docRowHtml}</div>`;
+
   const badge = r => `<div class="bed-badge" onclick="jumpToRoomEdit('${r.id}')">${esc([r.bed, r.initial].filter(x => x).join(' '))}</div>`;
   const dueHtml = remain => {
     if (remain === null) return '';
@@ -3425,11 +3471,12 @@ function renderTodo() {
       <div class="todo-title">${title}</div>
       ${rows.join('')}
     </div>`;
-  document.getElementById('todo-list').innerHTML =
+  const listHtml =
     section(`🖨 印刷する（${print.length}件）`, print.map(t => docRow(t, 'printed', '印刷した'))) +
     section(`✏️ 作成する（${create.length}件）`, create.map(t => docRow(t, 'created', '作成した'))) +
     section(`📅 会議を予定する（${plan.length}名）`, plan.map(planRow)) ||
-    '<div class="empty-state">いまやることはありません</div>';
+    `<div class="empty-state">${todoKind === 'all' && todoDoc === 'all' ? 'いまやることはありません' : 'この項目でやることはありません'}</div>`;
+  document.getElementById('todo-list').innerHTML = filterHtml + listHtml;
 }
 
 function todoDone(residentId, mIdx, dIdx, field) {
