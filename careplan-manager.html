@@ -954,27 +954,6 @@
     border-bottom-color: var(--accent);
   }
 
-  /* 印刷日（月別表示） */
-  .printed-date {
-    position: relative;
-    display: block;
-    margin-top: 3px;
-    text-align: center;
-    font-size: 11px;
-    color: var(--green);
-    text-decoration: underline;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .printed-date.none { color: var(--text-sub); }
-  .printed-date input {
-    position: absolute;
-    inset: -4px 0;
-    width: 100%;
-    opacity: 0;
-    cursor: pointer;
-  }
-
   /* やること */
   .todo-section {
     background: var(--surface2);
@@ -3324,7 +3303,6 @@ function renderMonthCard(r, monthKey) {
           <div class="print-check">
             <button class="print-toggle${doc.printed ? ' on' : ''}" onclick="${isExcludedFromChecklist ? '' : `togglePrintMonth('${r.id}',${origIdx},${dIdx})`}"${isExcludedFromChecklist ? ' disabled' : ''}></button>
           </div>
-          ${doc.printed ? `<label class="printed-date${doc.printedDate ? '' : ' none'}"><span>${esc(fmtPrintedDate(doc.printedDate))}</span><input type="date" aria-label="${esc(doc.name)}の印刷日" value="${esc(doc.printedDate)}"${isExcludedFromChecklist ? ' disabled' : ''} onclick="try{this.showPicker()}catch(e){}" onchange="setPrintedDate('${r.id}',${origIdx},${dIdx},this)"></label>` : ''}
         </td>
       </tr>
     `).join('');
@@ -3423,24 +3401,6 @@ function togglePrintMonth(residentId, mIdx, dIdx) {
 function todayYMD() {
   const now = new Date();
   return toYMD(now.getFullYear(), now.getMonth(), now.getDate());
-}
-
-function fmtPrintedDate(s) {
-  if (!s) return '日付なし';
-  const [, m, d] = s.split('-').map(Number);
-  return `${m}/${d}`;
-}
-
-// 印刷日の手直し。iPhoneは日付を選んでいる途中でも change が来るため、再描画せず表示だけ書き換える
-function setPrintedDate(residentId, mIdx, dIdx, input) {
-  const r = residents.find(x => x.id === residentId);
-  const doc = r && r.meetings[mIdx] && r.meetings[mIdx].docs[dIdx];
-  if (!doc) return;
-  doc.printedDate = input.value;
-  save();
-  const label = input.parentElement;
-  label.querySelector('span').textContent = fmtPrintedDate(doc.printedDate);
-  label.classList.toggle('none', !doc.printedDate);
 }
 
 // ===== やること =====
