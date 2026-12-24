@@ -676,6 +676,7 @@
 
   .bed-edit-input {
     flex: 1;
+    width: 100%;
     font-family: 'Noto Sans JP', sans-serif;
     font-size: 14px;
     font-weight: 700;
@@ -1594,6 +1595,7 @@ function warekiSelectHtml(targetId, dateVal) {
 function setNumOptions(el, label, nums, sel) {
   el.innerHTML = numOptionsHtml(label, nums);
   el.value = nums.includes(sel) ? String(sel) : '';
+  el.dataset.rebuilt = '1';
 }
 
 // 和暦プルダウンの選択肢を、選んでいる年月に存在するものへ作り直す
@@ -1614,13 +1616,29 @@ function refreshWarekiOptions(targetId) {
   setNumOptions(el('day'), '日', days, day);
 }
 
-// 再描画で入力を戻したあと、和暦プルダウンを西暦欄の日付に合わせる
+// 和暦プルダウンを西暦欄の日付に合わせる（西暦欄が空なら、選択途中の和暦を残す）
 function syncWareki(targetId) {
   const dateEl = document.getElementById(targetId);
-  const box = document.querySelector(`.wareki-select[data-target="${targetId}"]`);
-  if (!dateEl || !box) return;
-  if (dateEl.value) box.outerHTML = warekiSelectHtml(targetId, dateEl.value);
-  else refreshWarekiOptions(targetId);
+  const el = part => document.getElementById(`wareki-${targetId}-${part}`);
+  if (!dateEl || !el('era')) return;
+  const w = dateEl.value ? toWareki(dateEl.value) : null;
+  if (w) {
+    const [, m, d] = dateEl.value.split('-').map(Number);
+    el('era').value = w.era;
+    setNumOptions(el('year'), '年', Array.from({ length: ERAS.find(e => e.name === w.era).years }, (_, i) => i + 1), w.year);
+    setNumOptions(el('month'), '月', warekiMonths(w.era, w.year), m);
+    setNumOptions(el('day'), '日', warekiDays(w.era, w.year, m), d);
+  } else {
+    refreshWarekiOptions(targetId);
+  }
+}
+
+// 西暦欄を直接変えたとき。空にした場合は和暦も空に戻す
+function onSeirekiChange(targetId) {
+  if (!document.getElementById(targetId).value) {
+    ['year', 'month', 'day'].forEach(part => { document.getElementById(`wareki-${targetId}-${part}`).value = ''; });
+  }
+  syncWareki(targetId);
 }
 
 function onWarekiChange(targetId) {
@@ -3474,6 +3492,8 @@ function parseFormId(elId) {
 function isFormFieldEdited(el) {
   if (el.readOnly) return false;
   if (el.tagName === 'SELECT') {
+    // 選択肢を作り直したものは初期値と比べられないため、空欄に戻した場合も含めて必ず覚えておく
+    if (el.dataset.rebuilt) return true;
     let def = 0;
     for (let i = 0; i < el.options.length; i++) { if (el.options[i].defaultSelected) { def = i; break; } }
     return el.selectedIndex !== def;
@@ -3902,9 +3922,9 @@ function renderMain() {
                 <span class="goal-tag long">長期</span>
                 <div class="goal-col">
                   <div class="goal-dates">
-                    <input type="date" class="small" id="lg-start-${r.id}" value="${r.longGoalStart}">
+                    <input type="date" class="small" id="lg-start-${r.id}" value="${r.longGoalStart}" onchange="onSeirekiChange('lg-start-${r.id}')">
                     <span>〜</span>
-                    <input type="date" class="small" id="lg-end-${r.id}" value="${r.longGoalEnd}">
+                    <input type="date" class="small" id="lg-end-${r.id}" value="${r.longGoalEnd}" onchange="onSeirekiChange('lg-end-${r.id}')">
                   </div>
                   <div style="font-size:10px;color:var(--text-sub);margin-top:4px;">開始（和暦）</div>
                   ${warekiSelectHtml(`lg-start-${r.id}`, r.longGoalStart)}
