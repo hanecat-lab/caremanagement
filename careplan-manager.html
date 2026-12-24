@@ -1704,11 +1704,19 @@ function load() {
 }
 
 function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(residents));
+  const json = JSON.stringify(residents);
+  try {
+    localStorage.setItem(STORAGE_KEY, json);
+  } catch(e) {
+    // 容量不足のときは自動バックアップを直近3件に減らし、本体の保存を優先する
+    const history = JSON.parse(localStorage.getItem('careplan_backup_history') || '[]');
+    localStorage.setItem('careplan_backup_history', JSON.stringify(history.slice(0, 3)));
+    localStorage.setItem(STORAGE_KEY, json);
+  }
 }
 
 function exportCsvTemplate() {
-  const rows = [['ベッド位置', 'イニシャル', '性別', '要介護度', '判定所見', '担当外(1=はい)']];
+  const rows = [['ベッド位置', 'イニシャル', '性別', '要介護度', '判定所見', '担当外(1=はい 0=いいえ 空欄=変更なし)']];
   const roomDefs = [...FLOOR_200, ...FLOOR_300];
   roomDefs.forEach(({ room, beds }) => {
     if (beds === 1) {
@@ -1754,7 +1762,8 @@ function importCsv(event) {
         const gender    = (cols[2] || '').trim();
         const careLevel = (cols[3] || '').trim();
         const assessment = (cols[4] || '').trim();
-        const infoOnly  = (cols[5] || '').trim() === '1';
+        const infoOnlyCol = (cols[5] || '').trim();
+        const infoOnly  = infoOnlyCol === '1';
 
         const existing = residents.find(r => r.bed === bed);
         if (existing) {
@@ -1762,7 +1771,14 @@ function importCsv(event) {
           if (gender)    existing.gender    = gender;
           if (careLevel) existing.careLevel = careLevel;
           if (assessment) existing.assessment = assessment;
-          existing.infoOnly = infoOnly;
+          // 1 で担当外、0 で担当中。空欄なら変更しない
+          if (infoOnlyCol === '1' && !existing.infoOnly) {
+            existing.infoOnly = true;
+            existing.infoOnlySince = todayYMD().slice(0, 8) + '01';
+          } else if (infoOnlyCol === '0') {
+            existing.infoOnly = false;
+            existing.infoOnlySince = '';
+          }
           updated++;
         } else {
           residents.push({
@@ -1888,6 +1904,8 @@ function showToast(msg) {
 }
 
 function openBackupModal() {
+  // 一覧を開いている間に履歴の順番が変わらないよう、先に今の内容を記録しておく
+  autoBackup();
   const monthKeys = new Set();
   residents.forEach(r => getMonthKeys(r).forEach(k => monthKeys.add(k)));
   document.getElementById('backup-stat-residents').textContent = residents.length;
@@ -2373,6 +2391,20 @@ function hasUnsavedCardChanges(id) {
   if (adEl && adEl.value !== (snap.assessmentDate || '')) return true;
   const ioEl = document.getElementById('infoonly-' + id);
   if (ioEl && ioEl.checked !== !!snap.infoOnly) return true;
+  // 会議の入力欄（会議日・短期目標・判定所見・作成日）を保存済みの値と比べる
+  const differs = (elId, saved) => {
+    const el = document.getElementById(elId);
+    return !!el && el.value !== (saved || '').replace(/\r\n?/g, '\n');
+  };
+  const meetingEdited = (r.meetings || []).some((m, mIdx) => {
+    const key = id + '-' + mIdx;
+    return differs('m-date-' + key, m.date)
+      || differs('sg-start-' + key, m.shortGoalStart)
+      || differs('sg-end-' + key, m.shortGoalEnd)
+      || differs('m-assessment-' + key, m.assessment)
+      || m.docs.some((doc, dIdx) => differs('dd-' + key + '-' + dIdx, doc.createdDate));
+  });
+  if (meetingEdited) return true;
   // 会議のチェック状態
   var changed = false;
   (r.meetings || []).forEach(function(m, mIdx) {
@@ -2576,8 +2608,7 @@ function onMeetingDateChange(residentId, mIdx, dateVal) {
   // 短期目標：会議日の翌月1日から2ヶ月後の末日
   const sgStart = nextMonthFirst(dateVal);
   const sgEnd = threeMonthEnd(sgStart);
-  m.shortGoalStart = sgStart;
-  m.shortGoalEnd = sgEnd;
+  // 画面の入力欄だけを書き換え、データへの反映は保存時に行う（破棄できるように）
   const sgStartEl = document.getElementById(`sg-start-${residentId}-${mIdx}`);
   if (sgStartEl) sgStartEl.value = sgStart;
   const sgEndEl = document.getElementById(`sg-end-${residentId}-${mIdx}`);
@@ -4050,6 +4081,35 @@ document.getElementById('bed-detail-modal').addEventListener('click', function(e
   if (e.target === this) closeBedDetail();
 });
 
+// 自動バックアップの間引き：直近3件＋同じ日の1時間ごと（3件まで）＋1日ごと（7日分）
+const BACKUP_MAX_CHARS = 1000000;  // 保存領域は他のアプリと共用のため、合計サイズを抑える
+function thinBackupHistory(history) {
+  if (history.length === 0) return history;
+  const newestDay = history[0].date;
+  const days = new Set(), hours = new Set();
+  let hourly = 0;
+  const kept = [];
+  history.forEach((b, i) => {
+    const hour = b.date + ' ' + String(b.time || '').slice(0, 2);
+    let kind = null;
+    if (i < 3) kind = 'recent';
+    else if (!days.has(b.date) && days.size < 7) kind = 'day';
+    else if (b.date === newestDay && !hours.has(hour) && hourly < 3) { kind = 'hour'; hourly++; }
+    if (!kind) return;
+    days.add(b.date);
+    hours.add(hour);
+    kept.push({ b, kind, size: JSON.stringify(b).length });
+  });
+  // 大きすぎるときは、1時間ごと → 1日ごとの順に古いものから外す（直近3件は残す）
+  let total = kept.reduce((sum, k) => sum + k.size, 0);
+  ['hour', 'day'].forEach(kind => {
+    for (let i = kept.length - 1; i >= 0 && total > BACKUP_MAX_CHARS; i--) {
+      if (kept[i].kind === kind) total -= kept.splice(i, 1)[0].size;
+    }
+  });
+  return kept.map(k => k.b);
+}
+
 function autoBackup() {
   if (residents.length === 0) return;
   try {
@@ -4061,20 +4121,20 @@ function autoBackup() {
     var historyRaw = localStorage.getItem('careplan_backup_history');
     var history = historyRaw ? JSON.parse(historyRaw) : [];
 
-    // 新しいバックアップを先頭に追加
-    history.unshift({
-      data: residents,
-      date: dateStr,
-      time: timeStr,
-      count: residents.length
-    });
+    // 前回から内容が変わったときだけ追加する
+    if (history.length === 0 || JSON.stringify(history[0].data) !== JSON.stringify(residents)) {
+      history.unshift({
+        data: residents,
+        date: dateStr,
+        time: timeStr,
+        count: residents.length
+      });
+      history = thinBackupHistory(history);
+      localStorage.setItem('careplan_backup_history', JSON.stringify(history));
 
-    // 3件に絞る
-    history = history.slice(0, 3);
-    localStorage.setItem('careplan_backup_history', JSON.stringify(history));
-
-    // 後方互換：従来のキーにも保存
-    localStorage.setItem('careplan_last_backup', JSON.stringify(history[0]));
+      // 後方互換：従来のキーにも保存
+      localStorage.setItem('careplan_last_backup', JSON.stringify(history[0]));
+    }
 
     const indicator = document.getElementById('auto-backup-indicator');
     if (indicator) {
