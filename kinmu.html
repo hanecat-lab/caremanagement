@@ -2061,7 +2061,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var wrap = $('gridwrap'), keepX = wrap.scrollLeft, keepY = wrap.scrollTop;
     var t = buildTable({
       onDown: function (r, d, e) {
-        if (e.button === 2) return;   // 右クリックはメニュー（選び方は contextmenu で決める）
+        if (isMenuClick(e)) return;   // 右クリックはメニュー（選び方は contextmenu で決める）
         if (e.shiftKey && sel) selEnd = { r: r, d: d }; else { sel = { r: r, d: d }; selEnd = null; }
         dragging = true; renderGrid();
       },
@@ -2100,7 +2100,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var savedSel = sel; if (!fsRange) sel = null;         // 全画面では選択の色を出さない（範囲を選ぶときだけ出す）
     var t = buildTable({ compact: true, showRange: fsRange, onCell: openPop,
       onDown: fsRange ? function (r, d, e) {
-        if (e && e.button === 2) return;   // 右クリックはメニュー
+        if (isMenuClick(e)) return;   // 右クリックはメニュー
         // 1回目に押したマスが始め、2回目が終わり（パソコンはドラッグでも選べる）
         if (fsPending && !(sel && sel.r === r && sel.d === d)) { selEnd = { r: r, d: d }; fsPending = false; }
         else { sel = { r: r, d: d }; selEnd = null; fsPending = true; }
@@ -2258,6 +2258,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
   /* ---------- 右クリックのメニュー（パソコン） ---------- */
   var ctx = null;
+  // 右クリック、または Mac の control＋クリック（Mac ではこれも右クリック扱い。Windows の Ctrl＋クリックは普通のクリック）
+  var IS_MAC = /Mac/.test(navigator.platform || '');
+  function isMenuClick(e) { return !!e && (e.button === 2 || (IS_MAC && e.button === 0 && e.ctrlKey)); }
   function closeCtx() {
     if (!ctx) return;
     ctx.el.remove(); document.removeEventListener('mousedown', ctx.out, true); document.removeEventListener('keydown', ctx.esc, true);
