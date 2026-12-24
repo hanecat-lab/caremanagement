@@ -1755,8 +1755,8 @@ function importData(event) {
       const data = JSON.parse(e.target.result);
       if (!Array.isArray(data)) throw new Error();
       if (!confirm(`${data.length}件のデータを読み込みます。現在のデータは上書きされます。よろしいですか？`)) return;
-      residents = data;
-      residents.forEach(r => {
+      // 補完・検査を読み込みデータ側で済ませ、失敗したら現在のデータには触れない
+      data.forEach(r => {
         if (!r.meetings) r.meetings = [];
         if (!r.longGoalStart) r.longGoalStart = '';
         if (!r.longGoalEnd) r.longGoalEnd = '';
@@ -1781,9 +1781,12 @@ function importData(event) {
           ensureChecklistDoc(m);
         });
       });
+      try { localStorage.setItem('careplan_before_import', JSON.stringify(residents)); } catch(e2) {}
+      residents = data;
       save();
       openCards = new Set();
       openMeetings = {};
+      skipFormRestore();
       render();
       closeBackupModal();
       showToast(`${data.length}件を読み込みました`);
@@ -1835,8 +1838,10 @@ function quickRestore(idx) {
     const history = JSON.parse(historyRaw);
     const backup = history[idx];
     if (!backup) { alert('バックアップが見つかりません'); return; }
-    residents = backup.data;
-    residents.forEach(r => {
+    // 補完・検査を復元データ側で済ませ、失敗したら現在のデータには触れない
+    const data = backup.data;
+    if (!Array.isArray(data)) throw new Error();
+    data.forEach(r => {
       if (!r.meetings) r.meetings = [];
       if (!r.longGoalStart) r.longGoalStart = '';
       if (!r.longGoalEnd) r.longGoalEnd = '';
@@ -1861,9 +1866,12 @@ function quickRestore(idx) {
         ensureChecklistDoc(m);
       });
     });
+    try { localStorage.setItem('careplan_before_import', JSON.stringify(residents)); } catch(e2) {}
+    residents = data;
     save();
     openCards = new Set();
     openMeetings = {};
+    skipFormRestore();
     render();
     closeBackupModal();
     showToast(`${backup.date} ${backup.time}のバックアップを復元しました`);
@@ -2045,7 +2053,10 @@ function applyBulkMeeting() {
         r.longGoalEnd = shiftOneYear(r.longGoalEnd);
       }
     }
+    const oldMeetings = r.meetings.slice();
     r.meetings.push(m);
+    sortMeetingsByDate(r);
+    remapMeetingIndices(r.id, oldMeetings);
   });
 
   save();
@@ -2093,7 +2104,10 @@ function addResident() {
             existing.longGoalEnd = shiftOneYear(existing.longGoalEnd);
           }
         }
+        const oldMeetings = existing.meetings.slice();
         existing.meetings.push(m);
+        sortMeetingsByDate(existing);
+        remapMeetingIndices(existing.id, oldMeetings);
         merged++;
       }
       // 会議日なしならスキップ
@@ -2179,7 +2193,9 @@ function addMeeting(residentId) {
 
   save();
   if (!openMeetings[residentId]) openMeetings[residentId] = new Set();
-  openMeetings[residentId] = new Set([r.meetings.length - 1]);
+  // 未保存の変更がある会議は開いたままにする
+  const keepOpen = [...openMeetings[residentId]].filter(idx => hasUnsavedMeetingChanges(residentId, idx));
+  openMeetings[residentId] = new Set([...keepOpen, r.meetings.length - 1]);
   openCards.add(residentId);
   render();
 }
@@ -2188,7 +2204,9 @@ function deleteMeeting(residentId, origIdx) {
   const r = residents.find(r => r.id === residentId);
   const dispNum = (r.meetingOffset || 1) + origIdx;
   showConfirm(`第${dispNum}回の記録を削除しますか？`, () => {
+    const oldMeetings = r.meetings.slice();
     r.meetings.splice(origIdx, 1);
+    remapMeetingIndices(residentId, oldMeetings);
     save();
     render();
     showToast('削除しました');
@@ -2216,6 +2234,16 @@ function takeCardSnapshot(id) {
   if (assessEl) snap.assessment = assessEl.value;
   const sinceEl = document.getElementById('infoonly-since-' + id);
   if (sinceEl) snap.infoOnlySince = sinceEl.value;
+  const lgsEl = document.getElementById('lg-start-' + id);
+  if (lgsEl) snap.lgStart = lgsEl.value;
+  const lgeEl = document.getElementById('lg-end-' + id);
+  if (lgeEl) snap.lgEnd = lgeEl.value;
+  const offEl = document.getElementById('offset-' + id);
+  if (offEl) snap.offset = offEl.value;
+  const adEl = document.getElementById('assessment-date-' + id);
+  if (adEl) snap.assessmentDate = adEl.value;
+  const ioEl = document.getElementById('infoonly-' + id);
+  if (ioEl) snap.infoOnly = ioEl.checked;
   // 開いている会議のチェック状態
   snap.meetings = {};
   (r.meetings || []).forEach(function(m, mIdx) {
@@ -2253,6 +2281,16 @@ function hasUnsavedCardChanges(id) {
   if (assessEl && assessEl.value !== (snap.assessment || '')) return true;
   const sinceEl = document.getElementById('infoonly-since-' + id);
   if (sinceEl && sinceEl.value !== (snap.infoOnlySince || '')) return true;
+  const lgsEl = document.getElementById('lg-start-' + id);
+  if (lgsEl && lgsEl.value !== (snap.lgStart || '')) return true;
+  const lgeEl = document.getElementById('lg-end-' + id);
+  if (lgeEl && lgeEl.value !== (snap.lgEnd || '')) return true;
+  const offEl = document.getElementById('offset-' + id);
+  if (offEl && offEl.value !== (snap.offset || '')) return true;
+  const adEl = document.getElementById('assessment-date-' + id);
+  if (adEl && adEl.value !== (snap.assessmentDate || '')) return true;
+  const ioEl = document.getElementById('infoonly-' + id);
+  if (ioEl && ioEl.checked !== !!snap.infoOnly) return true;
   // 会議のチェック状態
   var changed = false;
   (r.meetings || []).forEach(function(m, mIdx) {
@@ -2277,6 +2315,7 @@ function toggleCard(id) {
           delete cardSnapshot[id];
           meetingSnapshot = {};
           openCards.delete(id);
+          skipFormRestore(id);
           render();
         }
       );
@@ -2372,6 +2411,7 @@ function toggleMeeting(residentId, mIdx) {
           // 破棄して閉じる
           delete meetingSnapshot[residentId + '-' + mIdx];
           openMeetings[residentId].delete(mIdx);
+          skipFormRestore(residentId, mIdx);
           render();
         }
       );
@@ -2398,7 +2438,7 @@ function toggleMeeting(residentId, mIdx) {
         },
         function() {
           // 破棄して新しい会議を開く
-          dirty.forEach(function(idx) { delete meetingSnapshot[residentId + '-' + idx]; });
+          dirty.forEach(function(idx) { delete meetingSnapshot[residentId + '-' + idx]; skipFormRestore(residentId, idx); });
           openMeetings[residentId].add(mIdx);
           render();
           setTimeout(function() { takeMeetingSnapshot(residentId, mIdx); }, 50);
@@ -2413,11 +2453,27 @@ function toggleMeeting(residentId, mIdx) {
 }
 
 function toggleCreated(residentId, mIdx, dIdx) {
-  document.getElementById(`dc-${residentId}-${mIdx}-${dIdx}`).classList.toggle('on');
+  toggleDocFlagNow(residentId, mIdx, dIdx, 'created', `dc-${residentId}-${mIdx}-${dIdx}`);
 }
 
 function togglePrint(residentId, mIdx, dIdx) {
-  document.getElementById(`dp-${residentId}-${mIdx}-${dIdx}`).classList.toggle('on');
+  toggleDocFlagNow(residentId, mIdx, dIdx, 'printed', `dp-${residentId}-${mIdx}-${dIdx}`);
+}
+
+// 作成・印刷チェックはタップした時点で保存する（変更検知の控えも合わせて更新）
+function toggleDocFlagNow(residentId, mIdx, dIdx, field, elId) {
+  const r = residents.find(x => x.id === residentId);
+  const doc = r && r.meetings[mIdx] && r.meetings[mIdx].docs[dIdx];
+  if (!doc) return;
+  doc[field] = !doc[field];
+  const el = document.getElementById(elId);
+  if (el) el.classList.toggle('on', doc[field]);
+  const ms = meetingSnapshot[residentId + '-' + mIdx];
+  if (ms && ms.docs[dIdx]) ms.docs[dIdx][field] = doc[field];
+  const cs = cardSnapshot[residentId];
+  if (cs && cs.meetings && cs.meetings[mIdx] && cs.meetings[mIdx].docs[dIdx]) cs.meetings[mIdx].docs[dIdx][field] = doc[field];
+  save();
+  render();
 }
 
 function onMeetingDateChange(residentId, mIdx, dateVal) {
@@ -2502,12 +2558,7 @@ function saveResident(id, keepOpen) {
   });
 
   // 会議を日付順に並べ替え（古い順、日付なしは末尾）
-  r.meetings.sort((a, b) => {
-    if (!a.date && !b.date) return 0;
-    if (!a.date) return 1;
-    if (!b.date) return -1;
-    return a.date.localeCompare(b.date);
-  });
+  sortMeetingsByDate(r);
 
   // カードレベルの判定所見は最新会議から自動同期
   const la = getLatestAssessment(r);
@@ -2516,11 +2567,14 @@ function saveResident(id, keepOpen) {
     const assessmentEl = document.getElementById(`assessment-${id}`);
     if (assessmentEl) r.assessment = assessmentEl.value.trim();
   } else {
-    r.assessment = la.assessment;
+    // 会議に所見がない場合は登録時の所見を残す
+    if (la.assessment) r.assessment = la.assessment;
     if (la.date && !r.assessmentDate) r.assessmentDate = la.date;
   }
 
   save();
+  // 保存済みの値が最新なので、再描画で入力を戻さない
+  skipFormRestore(id);
 
   // 未保存警告から保存した場合：部屋別のまま同じ利用者の会議一覧に留まる
   if (keepOpen) {
@@ -2949,7 +3003,9 @@ function syncEditingFields(id) {
 }
 
 function esc(str) {
-  return (str || '').replace(/`/g, '\\`').replace(/\$/g, '&#36;');
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 function renderMonthCard(r, monthKey) {
@@ -3056,7 +3112,141 @@ function togglePrintMonth(residentId, mIdx, dIdx) {
   render();
 }
 
+// ===== 再描画時の入力保持 =====
+// 開いているカードで手入力した欄（描画時の初期値から変わった欄）だけを覚え、再描画後に戻す
+var formStash = [];          // 前回の再描画で要素が見つからず持ち越した入力
+var formRestoreSkip = null;  // 次の再描画で戻さない対象 { all, residents:Set, meetings:Set }
+var formIndexMap = {};       // 会議の並び替え・削除時の番号付け替え residentId -> {旧:新}
+
+function skipFormRestore(rid, idx) {
+  if (!formRestoreSkip) formRestoreSkip = { all: false, residents: new Set(), meetings: new Set() };
+  if (rid === undefined) formRestoreSkip.all = true;
+  else if (idx === undefined) formRestoreSkip.residents.add(rid);
+  else formRestoreSkip.meetings.add(rid + '-' + idx);
+}
+
+function parseFormId(elId) {
+  for (const rid of openCards) {
+    const m = elId.match(new RegExp('-' + rid + '(?:-(\\d+))?(?:-|$)'));
+    if (m) return { rid: rid, idx: m[1] !== undefined ? parseInt(m[1]) : null };
+  }
+  return null;
+}
+
+function isFormFieldEdited(el) {
+  if (el.readOnly) return false;
+  if (el.tagName === 'SELECT') {
+    let def = 0;
+    for (let i = 0; i < el.options.length; i++) { if (el.options[i].defaultSelected) { def = i; break; } }
+    return el.selectedIndex !== def;
+  }
+  if (el.type === 'checkbox') return el.checked !== el.defaultChecked;
+  return el.value !== el.defaultValue;
+}
+
+function captureFormState() {
+  const entries = formStash.slice();
+  formStash = [];
+  document.querySelectorAll('#resident-list input[id], #resident-list textarea[id], #resident-list select[id]').forEach(el => {
+    if (!isFormFieldEdited(el)) return;
+    const info = parseFormId(el.id);
+    if (!info) return;
+    const entry = { id: el.id, rid: info.rid, idx: info.idx, checkbox: el.type === 'checkbox', value: el.type === 'checkbox' ? el.checked : el.value };
+    const dup = entries.findIndex(e => e.id === el.id);
+    if (dup >= 0) entries[dup] = entry; else entries.push(entry);
+  });
+  return entries;
+}
+
+function restoreFormState(entries) {
+  const skip = formRestoreSkip;
+  const maps = formIndexMap;
+  formRestoreSkip = null;
+  formIndexMap = {};
+  if (skip && skip.all) return;
+  entries.forEach(e => {
+    if (!openCards.has(e.rid)) return;
+    if (skip && skip.residents.has(e.rid)) return;
+    if (e.idx !== null) {
+      if (skip && skip.meetings.has(e.rid + '-' + e.idx)) return;
+      const map = maps[e.rid];
+      if (map && map[e.idx] !== undefined) {
+        const n = map[e.idx];
+        if (n < 0) return;
+        e.id = e.id.replace('-' + e.rid + '-' + e.idx, '-' + e.rid + '-' + n);
+        e.idx = n;
+      }
+    }
+    const el = document.getElementById(e.id);
+    if (!el) {
+      // カードが検索で隠れている等：開いている間は持ち越す
+      if (e.idx === null || (openMeetings[e.rid] && openMeetings[e.rid].has(e.idx))) formStash.push(e);
+      return;
+    }
+    if (e.checkbox) {
+      el.checked = e.value;
+      if (el.id === 'infoonly-' + e.rid) {
+        const track = document.getElementById('infoonly-track-' + e.rid);
+        const thumb = document.getElementById('infoonly-thumb-' + e.rid);
+        if (track) track.style.background = el.checked ? 'var(--accent)' : 'var(--border)';
+        if (thumb) thumb.style.left = el.checked ? '23px' : '3px';
+      }
+    } else {
+      el.value = e.value;
+    }
+  });
+}
+
+// 会議の並び替え・削除後に、開いている会議・変更検知の控え・入力保持の番号を付け替える
+function remapMeetingIndices(rid, oldMeetings) {
+  const r = residents.find(x => x.id === rid);
+  if (!r) return;
+  const map = {};
+  let changed = false;
+  oldMeetings.forEach((m, i) => { const n = r.meetings.indexOf(m); map[i] = n; if (n !== i) changed = true; });
+  if (!changed) return;
+  formIndexMap[rid] = map;
+  if (openMeetings[rid]) {
+    openMeetings[rid] = new Set([...openMeetings[rid]].map(i => map[i] !== undefined ? map[i] : i).filter(i => i >= 0));
+  }
+  const newSnap = {};
+  Object.keys(meetingSnapshot).forEach(k => {
+    if (k.indexOf(rid + '-') === 0) {
+      const i = parseInt(k.slice(rid.length + 1));
+      const n = map[i] !== undefined ? map[i] : i;
+      if (n >= 0) newSnap[rid + '-' + n] = meetingSnapshot[k];
+    } else {
+      newSnap[k] = meetingSnapshot[k];
+    }
+  });
+  meetingSnapshot = newSnap;
+  const cs = cardSnapshot[rid];
+  if (cs && cs.meetings) {
+    const nm = {};
+    Object.keys(cs.meetings).forEach(k => {
+      const n = map[k] !== undefined ? map[k] : parseInt(k);
+      if (n >= 0) nm[n] = cs.meetings[k];
+    });
+    cs.meetings = nm;
+  }
+}
+
+function sortMeetingsByDate(r) {
+  r.meetings.sort((a, b) => {
+    if (!a.date && !b.date) return 0;
+    if (!a.date) return 1;
+    if (!b.date) return -1;
+    return a.date.localeCompare(b.date);
+  });
+}
+
 function render() {
+  const formState = captureFormState();
+  renderMain();
+  restoreFormState(formState);
+}
+
+function renderMain() {
   const list = document.getElementById('resident-list');
 
   if (residents.length === 0) {
@@ -3348,7 +3538,7 @@ function render() {
               <div class="section-label">判定所見${r.infoOnly ? '' : '（最新会議）'}</div>
               ${r.infoOnly
                 ? `<textarea id="assessment-${r.id}" placeholder="判定所見を入力" style="font-family:inherit;font-size:16px;width:100%;min-height:52px;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:7px 8px;outline:none;resize:vertical;line-height:1.6;box-sizing:border-box;">${esc(r.assessment || '')}</textarea>`
-                : `<textarea id="assessment-${r.id}" readonly placeholder="最新の会議に判定所見を入力すると反映されます" style="background:#f5f3f0;color:var(--text-sub);cursor:default;">${esc(getLatestAssessment(r).assessment)}</textarea>`
+                : `<textarea id="assessment-${r.id}" readonly placeholder="最新の会議に判定所見を入力すると反映されます" style="background:#f5f3f0;color:var(--text-sub);cursor:default;">${esc(getLatestAssessment(r).assessment || r.assessment)}</textarea>`
               }
               <div style="margin-top:6px;display:flex;align-items:center;gap:8px;">
                 <span style="font-size:12px;color:var(--text-sub);white-space:nowrap;">判定日</span>
