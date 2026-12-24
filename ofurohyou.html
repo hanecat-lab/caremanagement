@@ -1077,7 +1077,7 @@ body[data-print-mode="a4preview"] #a4PreviewPrintArea .general-sheet .sheet-head
 <div class="settings-group"><div class="settings-label">文字の大きさ</div><div class="font-controls">
 <div class="font-group"><label for="font-size-all">表全体の文字</label><span class="font-sample font-sample--all" id="fontAllSample">表</span><button class="font-btn" id="fontAllMinus">小さく</button><input id="font-size-all" type="range" min="12" max="24" step="1"><button class="font-btn" id="fontAllPlus">大きく</button><span class="font-value" id="fontAllVal"></span></div>
 <div class="font-group"><label for="font-size-name">名前の文字</label><span class="font-sample font-sample--name" id="fontNameSample">山田</span><button class="font-btn" id="fontNameMinus">小さく</button><input id="font-size-name" type="range" min="12" max="35" step="1"><button class="font-btn" id="fontNamePlus">大きく</button><span class="font-value" id="fontNameVal"></span></div>
-</div><div class="font-presets" style="margin-top:8px"><button class="font-preset" id="fontPresetStd" type="button">標準</button><button class="font-preset" id="fontPresetMid" type="button">少し大きく</button><button class="font-preset" id="fontPresetBig" type="button">大きく</button><span class="font-hint">表全体と名前の両方が変わります。細かく調整したいときは上のスライダーを使ってください。</span></div></div>
+</div><div class="font-presets" style="margin-top:8px"><button class="font-preset" id="fontPresetStd" type="button">標準</button><button class="font-preset" id="fontPresetMid" type="button">少し大きく</button><button class="font-preset" id="fontPresetBig" type="button">大きく</button><span class="font-hint">表全体と名前の両方が変わります。細かく調整したいときは上のスライダーを使ってください。</span></div><div class="a4-preview-overflow-note" id="printFitNote" role="alert" style="margin:10px 0 0"></div></div>
 <div class="settings-group"><div class="settings-label">まとめて印刷</div>
 <div class="toolbar-row"><button class="action-btn primary" id="a5ComboBtn" type="button">機械浴＋一般浴をA4縦に2枚印刷</button></div>
 <div class="danger-note" style="margin-top:6px">上に機械浴、下に一般浴をA5サイズで配置します。印刷前にプレビューを表示します。</div></div>
@@ -2929,6 +2929,7 @@ function render(){
   renderDiaper();
   renderGeneral();
   updateUndoButtons();
+  updatePrintFitNote();
 }
 // toolbar events
 document.getElementById("font-size-all").onchange=e=>{setSchedule(s=>({...s,fontSize:Number(e.target.value)}));};
@@ -3113,10 +3114,10 @@ function printA5Combo(){
   window.print();
 }
 // 余白のある紙全体ではなく、印刷に残る見出し・名前・枠の下端で判定する。
-function a4PreviewContentOverflow(page){
+function a4PreviewContentOverflow(page,root=document){
   if(page==="diaper") return false; // オムツ表はページ単位で改ページする
-  const paper=document.querySelector(".a4-preview-paper");
-  const content=document.getElementById("a4PreviewContent");
+  const paper=root.querySelector(".a4-preview-paper");
+  const content=root.getElementById("a4PreviewContent");
   if(!paper||!content||!content.firstElementChild) return false;
   const sheet=content.firstElementChild;
   const printableBottom=paper.getBoundingClientRect().top+(198/25.4*96);
@@ -3136,16 +3137,69 @@ function a4PreviewContentOverflow(page){
   }else if(page==="general"){
     add(sheet.querySelector(".sheet-title"));
     sheet.querySelectorAll(".general-weekday-box").forEach(add);
-    sheet.querySelectorAll(".general-row").forEach(row=>{
-      const names=Array.from(row.querySelectorAll(".general-name-cell .a4-preview-text"));
-      const floors=Array.from(row.querySelectorAll(".general-floor-btn"));
-      if(names.some(n=>n.textContent.trim())||floors.some(f=>f.textContent.trim()&&f.textContent.trim()!=="—")){
-        add(row);
-        names.filter(n=>n.textContent.trim()).forEach(add);
-      }
-    });
+    // 一般浴は下の空欄の行と表の下余白も印刷に残り、それが入らないと2枚に分かれる。
+    sheet.querySelectorAll(".general-row").forEach(add);
+    return ink.length>0&&Math.max(...ink)>printableBottom-8;
   }
   return ink.length>0&&Math.max(...ink)>printableBottom;
+}
+// スマホの幅では配置が縦並びに変わり、紙と違う結果になる。パソコン幅の見えない枠に写して測る。
+function measureA4Preview(fn){
+  const frame=document.createElement("iframe"); frame.setAttribute("aria-hidden","true"); frame.tabIndex=-1;
+  frame.style.cssText="position:fixed;left:-10000px;top:0;width:1280px;height:900px;border:0;visibility:hidden";
+  document.body.appendChild(frame);
+  try{
+    const root=frame.contentDocument; root.open(); root.write(`<!DOCTYPE html><html lang="ja"><head>${Array.from(document.querySelectorAll("style")).map(st=>st.outerHTML).join("")}</head><body></body></html>`); root.close();
+    root.body.innerHTML=document.getElementById("a4PreviewOverlay").outerHTML; root.querySelector(".a4-preview-paper").style.zoom="";
+    return fn(root);
+  }finally{frame.remove();}
+}
+// 文字の大きさを合わせる時点の警告。印刷プレビューと同じ紙面を画面に出さずに組み、同じ判定をする。
+function a4PreviewCutNames(root){
+  const names=[];
+  root.querySelectorAll("#a4PreviewContent .name-cell .a4-preview-text,#a4PreviewContent .general-name-cell .a4-preview-text,#a4PreviewContent .diaper-name").forEach(el=>{
+    const name=el.textContent.trim(); if(!name||!el.getClientRects().length) return;
+    const range=root.createRange(); range.selectNodeContents(el);
+    const text=range.getBoundingClientRect(), lines=new Set(Array.from(range.getClientRects()).map(r=>Math.round(r.top))).size;
+    const row=(el.closest(".row,.general-row")||el.parentElement).getBoundingClientRect(), box=el.parentElement.getBoundingClientRect();
+    if((lines>1&&text.height>row.height)||text.width>box.width+2) names.push(name);
+  });
+  return [...new Set(names)];
+}
+function printFitProblems(){
+  const page=currentPage, group=currentDiaperGroup, found=[];
+  const targets=[["main",null,"機械浴（A4横）"],["general",null,"一般浴（A4横）"],...GROUP_KEYS.map(k=>["diaper",k,`オムツ表 ${GROUP_META[k].title}（A4横）`])];
+  try{
+    for(const [target,key,label] of targets){
+      currentPage=target; if(key) currentDiaperGroup=key;
+      openA4Preview();
+      measureA4Preview(root=>{
+        if(a4PreviewContentOverflow(target,root)) found.push({label,kind:"page"});
+        const names=a4PreviewCutNames(root); if(names.length) found.push({label,kind:"name",names});
+      });
+      closeA4Preview();
+    }
+    openA5Combo(); fitA5ComboHalf("a5ComboMech",16); fitA5ComboHalf("a5ComboGeneral",0);
+    if(!checkA5ComboFit()) found.push({label:"機械浴＋一般浴（A4縦）",kind:"page"});
+    closeA5Combo();
+  }finally{currentPage=page; currentDiaperGroup=group;}
+  return found;
+}
+let printFitTimer=null, printFitKey="";
+function updatePrintFitNote(){
+  if(printFitTimer) clearTimeout(printFitTimer);
+  if(currentPage!=="settings") return;
+  printFitTimer=setTimeout(()=>{
+    printFitTimer=null;
+    if(currentPage!=="settings"||document.querySelector(".a4-preview-overlay.open,.a5-combo-overlay.open")) return;
+    const key=[schedule.fontSize,schedule.nameFontSize,undoKey()].join("|"); if(key===printFitKey) return;
+    const found=printFitProblems(); printFitKey=key;
+    const note=document.getElementById("printFitNote"); note.replaceChildren(); note.classList.toggle("show",found.length>0); if(!found.length) return;
+    const line=text=>{const d=document.createElement("div"); d.textContent=text; note.appendChild(d);};
+    line("⚠ 今の文字の大きさでは、印刷ではみ出します");
+    found.forEach(f=>line(f.kind==="page"?`・${f.label}：表が用紙に収まりません`:`・${f.label}：長い名前が枠に収まりません（${f.names[0]}さん${f.names.length>1?` ほか${f.names.length-1}人`:""}）`));
+    line(found.some(f=>f.kind==="page")?"文字を小さくするか、表の行数を減らしてください。":"「名前の文字」を小さくしてください。");
+  },30);
 }
 function openA4Preview(){
   refreshAutoBathDate();
@@ -3192,7 +3246,7 @@ function openA4Preview(){
   content.appendChild(clone);
   const ov=document.getElementById("a4PreviewOverlay"); if(ov) ov.classList.add("open");
   try{document.body.style.overflow="hidden";}catch(e){}
-  try{window.__a4FitMode="fit"; const fitBtn=document.getElementById("a4PreviewFitBtn"); if(fitBtn) fitBtn.textContent="拡大表示"; const note=document.getElementById("a4PreviewOverflowNote"); if(note) note.classList.remove("show"); requestAnimationFrame(()=>{try{const scroll=document.querySelector(".a4-preview-scroll"); const paper=document.querySelector(".a4-preview-paper"); if(!scroll||!paper) return; paper.style.zoom=""; const overflow=a4PreviewContentOverflow(currentPage); const w=paper.offsetWidth; const avail=scroll.clientWidth-24; if(w>0&&avail>0){const z=Math.min(1,avail/w); paper.style.zoom=String(z);} if(note) note.classList.toggle("show",overflow);}catch(e){}});}catch(e){}
+  try{window.__a4FitMode="fit"; const fitBtn=document.getElementById("a4PreviewFitBtn"); if(fitBtn) fitBtn.textContent="拡大表示"; const note=document.getElementById("a4PreviewOverflowNote"); if(note) note.classList.remove("show"); requestAnimationFrame(()=>{try{const scroll=document.querySelector(".a4-preview-scroll"); const paper=document.querySelector(".a4-preview-paper"); if(!scroll||!paper) return; paper.style.zoom=""; const overflow=!!document.getElementById("a4PreviewContent").firstElementChild&&measureA4Preview(root=>a4PreviewContentOverflow(currentPage,root)); const w=paper.offsetWidth; const avail=scroll.clientWidth-24; if(w>0&&avail>0){const z=Math.min(1,avail/w); paper.style.zoom=String(z);} if(note) note.classList.toggle("show",overflow);}catch(e){}});}catch(e){}
 }
 function printA4Preview(){
   // プレビューで見えている表をそのまま印刷する（プレビューを隠して本体を印刷する従来の挙動はやめる）
