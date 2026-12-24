@@ -954,6 +954,82 @@
     border-bottom-color: var(--accent);
   }
 
+  /* 印刷日（月別表示） */
+  .printed-date {
+    position: relative;
+    display: block;
+    margin-top: 3px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--green);
+    text-decoration: underline;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .printed-date.none { color: var(--text-sub); }
+  .printed-date input {
+    position: absolute;
+    inset: -4px 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  /* やること */
+  .todo-section {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .todo-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--accent);
+    padding: 10px 14px;
+  }
+  .todo-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+  .todo-item + .todo-item { border-top: 1px solid var(--border); }
+  .todo-row .bed-badge { cursor: pointer; flex-shrink: 0; }
+  .todo-main { flex: 1; min-width: 0; }
+  .todo-name { font-size: 14px; font-weight: 700; }
+  .todo-sub { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+  .todo-due { font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .todo-due.over { color: var(--red); }
+  .todo-btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .todo-btn.solid { color: #fff; background: var(--accent); }
+  .todo-plan-form { display: flex; gap: 8px; padding: 0 14px 12px; }
+  .todo-plan-form input {
+    flex: 1;
+    min-width: 0;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+  }
+
   /* フロアマップ */
   .floor-section {
     margin-bottom: 20px;
@@ -1141,6 +1217,7 @@
   <div class="tab-bar">
     <button class="tab-btn active" id="tab-list" onclick="switchTab('list')">📋 書類管理</button>
     <button class="tab-btn" id="tab-map" onclick="switchTab('map')">🏠 フロアマップ</button>
+    <button class="tab-btn" id="tab-todo" onclick="switchTab('todo')">✅ やること</button>
   </div>
 
   <!-- 書類管理タブ -->
@@ -1161,6 +1238,11 @@
   <!-- フロアマップタブ -->
   <div id="pane-map" style="display:none;">
     <div id="floor-map"></div>
+  </div>
+
+  <!-- やることタブ -->
+  <div id="pane-todo" style="display:none;">
+    <div id="todo-list"></div>
   </div>
 </div>
 
@@ -1281,7 +1363,7 @@
 <div class="modal-overlay" id="meeting-due-modal">
   <div class="modal">
     <h2 style="color:#2f6a2f;">📅 次回会議の時期です</h2>
-    <p style="font-size:12px;color:var(--text-sub);margin-bottom:12px;">前回の会議から2ヶ月1週間が経過した利用者です。</p>
+    <p style="font-size:12px;color:var(--text-sub);margin-bottom:12px;">前回の会議から2か月後の月に入り、次回の会議日が未登録の利用者です。</p>
     <div id="meeting-due-list" style="max-height:320px;overflow-y:auto;"></div>
     <div class="modal-actions">
       <button class="btn-primary" onclick="closeMeetingDueModal()">閉じる</button>
@@ -1305,7 +1387,7 @@
 <div class="modal-overlay" id="alert-modal">
   <div class="modal">
     <h2>⚠️ ケアプラン印刷の期限超過</h2>
-    <p style="font-size:12px;color:var(--text-sub);margin-bottom:12px;">最新の担当者会議から7日が過ぎても、ケアプランが印刷されていない利用者です。</p>
+    <p style="font-size:12px;color:var(--text-sub);margin-bottom:12px;">会議日から7日が過ぎても、作成済みのケアプランが印刷されていない利用者です。</p>
     <div id="alert-list" style="max-height:320px;overflow-y:auto;"></div>
     <div class="modal-actions">
       <button class="btn-primary" onclick="closeAlertModal()">閉じる</button>
@@ -2466,6 +2548,7 @@ function toggleDocFlagNow(residentId, mIdx, dIdx, field, elId) {
   const doc = r && r.meetings[mIdx] && r.meetings[mIdx].docs[dIdx];
   if (!doc) return;
   doc[field] = !doc[field];
+  if (field === 'printed') doc.printedDate = doc.printed ? todayYMD() : '';
   const el = document.getElementById(elId);
   if (el) el.classList.toggle('on', doc[field]);
   const ms = meetingSnapshot[residentId + '-' + mIdx];
@@ -2671,57 +2754,26 @@ function updateStats() {
   updateAlert();
 }
 
-// 最新会議から7日経過してケアプラン未印刷の利用者を返す
-function getOverdueResidents() {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const result = [];
-  residents.forEach(r => {
-    if (!r.meetings || r.meetings.length === 0) return;
-    // 全会議をチェック
-    const overdueMeetings = [];
-    r.meetings.forEach((meeting, idx) => {
-      if (!meeting.date) return;
-      // 担当外に切り替えた月以降の会議は対象外
-      if (r.infoOnly && r.infoOnlySince && meeting.date >= r.infoOnlySince) return;
-      const [y, m, d] = meeting.date.split('-').map(Number);
-      const meetingDate = new Date(y, m - 1, d);
-      const diffDays = Math.floor((today - meetingDate) / (1000 * 60 * 60 * 24));
-      if (diffDays < 7) return;
-      const careplan = meeting.docs.find(doc => doc.name === 'ケアプラン');
-      if (careplan && !careplan.printed) {
-        overdueMeetings.push({ meetingDate: meeting.date, diffDays, idx });
-      }
-    });
-    if (overdueMeetings.length > 0) {
-      result.push({ r, overdueMeetings });
-    }
+// 上部の警告は「やること」と同じ一覧（getTodoItems）から作り、基準がずれないようにする
+// 期限（会議から7日）を過ぎたケアプランを利用者ごとにまとめる
+function groupOverdueCareplans(items) {
+  const today = todayYMD();
+  const map = new Map();
+  items.filter(t => t.remain !== null && t.remain < 0).forEach(t => {
+    if (!map.has(t.r)) map.set(t.r, []);
+    map.get(t.r).push({ meetingDate: t.m.date, diffDays: daysBetween(t.m.date, today), idx: t.mIdx });
   });
-  return result;
+  return [...map];
+}
+
+// 作成済みで、期限を過ぎても未印刷のケアプランがある利用者を返す
+function getOverdueResidents() {
+  return groupOverdueCareplans(getTodoItems().print).map(([r, overdueMeetings]) => ({ r, overdueMeetings }));
 }
 
 function getMeetingDueResidents() {
-  const now = new Date();
-  const result = [];
-  residents.forEach(function(r) {
-    if (r.infoOnly) return;
-    if (!r.meetings || r.meetings.length === 0) return;
-    // 今日以前の最新会議を取得
-    var today = now.toISOString().slice(0, 10);
-    var pastMeetings = r.meetings.filter(function(m) { return m.date && m.date <= today; });
-    if (pastMeetings.length === 0) return;
-    var latest = pastMeetings[pastMeetings.length - 1];
-    var parts = latest.date.split('-').map(Number);
-    var meetingDate = new Date(parts[0], parts[1] - 1, parts[2]);
-    var diffDays = Math.floor((now - meetingDate) / (1000 * 60 * 60 * 24));
-    // 2ヶ月1週間 = 70日以上
-    if (diffDays >= 70) {
-      result.push({ r: r, meetingDate: latest.date, diffDays: diffDays });
-    }
-  });
-  // 経過日数が多い順
-  result.sort(function(a, b) { return b.diffDays - a.diffDays; });
-  return result;
+  const today = todayYMD();
+  return getTodoItems().plan.map(({ r, last }) => ({ r, meetingDate: last, diffDays: daysBetween(last, today) }));
 }
 
 function openMeetingDueModal() {
@@ -2749,26 +2801,7 @@ function closeMeetingDueModal() {
 }
 
 function getUncreatedResidents() {
-  const now = new Date(); const today = toYMD(now.getFullYear(), now.getMonth(), now.getDate());
-  const result = [];
-  residents.forEach(r => {
-    if (r.infoOnly) return;
-    const uncreatedMeetings = [];
-    (r.meetings || []).forEach((m, idx) => {
-      if (!m.date || m.date > today) return;
-      // 会議日から7日経過しているか
-      const [y, mo, d] = m.date.split('-').map(Number);
-      const meetingDate = new Date(y, mo - 1, d);
-      const diffDays = Math.floor((new Date() - meetingDate) / (1000 * 60 * 60 * 24));
-      if (diffDays < 7) return;
-      const careplan = m.docs.find(d => d.name === 'ケアプラン');
-      if (careplan && !careplan.created) {
-        uncreatedMeetings.push({ meetingDate: m.date, idx, diffDays });
-      }
-    });
-    if (uncreatedMeetings.length > 0) result.push({ r, uncreatedMeetings });
-  });
-  return result;
+  return groupOverdueCareplans(getTodoItems().create).map(([r, uncreatedMeetings]) => ({ r, uncreatedMeetings }));
 }
 
 function updateAlert() {
@@ -3032,6 +3065,7 @@ function renderMonthCard(r, monthKey) {
           <div class="print-check">
             <button class="print-toggle${doc.printed ? ' on' : ''}" onclick="${isExcludedFromChecklist ? '' : `togglePrintMonth('${r.id}',${origIdx},${dIdx})`}"${isExcludedFromChecklist ? ' disabled' : ''}></button>
           </div>
+          ${doc.printed ? `<label class="printed-date${doc.printedDate ? '' : ' none'}"><span>${esc(fmtPrintedDate(doc.printedDate))}</span><input type="date" aria-label="${esc(doc.name)}の印刷日" value="${esc(doc.printedDate)}"${isExcludedFromChecklist ? ' disabled' : ''} onclick="try{this.showPicker()}catch(e){}" onchange="setPrintedDate('${r.id}',${origIdx},${dIdx},this)"></label>` : ''}
         </td>
       </tr>
     `).join('');
@@ -3108,8 +3142,175 @@ function togglePrintMonth(residentId, mIdx, dIdx) {
   if (!r || !r.meetings[mIdx]) return;
   const doc = r.meetings[mIdx].docs[dIdx];
   doc.printed = !doc.printed;
+  doc.printedDate = doc.printed ? todayYMD() : '';
   save();
   render();
+}
+
+function todayYMD() {
+  const now = new Date();
+  return toYMD(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+function fmtPrintedDate(s) {
+  if (!s) return '日付なし';
+  const [, m, d] = s.split('-').map(Number);
+  return `${m}/${d}`;
+}
+
+// 印刷日の手直し。iPhoneは日付を選んでいる途中でも change が来るため、再描画せず表示だけ書き換える
+function setPrintedDate(residentId, mIdx, dIdx, input) {
+  const r = residents.find(x => x.id === residentId);
+  const doc = r && r.meetings[mIdx] && r.meetings[mIdx].docs[dIdx];
+  if (!doc) return;
+  doc.printedDate = input.value;
+  save();
+  const label = input.parentElement;
+  label.querySelector('span').textContent = fmtPrintedDate(doc.printedDate);
+  label.classList.toggle('none', !doc.printedDate);
+}
+
+// ===== やること =====
+const PRINT_LIMIT_DAYS = 7;  // ケアプランの印刷期限（会議日から）
+const NEXT_MEETING_MONTHS = 2;  // 次回会議の目安（前回会議から）
+var todoPlanOpen = null;  // 会議日の入力欄を開いている利用者
+var todoLastTap = 0;
+
+// 月末は繰り上げず、その月の末日に合わせる（例：12/31の2か月後は2月末）
+function addMonthsYMD(dateStr, months) {
+  const [y, m, d] = parseYMD(dateStr);
+  const last = new Date(y, m + months + 1, 0);
+  return toYMD(last.getFullYear(), last.getMonth(), Math.min(d, last.getDate()));
+}
+
+function daysBetween(fromStr, toStr) {
+  const [y1, m1, d1] = parseYMD(fromStr);
+  const [y2, m2, d2] = parseYMD(toStr);
+  return Math.round((Date.UTC(y2, m2, d2) - Date.UTC(y1, m1, d1)) / 86400000);
+}
+
+function getTodoItems() {
+  const today = todayYMD();
+  const print = [], create = [], plan = [];
+  residents.forEach(r => {
+    (r.meetings || []).forEach((m, mIdx) => {
+      if (!m.date || m.date > today) return;
+      // 担当外に切り替えた月以降の会議は対象外
+      if (r.infoOnly && r.infoOnlySince && m.date >= r.infoOnlySince) return;
+      m.docs.forEach((doc, dIdx) => {
+        if (doc.name === '支援経過' || (doc.created && doc.printed)) return;
+        const remain = doc.name === 'ケアプラン' ? PRINT_LIMIT_DAYS - daysBetween(m.date, today) : null;
+        (doc.created ? print : create).push({ r, m, mIdx, doc, dIdx, remain });
+      });
+    });
+    if (r.infoOnly) return;
+    const dates = (r.meetings || []).map(m => m.date).filter(d => d).sort();
+    // 次回の会議日が入っていれば対象外
+    if (dates.length === 0 || dates[dates.length - 1] > today) return;
+    const last = dates[dates.length - 1];
+    const target = addMonthsYMD(last, NEXT_MEETING_MONTHS);
+    // 目安の月に入ったら表示
+    if (target.slice(0, 7) <= today.slice(0, 7)) plan.push({ r, last, target });
+  });
+  // 期限のあるケアプランを期限順に上へ、残りは会議日の古い順
+  const byDue = (a, b) => {
+    if ((a.remain === null) !== (b.remain === null)) return a.remain === null ? 1 : -1;
+    return a.m.date.localeCompare(b.m.date) || a.r.bed.localeCompare(b.r.bed, 'ja') || a.dIdx - b.dIdx;
+  };
+  print.sort(byDue);
+  create.sort(byDue);
+  plan.sort((a, b) => a.target.localeCompare(b.target) || a.r.bed.localeCompare(b.r.bed, 'ja'));
+  return { print, create, plan };
+}
+
+function renderTodo() {
+  const { print, create, plan } = getTodoItems();
+  const badge = r => `<div class="bed-badge" onclick="jumpToRoomEdit('${r.id}')">${esc([r.bed, r.initial].filter(x => x).join(' '))}</div>`;
+  const dueHtml = remain => {
+    if (remain === null) return '';
+    const text = remain > 0 ? `あと${remain}日` : remain === 0 ? '今日まで' : `${-remain}日超過`;
+    return `　<span class="todo-due${remain <= 0 ? ' over' : ''}">${text}</span>`;
+  };
+  const docRow = (t, field, label) => `
+    <div class="todo-item">
+      <div class="todo-row">
+        ${badge(t.r)}
+        <div class="todo-main">
+          <div class="todo-name">${esc(t.doc.name)}</div>
+          <div class="todo-sub">会議 ${esc(fmtDate(t.m.date))}${dueHtml(t.remain)}</div>
+        </div>
+        <button class="todo-btn" onclick="todoDone('${t.r.id}',${t.mIdx},${t.dIdx},'${field}')">${label}</button>
+      </div>
+    </div>`;
+  const planRow = t => `
+    <div class="todo-item">
+      <div class="todo-row">
+        ${badge(t.r)}
+        <div class="todo-main">
+          <div class="todo-name">目安 ${esc(fmtDate(t.target))}</div>
+          <div class="todo-sub">前回 ${esc(fmtDate(t.last))}</div>
+        </div>
+        <button class="todo-btn" onclick="toggleTodoPlan('${t.r.id}')">${todoPlanOpen === t.r.id ? '閉じる' : '日付を入れる'}</button>
+      </div>
+      ${todoPlanOpen === t.r.id ? `
+      <div class="todo-plan-form">
+        <input type="date" id="todo-plan-date" aria-label="次回の会議日" value="${esc(t.target)}">
+        <button class="todo-btn solid" onclick="saveTodoPlan('${t.r.id}')">登録</button>
+      </div>` : ''}
+    </div>`;
+  const section = (title, rows) => rows.length === 0 ? '' : `
+    <div class="todo-section">
+      <div class="todo-title">${title}</div>
+      ${rows.join('')}
+    </div>`;
+  document.getElementById('todo-list').innerHTML =
+    section(`🖨 印刷する（${print.length}件）`, print.map(t => docRow(t, 'printed', '印刷した'))) +
+    section(`✏️ 作成する（${create.length}件）`, create.map(t => docRow(t, 'created', '作成した'))) +
+    section(`📅 会議を予定する（${plan.length}名）`, plan.map(planRow)) ||
+    '<div class="empty-state">いまやることはありません</div>';
+}
+
+function todoDone(residentId, mIdx, dIdx, field) {
+  // 行が消えて次の行が繰り上がるため、二度押しで隣の行まで済みにしない
+  if (Date.now() - todoLastTap < 500) return;
+  todoLastTap = Date.now();
+  const r = residents.find(x => x.id === residentId);
+  const doc = r && r.meetings[mIdx] && r.meetings[mIdx].docs[dIdx];
+  if (!doc || doc[field]) return;
+  toggleDocFlagNow(residentId, mIdx, dIdx, field, `${field === 'printed' ? 'dp' : 'dc'}-${residentId}-${mIdx}-${dIdx}`);
+  showToast(`${r.bed} ${doc.name}を${field === 'printed' ? '印刷' : '作成'}済みにしました`);
+}
+
+function toggleTodoPlan(residentId) {
+  todoPlanOpen = todoPlanOpen === residentId ? null : residentId;
+  renderTodo();
+}
+
+function saveTodoPlan(residentId) {
+  const date = document.getElementById('todo-plan-date').value;
+  if (!date) { alert('会議日を入力してください'); return; }
+  const r = residents.find(x => x.id === residentId);
+  if (!r) return;
+  const oldMeetings = r.meetings.slice();
+  // 日付未設定の会議があればそこに入れ、なければ新しく追加する
+  let m = r.meetings.find(x => !x.date);
+  if (!m) { m = newMeeting(''); r.meetings.push(m); }
+  m.date = date;
+  m.shortGoalStart = nextMonthFirst(date);
+  m.shortGoalEnd = threeMonthEnd(m.shortGoalStart);
+  const nextD = nextDay(date);
+  m.docs.forEach(doc => { doc.createdDate = nextD; });
+  // 長期目標の繰り上げチェック（一括会議と同じ）
+  while (r.longGoalEnd && m.shortGoalEnd >= r.longGoalEnd) {
+    r.longGoalStart = shiftOneYear(r.longGoalStart);
+    r.longGoalEnd = shiftOneYear(r.longGoalEnd);
+  }
+  sortMeetingsByDate(r);
+  remapMeetingIndices(r.id, oldMeetings);
+  todoPlanOpen = null;
+  save();
+  render();
+  showToast(`${r.bed} ${fmtDate(date)}の会議を登録しました`);
 }
 
 // ===== 再描画時の入力保持 =====
@@ -3244,6 +3445,7 @@ function render() {
   const formState = captureFormState();
   renderMain();
   restoreFormState(formState);
+  if (currentTab === 'todo') renderTodo();
 }
 
 function renderMain() {
@@ -3685,7 +3887,10 @@ function switchTab(tab) {
   document.getElementById('pane-map').style.display = tab === 'map' ? 'block' : 'none';
   document.getElementById('tab-list').classList.toggle('active', tab === 'list');
   document.getElementById('tab-map').classList.toggle('active', tab === 'map');
+  document.getElementById('pane-todo').style.display = tab === 'todo' ? 'block' : 'none';
+  document.getElementById('tab-todo').classList.toggle('active', tab === 'todo');
   if (tab === 'map') renderFloorMap();
+  if (tab === 'todo') renderTodo();
 }
 
 function getBedResidents(roomNum) {
