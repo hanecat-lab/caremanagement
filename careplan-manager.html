@@ -1523,21 +1523,17 @@ let openMeetings = {};
 
 // 開始日から3ヶ月後の月末を返す
 // YYYY-MM-DD を ローカル日付として安全にフォーマット
-// 和暦年号定義（開始年）
+// 和暦年号定義（開始年と、その年号が使われた期間）
 const ERAS = [
-  { name: '令和', code: 'R', start: 2019 },
-  { name: '平成', code: 'H', start: 1989 },
-  { name: '昭和', code: 'S', start: 1926 },
+  { name: '令和', code: 'R', start: 2019, from: '2019-05-01', to: '9999-12-31', years: 50 },
+  { name: '平成', code: 'H', start: 1989, from: '1989-01-08', to: '2019-04-30', years: 31 },
+  { name: '昭和', code: 'S', start: 1926, from: '1926-12-25', to: '1989-01-07', years: 64 },
 ];
 
-// 西暦 → 和暦 {era, year}
-function toWareki(seireki) {
-  for (const e of ERAS) {
-    if (seireki >= e.start) {
-      return { era: e.name, year: seireki - e.start + 1 };
-    }
-  }
-  return null;
+// 西暦の日付 → 和暦 {era, year}
+function toWareki(ymd) {
+  const e = ERAS.find(x => ymd >= x.from);
+  return e ? { era: e.name, year: parseInt(ymd.slice(0, 4)) - e.start + 1 } : null;
 }
 
 // 和暦 → 西暦
@@ -1547,25 +1543,40 @@ function fromWareki(eraName, waYear) {
   return e.start + waYear - 1;
 }
 
+// 選べる月・日の一覧（暦と年号の期間に存在するものだけ）
+function warekiDays(eraName, year, month) {
+  const e = ERAS.find(x => x.name === eraName);
+  // 年・月が未選択のうちは、うるう年を含めて選べるようにしておく
+  const y = year ? fromWareki(eraName, year) : 2000;
+  const last = month ? new Date(y, month, 0).getDate() : 31;
+  return Array.from({ length: last }, (_, i) => i + 1).filter(d => {
+    if (!year || !month) return true;
+    const ymd = toYMD(y, month - 1, d);
+    return ymd >= e.from && ymd <= e.to;
+  });
+}
+
+function warekiMonths(eraName, year) {
+  return Array.from({ length: 12 }, (_, i) => i + 1).filter(m => warekiDays(eraName, year, m).length > 0);
+}
+
+function numOptionsHtml(label, nums, sel) {
+  return `<option value="">${label}</option>` + nums.map(n => `<option value="${n}"${n === sel ? ' selected' : ''}>${n}</option>`).join('');
+}
+
 // 和暦プルダウンHTML生成。targetId = 対応する西暦date inputのid、kind = 'lg-start','lg-end','sg-start' など
 function warekiSelectHtml(targetId, dateVal) {
   let selEra = '令和', selYear = '', selMonth = '', selDay = '';
   if (dateVal) {
-    const [y, m, d] = dateVal.split('-').map(Number);
-    const w = toWareki(y);
+    const [, m, d] = dateVal.split('-').map(Number);
+    const w = toWareki(dateVal);
     if (w) { selEra = w.era; selYear = w.year; }
     selMonth = m; selDay = d;
   }
   const eraOpts = ERAS.map(e => `<option value="${e.name}"${e.name === selEra ? ' selected' : ''}>${e.name}</option>`).join('');
-  const yearOpts = ['<option value="">年</option>'].concat(
-    Array.from({length: 50}, (_, i) => i + 1).map(n => `<option value="${n}"${n === selYear ? ' selected' : ''}>${n}</option>`)
-  ).join('');
-  const monthOpts = ['<option value="">月</option>'].concat(
-    Array.from({length: 12}, (_, i) => i + 1).map(n => `<option value="${n}"${n === selMonth ? ' selected' : ''}>${n}</option>`)
-  ).join('');
-  const dayOpts = ['<option value="">日</option>'].concat(
-    Array.from({length: 31}, (_, i) => i + 1).map(n => `<option value="${n}"${n === selDay ? ' selected' : ''}>${n}</option>`)
-  ).join('');
+  const yearOpts = numOptionsHtml('年', Array.from({ length: ERAS.find(e => e.name === selEra).years }, (_, i) => i + 1), selYear);
+  const monthOpts = numOptionsHtml('月', warekiMonths(selEra, selYear), selMonth);
+  const dayOpts = numOptionsHtml('日', warekiDays(selEra, selYear, selMonth), selDay);
 
   const grp = `wareki-${targetId}`;
   return `
@@ -1579,7 +1590,41 @@ function warekiSelectHtml(targetId, dateVal) {
 }
 
 // 和暦プルダウン変更時 → 西暦date inputに反映＋既存のonchangeを発火
+// 選択肢を作り直して選び直す（selected 属性を付けると初期値扱いになり、再描画時に入力が保持されない）
+function setNumOptions(el, label, nums, sel) {
+  el.innerHTML = numOptionsHtml(label, nums);
+  el.value = nums.includes(sel) ? String(sel) : '';
+}
+
+// 和暦プルダウンの選択肢を、選んでいる年月に存在するものへ作り直す
+function refreshWarekiOptions(targetId) {
+  const el = part => document.getElementById(`wareki-${targetId}-${part}`);
+  const num = part => parseInt(el(part).value) || '';
+  const era = el('era').value;
+  let year = num('year'), month = num('month'), day = num('day');
+  const years = ERAS.find(e => e.name === era).years;
+  if (year > years) year = '';
+  setNumOptions(el('year'), '年', Array.from({ length: years }, (_, i) => i + 1), year);
+  const months = warekiMonths(era, year);
+  if (!months.includes(month)) month = '';
+  setNumOptions(el('month'), '月', months, month);
+  const days = warekiDays(era, year, month);
+  // 31日 → 2月などに変えたときは、その月の最後の日に合わせる
+  if (day > days[days.length - 1]) day = days[days.length - 1];
+  setNumOptions(el('day'), '日', days, day);
+}
+
+// 再描画で入力を戻したあと、和暦プルダウンを西暦欄の日付に合わせる
+function syncWareki(targetId) {
+  const dateEl = document.getElementById(targetId);
+  const box = document.querySelector(`.wareki-select[data-target="${targetId}"]`);
+  if (!dateEl || !box) return;
+  if (dateEl.value) box.outerHTML = warekiSelectHtml(targetId, dateEl.value);
+  else refreshWarekiOptions(targetId);
+}
+
 function onWarekiChange(targetId) {
+  refreshWarekiOptions(targetId);
   const grp = `wareki-${targetId}`;
   const era = document.getElementById(`${grp}-era`).value;
   const year = parseInt(document.getElementById(`${grp}-year`).value);
@@ -1719,12 +1764,8 @@ function exportCsvTemplate() {
   const rows = [['ベッド位置', 'イニシャル', '性別', '要介護度', '判定所見', '担当外(1=はい 0=いいえ 空欄=変更なし)']];
   const roomDefs = [...FLOOR_200, ...FLOOR_300];
   roomDefs.forEach(({ room, beds }) => {
-    if (beds === 1) {
-      rows.push([room, '', '', '', '', '']);
-    } else {
-      for (let i = 1; i <= beds; i++) {
-        rows.push([`${room}-${i}`, '', '', '', '', '']);
-      }
+    for (let i = 1; i <= beds; i++) {
+      rows.push([`${room}-${i}`, '', '', '', '', '']);
     }
   });
   const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -1753,11 +1794,15 @@ function importCsv(event) {
 
       // ヘッダー行スキップ
       let added = 0, updated = 0;
+      const seen = new Set(), skipped = [];
       for (let i = 1; i < lines.length; i++) {
         const cols = parseCsvLine(lines[i]);
         if (cols.length < 1) continue;
-        const bed = cols[0].trim();
+        const bed = normalizeBed(cols[0]);
         if (!bed) continue;
+        const err = bedError(bed) || (seen.has(bed) ? `「${bed}」：同じベッドが2行あります` : '');
+        if (err) { skipped.push(`${i + 1}行目 ${err}`); continue; }
+        seen.add(bed);
         const initial   = (cols[1] || '').trim();
         const gender    = (cols[2] || '').trim();
         const careLevel = (cols[3] || '').trim();
@@ -1765,7 +1810,7 @@ function importCsv(event) {
         const infoOnlyCol = (cols[5] || '').trim();
         const infoOnly  = infoOnlyCol === '1';
 
-        const existing = residents.find(r => r.bed === bed);
+        const existing = findByBed(bed);
         if (existing) {
           if (initial)   existing.initial   = initial;
           if (gender)    existing.gender    = gender;
@@ -1797,6 +1842,7 @@ function importCsv(event) {
       render();
       closeBackupModal();
       showToast(`${added}件追加・${updated}件更新しました`);
+      if (skipped.length > 0) alert('次の行は取り込みませんでした。\n\n' + skipped.join('\n'));
     } catch(e) {
       alert('CSVの読み込みに失敗しました: ' + e.message);
     }
@@ -2003,7 +2049,45 @@ function toggleInfoOnly(id) {
   if (thumb) thumb.style.left = cb.checked ? '23px' : '3px';
 }
 
+// ベッド番号の表記をそろえる（全角 → 半角、1人部屋は番号なしでも -1 とみなす）
+function normalizeBed(str) {
+  const bed = String(str || '').normalize('NFKC').replace(/[‐‑–—―−ー]/g, '-').replace(/\s/g, '');
+  const def = getRoomDef(bed);
+  return def && def.beds === 1 ? `${bed}-1` : bed;
+}
+
+function getRoomDef(room) {
+  return [...FLOOR_200, ...FLOOR_300].find(d => d.room === room) || null;
+}
+
+// 部屋の定員に合わないベッド番号なら理由を返す。問題なければ空文字
+function bedError(bed) {
+  const [room, num] = bed.split('-');
+  const def = getRoomDef(room);
+  if (!def) return `「${bed}」：${room}号室はありません`;
+  for (let n = 1; n <= def.beds; n++) if (bed === `${room}-${n}`) return '';
+  const range = def.beds === 1 ? '1' : `1〜${def.beds}`;
+  return num ? `「${bed}」：${room}号室の番号は ${range} です` : `「${bed}」：番号（${range}）を付けてください`;
+}
+
+function findByBed(bed, exceptId) {
+  return residents.find(r => r.id !== exceptId && normalizeBed(r.bed) === bed);
+}
+
+// 番号のプルダウンを、選んだ部屋の定員に合わせる（1人部屋は自動で 1）
+function limitBednum(roomSelectId, bednumId) {
+  const roomEl = document.getElementById(roomSelectId);
+  const numEl = document.getElementById(bednumId);
+  if (!roomEl || !numEl) return;
+  const def = getRoomDef(roomEl.value);
+  const beds = def ? def.beds : 0;
+  const cur = beds === 1 ? 1 : parseInt(numEl.value);
+  setNumOptions(numEl, '番号', Array.from({ length: beds }, (_, i) => i + 1), cur);
+  numEl.disabled = beds === 0;
+}
+
 function onCardRoomSelect(id) {
+  limitBednum(`room-select-${id}`, `bednum-${id}`);
   const room = document.getElementById(`room-select-${id}`).value;
   const bednum = document.getElementById(`bednum-${id}`).value;
   const bedEl = document.getElementById(`bed-${id}`);
@@ -2012,6 +2096,7 @@ function onCardRoomSelect(id) {
 }
 
 function onModalRoomSelect() {
+  limitBednum('modal-room-select', 'modal-bednum');
   const room = document.getElementById('modal-room-select').value;
   const bednum = document.getElementById('modal-bednum').value;
   const bedEl = document.getElementById('modal-bed');
@@ -2029,6 +2114,7 @@ function openModalWithBed(bedId) {
     const roomEl = document.getElementById('modal-room-select');
     const numEl = document.getElementById('modal-bednum');
     if (roomEl) roomEl.value = parts[0];
+    limitBednum('modal-room-select', 'modal-bednum');
     if (numEl) numEl.value = parts[1];
   }
 }
@@ -2037,6 +2123,7 @@ function openModal() {
   document.getElementById('modal-bed').value = '';
   document.getElementById('modal-room-select').value = '';
   document.getElementById('modal-bednum').value = '';
+  limitBednum('modal-room-select', 'modal-bednum');
   document.getElementById('modal-initial').value = '';
   document.getElementById('modal-memo').value = '';
   document.getElementById('modal-assessment').value = '';
@@ -2179,14 +2266,25 @@ function addResident() {
   const infoOnly = document.getElementById('modal-infoonly').checked;
 
   // 改行・カンマ・読点・ピリオド・空白で分割
-  const beds = bedRaw.split(/[\n,、.。\s　]+/).map(b => b.trim()).filter(b => b);
+  const beds = bedRaw.split(/[\n,、.。\s　]+/).filter(b => b).map(normalizeBed);
+
+  const errors = beds.map(bedError).filter(e => e);
+  if (errors.length > 0) { alert('ベッド位置を確認してください。\n\n' + errors.join('\n')); return; }
+  const repeated = beds.filter((b, i) => beds.indexOf(b) !== i);
+  if (repeated.length > 0) { alert('同じベッドが2回入力されています。\n\n' + [...new Set(repeated)].join('\n')); return; }
+  const taken = beds.map(b => findByBed(b)).filter(r => r);
+  if (taken.length > 0) {
+    const names = taken.map(r => [r.bed, r.initial].filter(x => x).join(' ')).join('\n');
+    if (!meetingDate) { alert('すでに利用者が登録されているベッドです。\n\n' + names); return; }
+    if (!confirm('すでに利用者が登録されているベッドです。\n\n' + names + '\n\n新しい利用者は登録せず、登録済みの利用者に会議を追加しますか？')) return;
+  }
 
   let added = 0;
   let merged = 0;
 
   beds.forEach((bed, i) => {
     // 既存の同名利用者を検索
-    const existing = residents.find(r => r.bed === bed);
+    const existing = findByBed(bed);
 
     if (existing) {
       // 同名利用者には会議を追加（会議日があるときのみ）
@@ -2282,8 +2380,8 @@ function deleteResident(id) {
 
 function shiftOneYear(dateStr) {
   if (!dateStr) return '';
-  const [y, m, d] = parseYMD(dateStr);
-  return toYMD(y + 1, m, d);
+  // 2/29 の翌年は 2/28 にする
+  return addMonthsYMD(dateStr, 12);
 }
 
 function addMeeting(residentId) {
@@ -2543,7 +2641,7 @@ function toggleMeeting(residentId, mIdx) {
           // 保存してから新しい会議を開く（同じ利用者の会議一覧に留まる）
           var rr = residents.find(function(x) { return x.id === residentId; });
           var targetM = rr ? rr.meetings[mIdx] : null;
-          saveResident(residentId, true);
+          if (saveResident(residentId, true) === false) return;
           var newIdx = rr && targetM ? rr.meetings.indexOf(targetM) : mIdx;
           openMeetings[residentId] = openMeetings[residentId] || new Set();
           openMeetings[residentId].add(newIdx);
@@ -2618,7 +2716,15 @@ function onMeetingDateChange(residentId, mIdx, dateVal) {
 function saveResident(id, keepOpen) {
   const r = residents.find(r => r.id === id);
   const bedEl = document.getElementById(`bed-${id}`);
-  if (bedEl && bedEl.value.trim()) r.bed = bedEl.value.trim();
+  // ベッド位置を変えたときだけ検査する。問題があれば何も保存せず、入力を残したまま中止する
+  if (bedEl && bedEl.value.trim() && bedEl.value.trim() !== r.bed) {
+    const newBed = normalizeBed(bedEl.value);
+    const err = bedError(newBed);
+    if (err) { alert('ベッド位置を確認してください。\n\n' + err); return false; }
+    const other = findByBed(newBed, id);
+    if (other && !confirm(`${[other.bed, other.initial].filter(x => x).join(' ')} さんがすでに登録されているベッドです。\n\nこのまま重複して保存しますか？`)) return false;
+    r.bed = newBed;
+  }
   const genderEl = document.getElementById(`gender-${id}`);
   if (genderEl) r.gender = genderEl.value;
   const careLevelEl = document.getElementById(`carelevel-${id}`);
@@ -3476,6 +3582,11 @@ function render() {
   const formState = captureFormState();
   renderMain();
   restoreFormState(formState);
+  openCards.forEach(id => {
+    limitBednum(`room-select-${id}`, `bednum-${id}`);
+    syncWareki(`lg-start-${id}`);
+    syncWareki(`lg-end-${id}`);
+  });
   if (currentTab === 'todo') renderTodo();
 }
 
@@ -3974,7 +4085,7 @@ function renderRoomBlock(roomDef) {
 
   const bedsHtml = order.map(n => {
     const bedId = `${room}-${n}`;
-    const r = roomResidents.find(x => x.bed === bedId) || null;
+    const r = roomResidents.find(x => normalizeBed(x.bed) === bedId) || null;
     return renderBedCell(room, r, bedId);
   }).join('');
 
