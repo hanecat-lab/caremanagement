@@ -3266,11 +3266,18 @@ function jumpToRoomEdit(residentId) {
   groupMode = 'room';
   document.getElementById('group-toggle-btn').textContent = '📅 月別';
   // 該当の部屋フォルダーと利用者カードを開く
-  openRooms = new Set([getRoomKey(r.bed)]);
-  openCards = new Set([residentId]);
+  // 未保存の入力がある他のカードは、入力が消えないよう開いたままにする
+  // （月別表示の間は画面に欄がないため、持ち越し中の入力も見る。作り直した選択欄は常に持ち越されるので除く）
+  const dirtyIds = [...openCards].filter(id => id !== residentId && (hasUnsavedCardChanges(id)
+    || formStash.some(e => e.rid === id && !/^(wareki|bednum)-/.test(e.id))));
+  const alreadyOpen = openCards.has(residentId) && !!cardSnapshot[residentId];
+  openRooms = new Set([residentId, ...dirtyIds].map(id => getRoomKey(residents.find(x => x.id === id).bed)));
+  openCards = new Set([...dirtyIds, residentId]);
   openMeetings[residentId] = new Set();
   switchTab('list');
   render();
+  // すでに開いていたカードは、編集前の控えをそのまま使う
+  if (!alreadyOpen) setTimeout(function() { takeCardSnapshot(residentId); }, 50);
   // 該当カードへスクロール（renderの描画完了を待つ）
   setTimeout(function() {
     const el = document.querySelector('[data-resident-id="' + residentId + '"]');
