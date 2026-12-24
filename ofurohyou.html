@@ -1263,14 +1263,16 @@ function buildXlsx(sched,partsOnly){
 let schedule=defaultSchedule();
 let gapMode=null, gapError=null, generalGapMode=null, generalGapError=null;
 let currentPage="main", currentDiaperGroup="monThu", diaperExportMessage=null, generalExportMessage=null, generalInsertMode=null, generalPending=null;
-try{const raw=localStorage.getItem("kikaiboku-schedule-v1"); if(raw){schedule=normalize(JSON.parse(raw)); firstSave=false;}}catch(e){}
+let savedRaw=null; // この画面が最後に読んだ・書いた保存内容。別の画面が書き換えたかを見分ける
+try{const raw=localStorage.getItem("kikaiboku-schedule-v1"); if(raw){savedRaw=raw; schedule=normalize(JSON.parse(raw)); firstSave=false;}}catch(e){}
 let saveState="saved", confirm=null, helpOpen=false, drag=null, dropIndex=null, insertMode=null, pending=null, insertHover=null, focusId=null, moveState=null, moveHover=null, moveFullError=null, exportMessage=null, moveSnapshot=null, generalMoveState=null, generalMoveSnapshot=null, generalMoveError=null;
 let history=[], historyOpen=false, dataMessage=null;
 let pendingImport=null;
-try{const rawH=localStorage.getItem("kikaiboku-history-v1"); if(rawH){const parsedH=JSON.parse(rawH); if(Array.isArray(parsedH)) history=parsedH.filter(h=>h&&h.id&&h.savedAt&&h.schedule).map(h=>({id:String(h.id),savedAt:String(h.savedAt),label:String(h.label||""),schedule:normalize(h.schedule)}));}}catch(e){history=[];}
+function loadHistory(){try{const rawH=localStorage.getItem("kikaiboku-history-v1"); if(rawH){const parsedH=JSON.parse(rawH); if(Array.isArray(parsedH)) history=parsedH.filter(h=>h&&h.id&&h.savedAt&&h.schedule).map(h=>({id:String(h.id),savedAt:String(h.savedAt),label:String(h.label||""),schedule:normalize(h.schedule)}));}}catch(e){history=[];}}
+loadHistory();
 function historyCountFor(sched){try{return GROUP_KEYS.reduce((n,k)=>n+sched.groups[k].rows.filter(r=>r.name.trim()).length,0)}catch(e){return 0}}
 function saveHistoryToStorage(){try{localStorage.setItem("kikaiboku-history-v1",JSON.stringify(history))}catch(e){}}
-function pushHistory(label){const entry={id:uid(),savedAt:new Date().toISOString(),label:label||"",schedule:JSON.parse(JSON.stringify(schedule))}; history.unshift(entry); history=history.slice(0,10); saveHistoryToStorage(); return entry;}
+function pushHistory(label){loadHistory(); const entry={id:uid(),savedAt:new Date().toISOString(),label:label||"",schedule:JSON.parse(JSON.stringify(schedule))}; history.unshift(entry); history=history.slice(0,10); saveHistoryToStorage(); return entry;}
 function formatHistoryDate(iso){try{const d=new Date(iso); return `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`}catch(e){return "";}}
 let pendingBlurGuard=false, saveTimer=null, firstSave=true;
 const nameInputs={};
@@ -1311,9 +1313,44 @@ function scheduleSave(){
 }
 function flushScheduleSave(){
   if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
-  try{localStorage.setItem("kikaiboku-schedule-v1",JSON.stringify(schedule));setSaveState("saved");}
+  const pulled=pullOtherScreen(true);
+  try{const raw=JSON.stringify(schedule);localStorage.setItem("kikaiboku-schedule-v1",raw);savedRaw=raw;setSaveState("saved");}
   catch(e){setSaveState("error");}
+  if(pulled) render();
 }
+// 同じ端末で2つ開いた時：別の画面が保存した内容を取り込む。まだ保存していない入力があれば、変えた所だけを重ねる。
+function mergeSchedules(base,mine,theirs){
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b), pick=(b,m,t)=>same(m,b)?t:m;
+  const fields=(b={},m={},t={})=>{const o={}; for(const k of new Set([...Object.keys(t),...Object.keys(m)])){const v=pick(b[k],m[k],t[k]); if(v!==undefined) o[k]=v;} return o;};
+  const ids=rows=>rows.map(r=>r.id).join();
+  const table=(b,m,t)=>{
+    if(same(m,b)||same(m,t)) return t; if(same(t,b)) return m;
+    if(ids(b.rows)!==ids(m.rows)||ids(b.rows)!==ids(t.rows)) return m;
+    return {...m,rows:m.rows.map((r,i)=>fields(b.rows[i],r,t.rows[i]))};
+  };
+  const tables=(name,keys)=>Object.fromEntries(keys.map(k=>[k,table(base[name][k],mine[name][k],theirs[name][k])]));
+  return {...fields(base,mine,theirs),groups:tables("groups",GROUP_KEYS),general:tables("general",GENERAL_KEYS),diapers:fields(base.diapers,mine.diapers,theirs.diapers)};
+}
+function pullOtherScreen(unsaved){
+  let raw=null, theirs=null, base=null;
+  try{raw=localStorage.getItem("kikaiboku-schedule-v1"); if(!raw||raw===savedRaw) return false; theirs=normalize(JSON.parse(raw)); base=savedRaw?normalize(JSON.parse(savedRaw)):null;}catch(e){return false;}
+  savedRaw=raw;
+  if(unsaved&&!base) return false;
+  const before=undoKey(), generalBefore=generalPending&&JSON.stringify(schedule.general[generalPending.sheet]);
+  schedule=unsaved?mergeSchedules(base,schedule,theirs):theirs;
+  if(undoKey()===before) return true;
+  // 前の内容を覚えたままだと「元に戻す」「やめる」で別の画面の入力を消すので、途中の操作と一緒に空にする。
+  undoStack=[]; undoBase=undoKey();
+  insertMode=null; insertHover=null; generalInsertMode=null; gapMode=null; gapError=null; generalGapMode=null; generalGapError=null;
+  moveState=null; moveSnapshot=null; moveHover=null; moveFullError=null; generalMoveState=null; generalMoveSnapshot=null; generalMoveError=null;
+  if(pending&&!schedule.groups[pending.group].rows.some(r=>r.id===pending.placeholderId)){pending=null; pendingBlurGuard=false;}
+  if(generalPending&&JSON.stringify(schedule.general[generalPending.sheet])!==generalBefore) generalPending=null;
+  return true;
+}
+function syncOtherScreen(){if(pullOtherScreen(!!saveTimer)) render();}
+window.addEventListener("storage",e=>{if(e.key==="kikaiboku-schedule-v1") syncOtherScreen(); else if(e.key==="kikaiboku-history-v1"){loadHistory(); if(currentPage==="settings") render();}});
+window.addEventListener("focus",syncOtherScreen);
+window.addEventListener("pageshow",syncOtherScreen);
 function syncBathDateFields(){
   for(const id of ["machineBathDate","generalBathDate"]){const input=document.getElementById(id);if(input&&document.activeElement!==input) input.value=schedule.bathDate||"";}
 }
@@ -1323,7 +1360,7 @@ function refreshAutoBathDate(){
   if(schedule.bathDate===today) return false;
   schedule.bathDate=today;syncBathDateFields();scheduleSave();return true;
 }
-document.addEventListener("visibilitychange",()=>{if(document.hidden){if(saveTimer) flushScheduleSave();}else refreshAutoBathDate();});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(saveTimer) flushScheduleSave();}else{syncOtherScreen(); refreshAutoBathDate();}});
 window.addEventListener("pagehide",()=>{if(saveTimer) flushScheduleSave();});
 function setSaveState(v){saveState=v; const dot=document.getElementById("saveDot"); const txt=document.getElementById("saveText"); const map={saved:"保存できました",saving:"保存しています…",error:"保存できませんでした",offline:"保存はできません"}; txt.textContent=map[v]; dot.className="dot"+(v==="saving"?" busy":v==="saved"?"":v==="error"?" error":""); const dDot=document.getElementById("diaperSaveDot"); const dTxt=document.getElementById("diaperSaveText"); if(dDot&&dTxt){dTxt.textContent=map[v]; dDot.className="dot"+(v==="saving"?" busy":v==="saved"?"":v==="error"?" error":"");} const gDot=document.getElementById("generalSaveDot"); const gTxt=document.getElementById("generalSaveText"); if(gDot&&gTxt){gTxt.textContent=map[v]; gDot.className="dot"+(v==="saving"?" busy":v==="saved"?"":v==="error"?" error":"");} }
 function setSchedule(fn){schedule=fn(schedule); scheduleSave(); render();}
@@ -1405,9 +1442,27 @@ function removeRow(group,index){setSchedule(s=>{const rows=s.groups[group].rows.
 function updateRow(group,index,field,value){setSchedule(s=>{const rows=s.groups[group].rows.map((r,i)=>i===index?{...r,[field]:value}:r); return {...s,groups:{...s.groups,[group]:{...s.groups[group],rows}}};});}
 // 名前を消した・別の人に書き換えた行に、前の人のオムツ情報を残さない。
 function hasDiaperInfo(id){const d=getDiaper(id); return !!(d.size||d.pad||d.padFree);}
+// 書き換えの途中や確認に答える前にページを閉じても、次に開いた時に同じ確認を出せるように控えておく。
+const NAME_CHECK_KEY="kikaiboku-name-check-v1";
+function keepNameCheck(group,id,oldName){
+  if(!hasDiaperInfo(id)) return;
+  try{const m=JSON.parse(localStorage.getItem(NAME_CHECK_KEY)||"null"); if(!m||m.id!==id) localStorage.setItem(NAME_CHECK_KEY,JSON.stringify({group,id,oldName,kept:schedule.diapers[id]}));}catch(e){}
+}
+function clearNameCheck(){try{localStorage.removeItem(NAME_CHECK_KEY);}catch(e){}}
+document.addEventListener("focusout",e=>{if(e.target.matches?.(".name-cell input")) setTimeout(()=>{if(!document.getElementById("personChangeDialog").open) clearNameCheck();},0);});
+function resumeNameCheck(){
+  let m=null; try{m=JSON.parse(localStorage.getItem(NAME_CHECK_KEY)||"null");}catch(e){}
+  const index=m?(schedule.groups[m.group]?.rows||[]).findIndex(r=>r.id===m.id):-1;
+  const row=index<0?null:schedule.groups[m.group].rows[index], newName=row?.name;
+  if(!row||newName===m.oldName){clearNameCheck(); return;}
+  if(!hasDiaperInfo(m.id)&&m.kept) schedule.diapers={...schedule.diapers,[m.id]:m.kept};
+  row.name=m.oldName; undoBase=undoKey(); row.name=newName;
+  changeMachineName(m.group,index,m.oldName,newName);
+}
 function changeMachineName(group,index,oldName,newName){
   const row=schedule.groups[group].rows[index]; const tidy=v=>String(v||"").replace(/[\s　]/g,"");
   const from=tidy(oldName), to=tidy(newName);
+  if(row&&from!==to&&from&&to) keepNameCheck(group,row.id,oldName); else clearNameCheck();
   if(!row||from===to||!hasDiaperInfo(row.id)){updateRow(group,index,"name",newName); return;}
   const id=row.id, kept={...schedule.diapers[id]}, ask=!!from&&!!to;
   undoHold=ask;
@@ -1420,7 +1475,7 @@ function changeMachineName(group,index,oldName,newName){
   dlg.onclose=()=>{
     const v=dlg.returnValue;
     if(v!=="other") setSchedule(s=>{const rows=s.groups[group].rows.map(r=>r.id===id&&v!=="same"?{...r,name:oldName}:r); return {...s,diapers:{...s.diapers,[id]:kept},groups:{...s.groups,[group]:{...s.groups[group],rows}}};});
-    undoHold=false; commitUndo();
+    clearNameCheck(); undoHold=false; commitUndo();
     showMoveNotice(v==="other"?`${newName.trim()}さんに変えました。前の人のオムツ情報は消しました`:v==="same"?"名前を直しました。オムツ情報はそのままです":"名前を元に戻しました");
   };
   dlg.showModal();
@@ -1542,7 +1597,15 @@ function gridGet(grid,row,col){return (grid[row]&&grid[row][col])||"";}
 function isFloorText(v){if(!v) return false; const s=String(v).trim(); if(s==="〃"||s==="″"||s==="同上"||s==="同"||s==="〃階") return true; if(/^[２３23]$/.test(s)) return true; if(/^[２３23][階FＦf]$/.test(s)) return true; return false;}
 function floorFromText(v){if(!v) return null; const s=String(v).trim(); if(s==="〃"||s==="″"||s==="同上"||s==="同") return "same"; if(s.includes("2")||s.includes("２")) return "2"; if(s.includes("3")||s.includes("３")) return "3"; return null;}
 function isIgnoreName(v){if(!v) return true; const s=String(v).trim(); if(!s) return true; if(s==="機械浴"||s==="名前"||s==="氏名"||s==="フロア"||s==="階"||s==="月・木"||s==="火・金"||s==="水・土"||s==="水・木") return true; if(s.includes("男性")||s.includes("女性")) return true; if(s.includes("↓")||s.includes("↑")) return true; if(s==="アウター"||s==="パット"||s==="パッド"||s==="パットの種類"||s==="サイズ"||s==="AM"||s==="PM"||s==="(AM)"||s==="(PM)") return true; if(/^(R|H|S)\d+\s/.test(s)) return true; if(s==="一般浴"||s==="オムツ表") return true; if(/^[A-Z]$/.test(s)) return true; if(/^[A-Za-z]\s*$/.test(s)) return true; if(/^(R\d+|H\d+|S\d+)?\/?\d{1,2}\/\d{1,2}(\/\d{1,2})?$/.test(s)) return true; if(/^\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}$/.test(s)) return true; if(s.length<=1&&/[A-Za-z]/.test(s)) return true; return false;}
-function groupKeyFromLabel(v){if(!v) return null; const s=String(v); if(s.includes("月")&&s.includes("木")) return "monThu"; if(s.includes("火")&&s.includes("金")) return "tueFri"; if(s.includes("水")&&(s.includes("土")||s.includes("木"))) return "wedSat"; return null;}
+// 曜日の見出しだけを見分ける。「鈴木美月」「水木しげる」のように、名前に曜日と同じ字が入る人は見出しにしない。
+function groupKeyFromLabel(v){
+  if(!v) return null;
+  const s=String(v).normalize("NFKC").replace(/\s/g,"").replace(/(?:\d+年)?\d+月(?:\d+日(?:\([月火水木金土日]\))?)?/g,"");
+  const rest=s.replace(/機械浴|一般浴|(?:オムツ|おむつ)表?|入浴|曜日?|グループ|利用者|名簿|午前|午後|AM|PM|男性|女性|[表組班浴とー]|[^\p{L}]/giu,"");
+  const spaced=/[月火水木金土](?:曜日?)?[・,、.\/&~+][月火水木金土]/.test(s);
+  if(!spaced&&!/^[月火水木金土日]+$/.test(rest)) return null;
+  if(s.includes("月")&&s.includes("木")) return "monThu"; if(s.includes("火")&&s.includes("金")) return "tueFri"; if(s.includes("水")&&(s.includes("土")||s.includes("木"))) return "wedSat"; return null;
+}
 async function unzipXlsx(buf){const view=new DataView(buf); let eocd=-1; for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--){if(view.getUint32(i,true)===0x06054b50){eocd=i; break;}} if(eocd<0) throw new Error("zip"); const count=view.getUint16(eocd+10,true); let off=view.getUint32(eocd+16,true); const out=new Map(); for(let n=0;n<count;n++){if(view.getUint32(off,true)!==0x02014b50) break; const method=view.getUint16(off+10,true); const compSize=view.getUint32(off+20,true); const nameLen=view.getUint16(off+28,true); const extraLen=view.getUint16(off+30,true); const commentLen=view.getUint16(off+32,true); const localOff=view.getUint32(off+42,true); const name=new TextDecoder().decode(new Uint8Array(buf,off+46,nameLen)); const lNameLen=view.getUint16(localOff+26,true); const lExtraLen=view.getUint16(localOff+28,true); const dataStart=localOff+30+lNameLen+lExtraLen; const comp=new Uint8Array(buf,dataStart,compSize); let raw; if(method===0) raw=comp; else if(method===8){if(typeof DecompressionStream==="undefined") throw new Error("deflate"); const ds=new DecompressionStream("deflate-raw"); const stream=new Blob([comp]).stream().pipeThrough(ds); raw=new Uint8Array(await new Response(stream).arrayBuffer());} else throw new Error("method"); out.set(name,raw); off+=46+nameLen+extraLen+commentLen;} return out;}
 function parseXlsxGrid(files){const parser=new DOMParser(); let shared=[]; if(files.has("xl/sharedStrings.xml")){const ssText=new TextDecoder().decode(files.get("xl/sharedStrings.xml")); const ssDoc=parser.parseFromString(ssText,"application/xml"); const sis=ssDoc.getElementsByTagName("si"); for(let i=0;i<sis.length;i++){let txt=""; const kids=sis[i].childNodes; for(let j=0;j<kids.length;j++){const ch=kids[j]; if(!ch||ch.nodeType!==1) continue; const tag=ch.tagName||""; if(tag==="t"){txt+=ch.textContent||"";} else if(tag==="r"){const ts=ch.getElementsByTagName("t"); for(let k=0;k<ts.length;k++) txt+=ts[k].textContent||"";}} shared.push(txt);}} const sheetNames=[...files.keys()].filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort(); let bestGrid=null, bestScore=-1; for(const sname of sheetNames){const sText=new TextDecoder().decode(files.get(sname)); const doc=parser.parseFromString(sText,"application/xml"); const grid={}; const cells=doc.getElementsByTagName("c"); for(let i=0;i<cells.length;i++){const c=cells[i]; const ref=c.getAttribute("r")||""; const pos=cellRefToPos(ref); if(!pos) continue; let val=""; const t=c.getAttribute("t"); const vEl=c.getElementsByTagName("v")[0]; const isEl=c.getElementsByTagName("is")[0]; if(t==="s"&&vEl){const idx=parseInt((vEl.textContent||"").trim(),10); val=shared[idx]||"";} else if(isEl){const ts=isEl.getElementsByTagName("t"); for(let j=0;j<ts.length;j++) val+=ts[j].textContent||"";} else if(vEl){val=vEl.textContent||"";} val=String(val).trim(); if(!val) continue; if(!grid[pos.row]) grid[pos.row]={}; grid[pos.row][pos.col]=val;} let score=0; for(const r in grid){for(const cc in grid[r]){if(groupKeyFromLabel(grid[r][cc])) score++;}} if(score>bestScore){bestScore=score; bestGrid=grid; if(score>=3) break;}} return bestGrid||{};}
 function parseCsvGrid(text){const grid={}; let row=1, col=1, cur="", inQ=false; const pushCell=()=>{const v=cur.trim(); if(v){if(!grid[row]) grid[row]={}; grid[row][col]=v;} cur=""; col++;}; const pushRow=()=>{pushCell(); row++; col=1;}; for(let i=0;i<text.length;i++){const ch=text[i]; if(inQ){if(ch==='"'){if(text[i+1]==='"'){cur+='"'; i++;} else inQ=false;} else cur+=ch;} else if(ch==='"'){inQ=true;} else if(ch===","){pushCell();} else if(ch==="\r"){if(text[i+1]==="\n") i++; pushRow();} else if(ch==="\n"){pushRow();} else cur+=ch;} if(cur.trim()||col>1) pushCell(); return grid;}
@@ -1599,13 +1662,20 @@ function parseXlsxSheets(files){
     const sheetNames=[...files.keys()].filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort();
     ordered=sheetNames.map(s=>({name:s, file:s}));
   }
+  // 枠（左の線）があるセルを覚える。階が空欄の人と、上の人と同じ階の人を見分けるため。
+  let boxedStyles=[];
+  try{
+    const stDoc=parser.parseFromString(new TextDecoder().decode(files.get("xl/styles.xml")),"application/xml");
+    const lines=Array.from(stDoc.getElementsByTagName("borders")[0].children).map(b=>{const l=b.getElementsByTagName("left")[0]; const st=l&&l.getAttribute("style"); return !!st&&st!=="none";});
+    boxedStyles=Array.from(stDoc.getElementsByTagName("cellXfs")[0].children).map(x=>!!lines[parseInt(x.getAttribute("borderId")||"0",10)]);
+  }catch(e){}
   const out=[];
   for(let idx=0; idx<ordered.length; idx++){
     const entry=ordered[idx];
     if(!files.has(entry.file)) continue;
     const sText=new TextDecoder().decode(files.get(entry.file));
     const doc=parser.parseFromString(sText,"application/xml");
-    const grid={};
+    const grid={}, box=boxedStyles.length?{}:null;
     const cells=doc.getElementsByTagName("c");
     for(let i=0;i<cells.length;i++){
       const c=cells[i]; const ref=c.getAttribute("r")||""; const pos=cellRefToPos(ref); if(!pos) continue;
@@ -1616,8 +1686,9 @@ function parseXlsxSheets(files){
       val=String(val).trim(); if(!val) continue;
       if(!grid[pos.row]) grid[pos.row]={};
       grid[pos.row][pos.col]=val;
+      if(box&&boxedStyles[parseInt(c.getAttribute("s")||"0",10)]) box[pos.row+":"+pos.col]=true;
     }
-    out.push({name:entry.name, grid:grid, index:idx});
+    out.push({name:entry.name, grid:grid, index:idx, box:box});
   }
   return out;
 }
@@ -1629,9 +1700,50 @@ function kindBySheetName(name){
   if(s.includes("機械")) return "mech";
   return "unknown";
 }
+// このアプリで出した機械浴・一般浴の表は、名前と階の列が決まっているので、その列だけを読む。違う形の表は null を返す。
+const APP_SHEET_LAYOUTS={
+  mech:[{title:"機械浴",cols:{monThu:3,tueFri:6,wedSat:9},columns:[{key:"list",name:0,floor:-1}]}],
+  general:[
+    {title:"一般浴",cols:{monThu:4,tueFri:14},columns:[{key:"left",name:-1,floor:-2},{key:"right",name:4,floor:2}]},
+    {title:"一般浴",cols:{monThu:2,tueFri:10},columns:[{key:"left",name:1,floor:0},{key:"right",name:4,floor:3}]}
+  ]
+};
+function readAppSheet(sheet,kind){
+  const grid=sheet.grid, box=sheet.box, rowNums=Object.keys(grid).map(Number).sort((a,b)=>a-b);
+  const hasTitle=title=>rowNums.some(r=>r<=2&&Object.values(grid[r]).includes(title));
+  for(const layout of APP_SHEET_LAYOUTS[kind]){
+    const keys=Object.keys(layout.cols);
+    const head=rowNums.find(r=>r<=4&&keys.every(k=>gridGet(grid,r,layout.cols[k])===GROUP_META[k].title));
+    if(!head||!hasTitle(layout.title)) continue;
+    const result=Object.fromEntries(GROUP_KEYS.map(k=>[k,null]));
+    for(const k of keys){
+      const lists={};
+      for(const column of layout.columns){
+        const nameCol=layout.cols[k]+column.name, floorCol=layout.cols[k]+column.floor, list=[];
+        let floor="", floorBoxed=false;
+        for(const r of rowNums){
+          if(r<=head) continue;
+          const name=gridGet(grid,r,nameCol).trim(), label=floorFromText(gridGet(grid,r,floorCol)); if(!name) continue;
+          const boxed=!!(box&&box[r+":"+nameCol]);
+          if(label==="2"||label==="3"){floor=label; floorBoxed=boxed;}
+          list.push({id:uid(),name,floor:label==="2"||label==="3"||!box||boxed===floorBoxed?floor:""});
+        }
+        lists[column.key]=list;
+      }
+      result[k]=lists.list||lists;
+    }
+    return result;
+  }
+  return null;
+}
 function classifySheets(sheets){
   if(!sheets||!sheets.length) return {general:null, mech:null, diapers:[], single:false};
-  if(sheets.length===1) return {general:null, mech:sheets[0], diapers:[], single:true};
+  if(sheets.length===1){
+    const only=sheets[0], texts=Object.values(only.grid).flatMap(row=>Object.values(row)).map(v=>String(v).trim()), has=re=>texts.some(v=>re.test(v));
+    if(!has(/^機械浴$/)&&(kindBySheetName(only.name)==="general"||has(/^一般浴$/))) return {general:only, mech:null, diapers:[], single:false};
+    if(has(/^オムツ表/)) return {general:null, mech:null, diapers:[only], single:false};
+    return {general:null, mech:only, diapers:[], single:true};
+  }
   const isDiaperContent=(grid)=>{
     let hasSize=false, hasPad=false;
     for(const r in grid){ for(const cc in grid[r]){ const v=grid[r][cc]; if(v==="サイズ") hasSize=true; if(String(v).includes("パット")||String(v).includes("パッド")) hasPad=true; } }
@@ -1884,7 +1996,7 @@ function gridToDiaper(grid){
       nRaw=nRaw.trim();
       if(!nRaw) continue;
       if(isFloorText(nRaw)) continue;
-      if(groupKeyFromLabel(nRaw)) continue;
+      if(groupKeyFromLabel(nRaw)&&nRaw!=="水木") continue;
       if(isIgnoreName(nRaw)) continue;
       const m=/^([２３23][階FＦf]?)\s*(.+)$/.exec(nRaw);
       if(m&&isFloorText(m[1])){ nRaw=m[2].trim(); if(!nRaw||isIgnoreName(nRaw)) continue; }
@@ -1964,14 +2076,16 @@ function buildPendingImport(sheets){
   const cls=classifySheets(sheets);
   let mechParsed=null, generalParsed=null;
   if(cls.mech){
-    const g=gridToGroups(cls.mech.grid);
-    for(const k of GROUP_KEYS){
+    const own=readAppSheet(cls.mech,"mech");
+    const g=own?{headers:{},result:own}:gridToGroups(cls.mech.grid);
+    if(!own) for(const k of GROUP_KEYS){
       if(g.result[k]) g.result[k]=backfillGeneralFloors(g.result[k].map(function(r){ return {id:r.id, name:r.name, floor:r.floor}; }));
     }
     mechParsed={sheetName:cls.mech.name, headers:g.headers, result:g.result};
   }
   if(cls.general){
-    const gg=gridToGeneralGroups(cls.general.grid);
+    const own=readAppSheet(cls.general,"general");
+    const gg=own?{headers:{},result:own}:gridToGeneralGroups(cls.general.grid);
     generalParsed={sheetName:cls.general.name, headers:gg.headers, result:gg.result};
   }
   const diaperParsed=[];
@@ -2194,7 +2308,7 @@ async function importExcelFile(file){
   }catch(e){dataMessage="エクセルから読み込めませんでした。エクセルで開いて .xlsx か .csv で保存し直して、もう一度選んでください"; render();}
 }
 function restoreHistory(id){const entry=history.find(h=>h.id===id); if(!entry) return; pushHistory("戻す前の状態"); schedule=JSON.parse(JSON.stringify(entry.schedule)); firstSave=false; scheduleSave(); dataMessage="履歴に戻しました"; render();}
-function deleteHistory(id){history=history.filter(h=>h.id!==id); saveHistoryToStorage(); dataMessage="履歴を消しました"; render();}
+function deleteHistory(id){loadHistory(); history=history.filter(h=>h.id!==id); saveHistoryToStorage(); dataMessage="履歴を消しました"; render();}
 function toggleHistory(){historyOpen=!historyOpen; render();}
 function exportExcel(){try{const bytes=buildXlsx(schedule); const blob=new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="機械浴_曜日別利用者表.xlsx"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); exportMessage="エクセルで出しました";}catch(e){exportMessage="エクセルで出せませんでした";} render();}
 function buildCombinedXlsx(sched){
@@ -2261,7 +2375,7 @@ function switchPage(page){
   if(insertMode){insertMode=null;insertHover=null;}
   if(pending){const {group,placeholderId}=pending; pending=null; pendingBlurGuard=false; const rows=schedule.groups[group]?.rows; const row=rows?.find(r=>r.id===placeholderId); if(row&&!row.name.trim()) schedule.groups[group].rows=rows.filter(r=>r.id!==placeholderId); focusId=null;}
   if(generalInsertMode) generalInsertMode=null;
-  if(generalPending){const {sheet,column,index}=generalPending; const list=generalGetColumnList(sheet,column); if(!list[index]?.name.trim()){list.splice(index,1); generalSetColumnListNoRender(sheet,column,list);} generalPending=null;}
+  if(generalPending){const {sheet,column,index,rowCount}=generalPending; const list=generalGetColumnList(sheet,column); if(!list[index]?.name.trim()){list.splice(index,1); generalSetColumnListNoRender(sheet,column,list); trimGeneralBlankTail(sheet,rowCount);} generalPending=null;}
   moveState=null; moveSnapshot=null; moveHover=null; moveFullError=null;
   gapMode=null; gapError=null; generalGapMode=null; generalGapError=null;
   generalMoveState=null; generalMoveSnapshot=null; generalMoveError=null;
@@ -2543,26 +2657,32 @@ function generalReselectPending(sheetKey,targetColumn,targetRow){
     newRows.push({id:old.id,leftName:a.name,leftFloor:a.floor,rightName:b.name,rightFloor:b.floor});
   }
   g.rows=newRows;
-  generalPending={sheet:sheetKey,column:targetColumn,index:insertAt};
+  generalPending={sheet:sheetKey,column:targetColumn,index:insertAt,rowCount:generalPending.rowCount};
   scheduleSave(); render();
   setTimeout(()=>{const el=document.querySelector(`[data-general-pending="${sheetKey}-${targetColumn}-${insertAt}"] input`); if(el) el.focus();},50);
+}
+// 追加をやめた時、追加で増えた一番下の空の行も元の行数に戻す。
+function trimGeneralBlankTail(sheetKey,count){
+  const rows=schedule.general[sheetKey].rows;
+  while(count&&rows.length>count&&!["leftName","leftFloor","rightName","rightFloor"].some(k=>String(rows[rows.length-1][k]||"").trim())) rows.pop();
 }
 function generalPickInsert(sheetKey,rowIndex,column){
   if(!generalInsertMode||!GENERAL_KEYS.includes(sheetKey)) return;
   const list=generalGetColumnList(sheetKey,column);
   list.splice(rowIndex,0,{name:"",floor:""});
-  generalInsertMode=null; generalPending={sheet:sheetKey,column,index:rowIndex};
+  generalInsertMode=null; generalPending={sheet:sheetKey,column,index:rowIndex,rowCount:schedule.general[sheetKey].rows.length};
   generalSetColumnList(sheetKey,column,list);
   setTimeout(()=>{const el=document.querySelector(`[data-general-pending="${sheetKey}-${column}-${rowIndex}"] input`); if(el) el.focus();},50);
 }
 function generalConfirmPending(){if(!generalPending)return;const {sheet,column,index}=generalPending;const row=generalGetColumnList(sheet,column)[index];if(!row?.name.trim()){document.querySelector(`[data-general-pending="${sheet}-${column}-${index}"] input`)?.focus();return;}generalPending=null; undoTyping=false; commitUndo(); render();showAdditionNotice(row.name,sheet);}
 function generalCancelPending(){
   if(!generalPending) return;
-  const {sheet,column,index}=generalPending;
+  const {sheet,column,index,rowCount}=generalPending;
   const list=generalGetColumnList(sheet,column);
   if(index>=0&&index<list.length) list.splice(index,1);
   undoTyping=false; undoHold=true; generalPending=null;
-  generalSetColumnList(sheet,column,list);
+  generalSetColumnListNoRender(sheet,column,list); trimGeneralBlankTail(sheet,rowCount);
+  scheduleSave(); render();
   undoHold=false; undoBase=undoKey(); updateUndoButtons();
 }
 
@@ -2911,7 +3031,7 @@ function render(){
       };
       const nameAtRender=row.name; inp.onchange=e=>{if(e.target.readOnly)return;if(isPendingRow){row.name=e.target.value;scheduleSave();return;}changeMachineName(key,i,nameAtRender,e.target.value);};
       // iOS: inputイベントでも即反映して太枠を更新
-      inp.oninput=e=>{if(e.target.readOnly)return;row.name=e.target.value; schedule.groups[key].rows[i].name=e.target.value; scheduleSave(); const p2=groupPosFor(schedule.groups[key]); const rowsInGroup=schedule.groups[key].rows; for(let j=0;j<rowsInGroup.length;j++){ const rowEl2=rowsDiv.children[j]; if(!rowEl2) continue; const nc2=rowEl2.querySelector(".name-cell"); const fl2=rowEl2.querySelector(".floor-cell"); const pj=p2[j]||"none"; const after2=j>0&&p2[j-1]!=="none"&&(pj==="top"||pj==="single"); if(nc2) nc2.className=`cell name-cell ${pj!=="none"?`group-${pj}${after2?" group-after":""}`:""}`; try{rowEl2.classList.remove("group-single","group-top","group-middle","group-end","group-after"); if(pj!=="none"){rowEl2.classList.add("group-"+pj); if(after2) rowEl2.classList.add("group-after");}}catch(_){} if(fl2){ const rj=rowsInGroup[j]; const lab2=!rj.floor?"":(pj==="top"||pj==="single")?`${rj.floor}階`:""; fl2.textContent=lab2||"—"; fl2.classList.toggle("floor-cell--empty",!rj.floor); } } };
+      inp.oninput=e=>{if(e.target.readOnly)return;keepNameCheck(key,row.id,nameAtRender);row.name=e.target.value; schedule.groups[key].rows[i].name=e.target.value; scheduleSave(); const p2=groupPosFor(schedule.groups[key]); const rowsInGroup=schedule.groups[key].rows; for(let j=0;j<rowsInGroup.length;j++){ const rowEl2=rowsDiv.children[j]; if(!rowEl2) continue; const nc2=rowEl2.querySelector(".name-cell"); const fl2=rowEl2.querySelector(".floor-cell"); const pj=p2[j]||"none"; const after2=j>0&&p2[j-1]!=="none"&&(pj==="top"||pj==="single"); if(nc2) nc2.className=`cell name-cell ${pj!=="none"?`group-${pj}${after2?" group-after":""}`:""}`; try{rowEl2.classList.remove("group-single","group-top","group-middle","group-end","group-after"); if(pj!=="none"){rowEl2.classList.add("group-"+pj); if(after2) rowEl2.classList.add("group-after");}}catch(_){} if(fl2){ const rj=rowsInGroup[j]; const lab2=!rj.floor?"":(pj==="top"||pj==="single")?`${rj.floor}階`:""; fl2.textContent=lab2||"—"; fl2.classList.toggle("floor-cell--empty",!rj.floor); } } };
       nameCell.appendChild(inp);
       const controls=document.createElement("div"); controls.className="controls-cell"; controls.onclick=e=>e.stopPropagation();
       controls.innerHTML=``; controls.style.display="none";
@@ -3271,6 +3391,7 @@ window.addEventListener("beforeprint",()=>{try{if(document.body.dataset.printMod
 window.addEventListener("afterprint",()=>{try{delete document.body.dataset.printPage;delete document.body.dataset.printMode; const st=document.getElementById("a5ComboPageStyle");if(st) st.textContent="";const pa=document.getElementById("a4PreviewPrintArea");if(pa) pa.innerHTML="";const st2=document.getElementById("a4PreviewPageStyle");if(st2) st2.textContent="";}catch(e){}});
 document.getElementById("diaperExcelBtn").onclick=exportDiaperExcel;
 render();
+resumeNameCheck();
 </script>
 <div class="version-label">v031</div>
 </body>
