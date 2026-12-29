@@ -269,6 +269,18 @@
   .pop .keys { display: flex; flex-wrap: wrap; gap: 5px; }
   .pop .key { min-width: 48px; padding: 8px 6px; font-size: 15px; font-weight: 600; }
   .pop .key.now { outline: 2px solid var(--accent); }
+  /* 入れると6連勤以上になる記号の印（ボタンの大きさは変えない） */
+  .palette .key.runng, .pop .key.runng { position: relative; border-color: #e08a80; }
+  .palette .key.runng { padding-top: 2px; padding-bottom: 12px; } .palette .kmore .key.runng { padding-top: 1px; padding-bottom: 11px; } .pop .key.runng { padding-top: 3px; padding-bottom: 13px; }
+  .key.runng::before { content: attr(data-run); position: absolute; left: 1px; right: 1px; bottom: 0; font-size: 9px; line-height: 10px; font-weight: 700; color: #fff; background: #c0392b; border-radius: 0 0 6px 6px; text-align: center; white-space: nowrap; }
+  /* 保存前の確認 */
+  .chk { max-height: 48vh; overflow: auto; margin: 0 0 16px; }
+  .chk details { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 6px; padding: 8px 10px; }
+  .chk summary { cursor: pointer; font-size: 14px; font-weight: 700; }
+  .chk summary b { color: #c0392b; margin-left: 6px; }
+  .chk .ci { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chk .ci button { border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 13px; padding: 5px 9px; cursor: pointer; text-align: left; }
+  .chk .ci button:hover { background: var(--soft); border-color: var(--accent); }
   .pop .kblock + .kblock { margin-left: 0; padding-left: 0; border-left: 0; }
   .pop .krow { row-gap: 6px; column-gap: 12px; }
   .pop .krow .key { font-size: 15px; }
@@ -854,6 +866,32 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       var fx = kids(rule, 'formula')[0], ft = fx ? fx.textContent : '';
       if (/COUNTA\([A-Z]+\d+:[A-Z]+\d+\)=6/.test(ft)) fx.textContent = ft.replace(/\+COUNTIF\([A-Z]+\d+:[A-Z]+\d+,"×"\)/, '');
     });
+    // 「連勤チェックをしない」（BD列が1）の人は赤くしない（この後に足す月初の規則にも引き継がれる）
+    Array.prototype.forEach.call(main.doc.getElementsByTagNameNS(NS, 'cfRule'), function (rule) {
+      var fx = kids(rule, 'formula')[0], ft = fx ? fx.textContent : '', rm = /^[A-Z]+(\d+)/.exec(rule.parentNode.getAttribute('sqref') || '');
+      if (!rm || !/COUNTA\([^)]*\)=6/.test(ft)) return;
+      var nrRef = '$' + colName(NORUN_COL) + rm[1];
+      if (ft.indexOf(nrRef) < 0) fx.textContent = 'AND(' + nrRef + '&""<>"1",' + ft + ')';
+    });
+    // 月初の1〜5日は、前月末の勤務（AU〜BA列）とつなげて6連勤目以降を赤にする（6日以降の規則と同じ書式・すぐ下の優先順位で足す）
+    var tEnd = colName(TAIL_FIRST + TAIL_N - 1), cfRules = Array.prototype.slice.call(main.doc.getElementsByTagNameNS(NS, 'cfRule'));
+    var fOf = function (rule) { var x = kids(rule, 'formula')[0]; return x ? x.textContent : ''; };
+    var runRule = cfRules.filter(function (rule) { return /COUNTA\([A-Z]+\d+:[A-Z]+\d+\)=6/.test(fOf(rule)); })[0];
+    var runArea = runRule && /^[A-Z]+(\d+):[A-Z]+(\d+)$/.exec(runRule.parentNode.getAttribute('sqref'));
+    if (runArea && !cfRules.some(function (rule) { return fOf(rule).indexOf('$' + tEnd + runArea[1]) >= 0; })) {
+      var r1 = runArea[1], r2 = runArea[2], basePri = +runRule.getAttribute('priority') || 0, prevCf = runRule.parentNode;
+      cfRules.forEach(function (rule) { var pr = +rule.getAttribute('priority') || 0; if (pr > basePri) rule.setAttribute('priority', String(pr + 5)); });
+      for (var dn = 1; dn <= 5; dn++) {
+        var cN = colName(DAY_FIRST + dn - 1), tR = '$' + colName(TAIL_FIRST + TAIL_N - (6 - dn)) + r1 + ':$' + tEnd + r1, dR = '$' + colName(DAY_FIRST) + r1 + ':$' + cN + r1;
+        var cfT = main.doc.createElementNS(NS, 'conditionalFormatting'), ruT = main.doc.createElementNS(NS, 'cfRule'), fmT = main.doc.createElementNS(NS, 'formula');
+        cfT.setAttribute('sqref', cN + r1 + ':' + cN + r2);
+        ruT.setAttribute('type', 'expression'); ruT.setAttribute('dxfId', runRule.getAttribute('dxfId')); ruT.setAttribute('priority', String(basePri + dn));
+        fmT.appendChild(main.doc.createTextNode(fOf(runRule)
+          .replace(/COUNTA\([A-Z]+\d+:[A-Z]+\d+\)/g, 'COUNTA(' + tR + ',' + dR + ')')
+          .replace(/COUNTIF\([A-Z]+\d+:[A-Z]+\d+,("[^"]*")\)/g, 'COUNTIF(' + tR + ',$1)+COUNTIF(' + dR + ',$1)')));
+        ruT.appendChild(fmT); cfT.appendChild(ruT); prevCf.parentNode.insertBefore(cfT, prevCf.nextSibling); prevCf = cfT;
+      }
+    }
     // 祝日：一覧を書き、全員共通の公休数＝基本＋祝日の数、曜日の欄の色、土日の休みの式に祝日を含める
     var hols = (d.holidays || []).slice().sort(function (a, b) { return a - b; });
     if (L.holRef) {
@@ -1409,6 +1447,27 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     for (var i = seq.length - 1; i >= 0 && isWork(seq[i]); i--) n++;
     return n;
   }
+  // その日に勤務を入れると何連勤になるか（前後の勤務をつなげて数える。翌日の「×」の自動入力・取り消しも、入れた後の形で数える）
+  function runIf(r, d, night) {
+    var seq = tailVals(r), j = seq.length + d - 1, run = 1;
+    for (var k = 1; k <= daysIn(); k++) seq.push(getV(r, k));
+    if ($('autoAke').checked && j + 1 < seq.length) {
+      if (night) {
+        if (seq[j + 1] !== '×' && !isLocked(r, d + 1)) { if (isNight(seq[j + 1]) && seq[j + 2] === '×') seq[j + 2] = ''; seq[j + 1] = '×'; }
+      } else if (isNight(seq[j]) && seq[j + 1] === '×') seq[j + 1] = '';
+    }
+    for (var b = j - 1; b >= 0 && isWork(seq[b]); b--) run++;
+    for (var f = j + 1; f < seq.length && isWork(seq[f]); f++) run++;
+    return run;
+  }
+  // 記号のボタンに「○連勤」の印を付ける（入れると6連勤以上になる記号だけ）
+  function markRun(btn, r, d, v) {
+    if (r === 'n' || !isWork(v) || noRun(r)) return btn;
+    var n = runIf(r, d, isNight(v)); if (n < 6) return btn;
+    btn.classList.add('runng'); btn.setAttribute('data-run', n + '連勤');
+    btn.title = (btn.title ? btn.title + '　' : '') + '入れると' + n + '連勤になります';
+    return btn;
+  }
   function prevMonthDays() { var y = Number(data.year), m = Number(data.month); return (y && m) ? new Date(y, m - 1, 0).getDate() : 31; }
   $('tailFile').addEventListener('change', async function (e) {
     var f = e.target.files[0]; e.target.value = ''; if (!f || !model) return;
@@ -1904,7 +1963,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     function key(v) {
       var g = si[v] ? si[v].group : '';
       var bad = !hasRange() && violates(sel.r, sel.d, v);
-      return el('button', { 'class': 'btn key' + (g === '夜勤' ? ' night' : (OFF[v] ? ' off' : '')) + (bad ? ' ng' : ''), text: v, title: bad ? '希望に合いません（' + reqWord(sel.r, sel.d) + '）' : '', on: { click: function () { applySymbol(v); } } });
+      var kb = el('button', { 'class': 'btn key' + (g === '夜勤' ? ' night' : (OFF[v] ? ' off' : '')) + (bad ? ' ng' : ''), text: v, title: bad ? '希望に合いません（' + reqWord(sel.r, sel.d) + '）' : '', on: { click: function () { applySymbol(v); } } });
+      return hasRange() ? kb : markRun(kb, sel.r, sel.d, v);
     }
     function cell(list, cls) { var c = el('div', { 'class': 'kcell' + (cls ? ' ' + cls : '') }); list.forEach(function (v) { c.appendChild(key(v)); }); return c; }
     var clearBtn = el('button', { 'class': 'btn key clear', text: '消す', on: { click: function () { applySymbol(''); } } });
@@ -2183,8 +2243,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var keys = el('div', { 'class': 'keys' });
     function pk(v) {
       var g = si[v] ? si[v].group : '';
-      return el('button', { 'class': 'btn key' + (g === '夜勤' ? ' night' : (OFF[v] ? ' off' : '')) + (v === cur ? ' now' : '') + (violates(r, d, v) ? ' ng' : ''), text: v,
-        on: { click: function () { setFromPop(r, d, v); } } });
+      return markRun(el('button', { 'class': 'btn key' + (g === '夜勤' ? ' night' : (OFF[v] ? ' off' : '')) + (v === cur ? ' now' : '') + (violates(r, d, v) ? ' ng' : ''), text: v,
+        on: { click: function () { setFromPop(r, d, v); } } }), r, d, v);
     }
     var clr = el('button', { 'class': 'btn key clear', text: '消す', on: { click: function () { setFromPop(r, d, ''); } } });
     if (r === 'n') { data.nurses.forEach(function (v) { if (v) keys.appendChild(pk(v)); }); keys.appendChild(clr); }
@@ -2362,11 +2422,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       var tv = tailVals(i), prev = d > 1 ? getV(i, d - 1) : (tv.length ? tv[tv.length - 1] : '');
       if (isNight(prev)) return;
       if (night && d < N) { var nx = getV(i, d + 1); if ((nx !== '' && nx !== '×') || (isLocked(i, d + 1) && nx !== '×')) return; }
-      var seq = tv.concat((function () { var a = []; for (var k = 1; k <= N; k++) a.push(getV(i, k)); return a; })()), j = tv.length + d - 1, run = 1;
-      if (night && d < N && seq[j + 1] === '' && $('autoAke').checked) seq[j + 1] = '×';   // 夜勤を入れると翌日に付く「×」も数える
-      for (var b = j - 1; b >= 0 && isWork(seq[b]); b--) run++;
-      for (var f = j + 1; f < seq.length && isWork(seq[f]); f++) run++;
-      if (run >= 6 && !noRun(i)) return;
+      if (runIf(i, d, night) >= 6 && !noRun(i)) return;
       out.push({ i: i, name: s.name || '（名前なし）' });
     });
     return out;
@@ -2569,6 +2625,73 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     writeLast(outName, lastBuf);
     renderAll();
   }
+  // 保存前のまとめチェック：残っている注意点を種類ごとに集める（数え方は表の赤・オレンジと同じ）
+  function checkGroups() {
+    var N = daysIn(), si = symInfo(), W = '日月火水木金土', M = data.month + '/', lim = data.limits || {}, catOf = {};
+    data.symbols.forEach(function (x) { if (x.sym) catOf[x.sym] = x.cat; });
+    var g = { short: [], run: [], ake: [], next: [], kou: [], req: [] };
+    for (var d = 1; d <= N; d++) { var sh = shortOf(d, si); if (sh.length) g.short.push({ d: d, text: M + d + '（' + W[wday(d)] + '） ' + sh.join('・') }); }
+    data.staff.forEach(function (s, r) {
+      var nm = s.name.replace(/[\s　]+/g, '') + ' ', tv = tailVals(r), off = tv.length, seq = tv.slice(), kou = 0, run = 0, next = [];
+      for (var d = 1; d <= N; d++) seq.push(getV(r, d));
+      tv.forEach(function (v) { run = isWork(v) ? run + 1 : 0; });
+      for (d = 1; d <= N; d++) {
+        var j = off + d - 1, v = seq[j]; kou += kouOf(v, catOf); run = isWork(v) ? run + 1 : 0;
+        if (run >= 6 && !noRun(r) && !(j + 1 < seq.length && isWork(seq[j + 1]))) {
+          var from = d - run + 1; g.run.push({ r: r, d: Math.max(1, d - run + 6), text: nm + (from < 1 ? '前月末' : M + from) + '〜' + M + d + '（' + run + '連勤）' });
+        }
+        if (v === '×' && j >= 1 && !isNight(seq[j - 1]) && (d > 1 || seq[j - 1] !== '')) g.ake.push({ r: r, d: d, text: nm + M + d });
+        if (j >= 2 && isNight(v) && seq[j - 1] === '×' && isNight(seq[j - 2])) next.push({ r: r, d: d, text: nm + M + d });
+        if (violates(r, d, v)) g.req.push({ r: r, d: d, text: nm + M + d + '「' + v + '」（' + REQ[reqOf(r, d)].short + '）' });
+      }
+      if (lim.akeMax == null || next.length > lim.akeMax) g.next = g.next.concat(next);
+      var q = kouQuota(r), left = q == null ? 0 : q - kou;
+      if (left) g.kou.push({ r: r, text: nm + (left > 0 ? 'あと' + fmtN(left) + '日' : fmtN(-left) + '日多い') });
+    });
+    return [['人数が足りない・合わない日', g.short], ['6連勤以上', g.run], ['前日が当ではない「×」', g.ake], ['明けの翌日の夜勤' + (lim.akeMax ? '（1人' + lim.akeMax + '回まで）' : ''), g.next],
+      ['公休の残りが0でない人', g.kou], ['希望と合わないマス', g.req]].filter(function (x) { return x[1].length; });
+  }
+  // 一覧で押した場所へ移って光らせる（全画面中は全画面のまま）
+  function goCheck(it) {
+    if (it.r == null && !fsOpen) { document.querySelector('.tab[data-tab=shift]').click(); goDay(it.d); return; }
+    var N = daysIn(), d = it.d || 1, marks = [];
+    if (it.r == null) data.staff.forEach(function (_, i) { marks.push({ r: i, d: d }); });
+    else if (!it.d) for (var k = 1; k <= N; k++) marks.push({ r: it.r, d: k });
+    else marks.push({ r: it.r, d: d });
+    flashSet = {}; marks.forEach(function (m) { flashSet[m.r + '_' + m.d] = true; });
+    selEnd = null;
+    if (it.r != null) sel = { r: it.r, d: d };
+    if (fsOpen) {
+      closePop(); renderFs();
+      var td = $('fsBody').querySelector('td.cell[data-r="' + (it.r == null ? 0 : it.r) + '"][data-d="' + d + '"]');
+      keepIn($('fsBody'), td, 40, 110);
+    } else {
+      viewMode = 'grid';
+      Array.prototype.forEach.call($('viewSeg').children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === 'grid'); });
+      document.querySelector('.tab[data-tab=shift]').click();
+      followSel = true; renderGrid();
+      var y = $('gridwrap').getBoundingClientRect().top; if (y < 0 || y > window.innerHeight / 2) window.scrollTo(0, y + window.scrollY - 70);
+      // 下に固定された記号の欄に隠れるときは、見える所まで動かす
+      var st = $('gridwrap').querySelector('td.sel'), over = st ? st.getBoundingClientRect().bottom + 12 - $('palette').getBoundingClientRect().top : 0;
+      if (over > 0) window.scrollBy(0, over);
+    }
+    setTimeout(function () { marks.forEach(function (m) { delete flashSet[m.r + '_' + m.d]; }); }, 1500);
+  }
+  // 残りがなければそのまま true。あれば一覧を出し、［このまま保存］で true
+  async function confirmChecks() {
+    var gs = checkGroups(), total = 0; if (!gs.length) return true;
+    var box = el('div', { 'class': 'chk' }), jump = null;
+    gs.forEach(function (x) {
+      total += x[1].length;
+      var det = el('details', {}, [el('summary', {}, [document.createTextNode(x[0]), el('b', { text: x[1].length + '件' })])]), list = el('div', { 'class': 'ci' });
+      if (x[1].length <= 6) det.open = true;   // 多いものは折りたたんでおく
+      x[1].forEach(function (it) { list.appendChild(el('button', { type: 'button', text: it.text, on: { click: function () { jump = it; chooseCancel(); } } })); });
+      det.appendChild(list); box.appendChild(det);
+    });
+    var ans = await choose('保存する前の確認（' + total + '件）', '項目を押すと、その場所へ移ります（保存はしません）。', [{ key: 'cancel', label: '戻って直す' }, { key: 'ok', label: 'このまま保存', cls: 'primary' }], box);
+    if (jump) goCheck(jump);
+    return ans === 'ok';
+  }
   // 全画面ではブラウザ標準の警告を出すと全画面が閉じるため、画面の中に出す
   function notice(title, msg) { if (fsOpen) return choose(title, msg, [{ key: 'ok', label: '閉じる', cls: 'primary' }]); alert(title + '：' + msg); }
   $('save').addEventListener('click', async function () {
@@ -2578,7 +2701,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if ($('clearShifts').checked) {
       var cm = '勤務の欄を全員分空にして保存します。よろしいですか？';
       if (fsOpen ? await choose('勤務の欄を空にします', cm, [{ key: 'cancel', label: 'やめる', cls: 'primary' }, { key: 'ok', label: '空にして保存', cls: 'danger' }]) !== 'ok' : !confirm(cm)) return;
-    }
+    } else if (!await confirmChecks()) return;
     try {
       setStatus('保存中…');
       var outName = monthName();
@@ -2595,12 +2718,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   // 3択などのボタン付き確認（ブラウザ標準の確認はボタンが2つしかないため）
   var chooseCancel = null;
-  function choose(title, message, buttons) {
+  function choose(title, message, buttons, extra) {
     return new Promise(function (resolve0) {
       function resolve(k) { chooseCancel = null; resolve0(k); }
       var ov = el('div', { 'class': 'modal' }), box = el('div', { 'class': 'mbox', role: 'dialog', 'aria-modal': 'true' });
       box.appendChild(el('h3', { text: title }));
       box.appendChild(el('p', { text: message }));
+      if (extra) box.appendChild(extra);
       var row = el('div', { 'class': 'mbtns' });
       buttons.forEach(function (bt) {
         row.appendChild(el('button', { 'class': 'btn ' + (bt.cls || ''), text: bt.label, on: { click: function () { ov.remove(); document.removeEventListener('keydown', esc, true); resolve(bt.key); } } }));
