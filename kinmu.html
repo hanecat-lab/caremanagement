@@ -322,6 +322,10 @@
   .grid td.req-n { box-shadow: inset 0 0 0 2px #cdb8ec; } .grid td.req-d { box-shadow: inset 0 0 0 2px #f1c7a6; }
   /* A´・PM´ を A・PM と見分けやすくする（太さは縁取りで出し、列の幅を変えない） */
   .grid tbody td.dashA { color: #00707a; -webkit-text-stroke: .5px #00707a; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .dashT { color: #00707a !important; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }   /* 1日ずつ見る・記号のボタン */
+  .dayt .pv.dashT { font-weight: 700; text-decoration-thickness: 1px; }
+  .chip.on .dashT { color: inherit !important; }
+  .palette .key.dashT.ng, .pop .key.dashT.ng { text-decoration: underline line-through; text-decoration-thickness: 1px; }
   .grid tbody td.dashA::before { -webkit-text-stroke: 0; }
   .grid tbody td.prev.dashA { color: #5b9299; -webkit-text-stroke: 0; text-decoration-thickness: 1px; }
   .grid td.hl { background: #ffe58a !important; box-shadow: inset 0 0 0 2px #e0a800; }
@@ -1967,7 +1971,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     function key(v) {
       var g = si[v] ? si[v].group : '';
       var bad = !hasRange() && violates(sel.r, sel.d, v);
-      var kb = el('button', { 'class': 'btn key' + (g === '夜勤' ? ' night' : (OFF[v] ? ' off' : '')) + (bad ? ' ng' : ''), text: v, title: bad ? '希望に合いません（' + reqWord(sel.r, sel.d) + '）' : '', on: { click: function () { applySymbol(v); } } });
+      var kb = el('button', { 'class': 'btn key' + (g === '夜勤' ? ' night' : (OFF[v] ? ' off' : '')) + (bad ? ' ng' : '') + dashT(v), text: v, title: bad ? '希望に合いません（' + reqWord(sel.r, sel.d) + '）' : '', on: { click: function () { applySymbol(v); } } });
       return hasRange() ? kb : markRun(kb, sel.r, sel.d, v);
     }
     function cell(list, cls) { var c = el('div', { 'class': 'kcell' + (cls ? ' ' + cls : '') }); list.forEach(function (v) { c.appendChild(key(v)); }); return c; }
@@ -2017,6 +2021,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (tg === 'input' || tg === 'select' || tg === 'textarea') a.blur();
   }
   var DASH_CAT = { 'A´': 1, 'PM´': 1 };   // 「´」の付く区分（付かない記号と見分けやすくする）
+  function dashT(v) { return data.symbols.some(function (x) { return x.sym && x.sym === v && DASH_CAT[x.cat]; }) ? ' dashT' : ''; }
   function buildTable(opt) {
     var N = daysIn(), si = symInfo(), lim = data.limits || {};
     var catOf = {}; data.symbols.forEach(function (x) { if (x.sym) catOf[x.sym] = x.cat; });
@@ -2249,7 +2254,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var keys = el('div', { 'class': 'keys' });
     function pk(v) {
       var g = si[v] ? si[v].group : '';
-      return markRun(el('button', { 'class': 'btn key' + (g === '夜勤' ? ' night' : (OFF[v] ? ' off' : '')) + (v === cur ? ' now' : '') + (violates(r, d, v) ? ' ng' : ''), text: v,
+      return markRun(el('button', { 'class': 'btn key' + (g === '夜勤' ? ' night' : (OFF[v] ? ' off' : '')) + (v === cur ? ' now' : '') + (violates(r, d, v) ? ' ng' : '') + dashT(v), text: v,
         on: { click: function () { setFromPop(r, d, v); } } }), r, d, v);
     }
     var clr = el('button', { 'class': 'btn key clear', text: '消す', on: { click: function () { setFromPop(r, d, ''); } } });
@@ -2488,7 +2493,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       (g ? g.list : []).forEach(function (p) {
         var ch = el('span', { 'class': 'chip ' + g.c.kind + (sel.r === p.i ? ' on' : '') });
         ch.appendChild(document.createTextNode(p.name.replace(/[\s　]+/g, '')));
-        if (p.v && key !== 'none') ch.appendChild(el('b', { text: p.v }));
+        if (p.v && key !== 'none') ch.appendChild(el('b', { 'class': dashT(p.v).trim(), text: p.v }));
         ch.addEventListener('click', function () { sel = { r: p.i, d: d }; renderGrid(); });
         chips.appendChild(ch);
       });
@@ -2510,7 +2515,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         });
         if (!who.length) chips.appendChild(el('span', { 'class': 'note', text: 'いません' }));
         secs.push(el('div', { 'class': 'sec' + (bad ? ' bad' : '') }, [
-          el('div', { 'class': 'sh' }, [el('span', { 'class': 'sl', text: m.sym }), el('span', { 'class': 'n', text: who.length + '人／' + m.min + '人' + (who.length > m.min ? '（多い）' : who.length < m.min ? '（足りない）' : '') })]),
+          el('div', { 'class': 'sh' }, [el('span', { 'class': 'sl' + dashT(m.sym), text: m.sym }), el('span', { 'class': 'n', text: who.length + '人／' + m.min + '人' + (who.length > m.min ? '（多い）' : who.length < m.min ? '（足りない）' : '') })]),
           chips
         ]));
       });
@@ -2529,7 +2534,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       var tvi = tailVals(i), pv = d > 1 ? getV(i, d - 1) : (tvi.length && tvi.some(function (x) { return x !== ''; }) ? tvi[tvi.length - 1] : null), cv = getV(i, d), nv = d < N ? getV(i, d + 1) : null;
       function pill(v, cls) {
         if (v === null) return el('span', { 'class': cls + ' k-none', text: '—' });
-        var c = classify(v, si, catOf); return el('span', { 'class': cls + ' ' + c.kind, text: v || '・' });
+        var c = classify(v, si, catOf); return el('span', { 'class': cls + ' ' + c.kind + dashT(v), text: v || '・' });
       }
       var run = runAt(i, d);
       var sq = tvi.concat([]); for (var k = 1; k <= d; k++) sq.push(getV(i, k));
