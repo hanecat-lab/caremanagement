@@ -320,6 +320,10 @@
   .grid td.req-n::before, .grid td.req-d::before { position: absolute; top: 1px; left: 2px; font-size: 9px; font-weight: 700; line-height: 1; }
   .grid td.req-n::before { content: '夜×'; color: #6b3fb0; } .grid td.req-d::before { content: '日×'; color: #b5561c; }
   .grid td.req-n { box-shadow: inset 0 0 0 2px #cdb8ec; } .grid td.req-d { box-shadow: inset 0 0 0 2px #f1c7a6; }
+  /* A´ を A と見分けやすくする（太さは縁取りで出し、列の幅を変えない） */
+  .grid tbody td.dashA { color: #00707a; -webkit-text-stroke: .5px #00707a; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .grid tbody td.dashA::before { -webkit-text-stroke: 0; }
+  .grid tbody td.prev.dashA { color: #5b9299; -webkit-text-stroke: 0; text-decoration-thickness: 1px; }
   .grid td.hl { background: #ffe58a !important; box-shadow: inset 0 0 0 2px #e0a800; }
   .grid td.nm.hlname { background: #ffe58a !important; color: #3a2b00 !important; box-shadow: inset 0 0 0 2px #e0a800; }
   .grid tbody tr:has(td.cell:hover) td.nm.hlname { background: var(--accent) !important; color: #fff !important; box-shadow: none; }   /* 選んでいる人の名前は緑のまま */
@@ -2040,7 +2044,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       // 前月末：連勤を数え始める（表示は参考のグレー）
       tv.forEach(function (v, k) {
         run = isWork(v) ? run + 1 : 0;
-        if (showTail) tr.appendChild(el('td', { 'class': 'prev' + (k === tv.length - 1 ? ' last' : '') + (run >= 6 && !noRun(r) ? ' ren' : ''), text: v }));
+        if (showTail) tr.appendChild(el('td', { 'class': 'prev' + (k === tv.length - 1 ? ' last' : '') + (run >= 6 && !noRun(r) ? ' ren' : '') + (catOf[v] === 'A´' ? ' dashA' : ''), text: v }));
       });
       if (showTail && !tv.length) for (var k = 0; k < TN; k++) tr.appendChild(el('td', { 'class': 'prev' + (k === TN - 1 ? ' last' : '') }));
       vals.forEach(function (v, i) {
@@ -2051,6 +2055,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           kou += kouOf(v, catOf);
           if (j >= 2 && v.indexOf('当') >= 0 && seq[j - 1] === '×' && seq[j - 2].indexOf('当') >= 0) { cls += ' ake'; ake++; }
           if (run >= 6 && !noRun(r)) cls += ' ren';
+          if (catOf[v] === 'A´') cls += ' dashA';
         }
         if (sel && sel.r === r && sel.d === d) cls += ' sel';
         else if (sel && sel.r === r) cls += ' rowsel';
