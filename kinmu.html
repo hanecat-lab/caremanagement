@@ -854,6 +854,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       var fx = kids(rule, 'formula')[0], ft = fx ? fx.textContent : '';
       if (/COUNTA\([A-Z]+\d+:[A-Z]+\d+\)=6/.test(ft)) fx.textContent = ft.replace(/\+COUNTIF\([A-Z]+\d+:[A-Z]+\d+,"×"\)/, '');
     });
+    // 「連勤チェックをしない」（BD列が1）の人は赤くしない（この後に足す月初の規則にも引き継がれる）
+    Array.prototype.forEach.call(main.doc.getElementsByTagNameNS(NS, 'cfRule'), function (rule) {
+      var fx = kids(rule, 'formula')[0], ft = fx ? fx.textContent : '', rm = /^[A-Z]+(\d+)/.exec(rule.parentNode.getAttribute('sqref') || '');
+      if (!rm || !/COUNTA\([^)]*\)=6/.test(ft)) return;
+      var nrRef = '$' + colName(NORUN_COL) + rm[1];
+      if (ft.indexOf(nrRef) < 0) fx.textContent = 'AND(' + nrRef + '&""<>"1",' + ft + ')';
+    });
     // 月初の1〜5日は、前月末の勤務（AU〜BA列）とつなげて6連勤目以降を赤にする（6日以降の規則と同じ書式・すぐ下の優先順位で足す）
     var tEnd = colName(TAIL_FIRST + TAIL_N - 1), cfRules = Array.prototype.slice.call(main.doc.getElementsByTagNameNS(NS, 'cfRule'));
     var fOf = function (rule) { var x = kids(rule, 'formula')[0]; return x ? x.textContent : ''; };
