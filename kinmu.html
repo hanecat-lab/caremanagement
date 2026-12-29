@@ -849,6 +849,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         f.textContent = t.slice(0, -1) + '*(1-0.5*ISNUMBER(MATCH(記号設定!$B$' + mm[1] + ':$B$' + mm[2] + ',{"AM","AM/有","BM","PM","PM´"},0))))';
       }
     });
+    // 6連勤目以降の赤（条件付き書式）：夜勤明けの「×」も連勤に数える（「×」を除く条件を外す）
+    Array.prototype.forEach.call(main.doc.getElementsByTagNameNS(NS, 'cfRule'), function (rule) {
+      var fx = kids(rule, 'formula')[0], ft = fx ? fx.textContent : '';
+      if (/COUNTA\([A-Z]+\d+:[A-Z]+\d+\)=6/.test(ft)) fx.textContent = ft.replace(/\+COUNTIF\([A-Z]+\d+:[A-Z]+\d+,"×"\)/, '');
+    });
     // 祝日：一覧を書き、全員共通の公休数＝基本＋祝日の数、曜日の欄の色、土日の休みの式に祝日を含める
     var hols = (d.holidays || []).slice().sort(function (a, b) { return a - b; });
     if (L.holRef) {
@@ -1395,9 +1400,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return out;
   }
   function hasTail() { return data.staff.some(function (s, i) { return tailVals(i).some(function (v) { return v !== ''; }); }); }
-  function isWork(v) { return v !== '' && !OFF[v]; }
+  function isWork(v) { return v === '×' || (v !== '' && !OFF[v]); }   // 夜勤明けの「×」も連勤に数える
   function noRun(r) { if (r === 'n' || !data.staff[r]) return false; var v = data.staff[r].cells[data.noRunCol]; return v === 1 || v === '1' || v === true; }
-  // その人の d日時点の連続勤務日数（前月末から数える。休み・明け・空欄でリセット）
+  // その人の d日時点の連続勤務日数（前月末から数える。明けの「×」も1日に数え、休み・空欄でリセット）
   function runAt(r, d) {
     var seq = tailVals(r), n = 0;
     for (var k = 1; k <= d; k++) seq.push(getV(r, k));
@@ -2358,6 +2363,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (isNight(prev)) return;
       if (night && d < N) { var nx = getV(i, d + 1); if ((nx !== '' && nx !== '×') || (isLocked(i, d + 1) && nx !== '×')) return; }
       var seq = tv.concat((function () { var a = []; for (var k = 1; k <= N; k++) a.push(getV(i, k)); return a; })()), j = tv.length + d - 1, run = 1;
+      if (night && d < N && seq[j + 1] === '' && $('autoAke').checked) seq[j + 1] = '×';   // 夜勤を入れると翌日に付く「×」も数える
       for (var b = j - 1; b >= 0 && isWork(seq[b]); b--) run++;
       for (var f = j + 1; f < seq.length && isWork(seq[f]); f++) run++;
       if (run >= 6 && !noRun(i)) return;
